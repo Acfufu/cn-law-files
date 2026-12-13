@@ -49,8 +49,8 @@ def snapshot():
         }}}""".replace("PROJECT", q(PROJECT)).replace("CURSOR", q(cursor))
         data = api(query)
         project = data["node"]
-        if not project or project["public"]:
-            raise SystemExit("请检查私有看板与 project 权限")
+        if not project:
+            raise SystemExit("请检查看板访问权限和 project 授权")
         for f in project["fields"]["nodes"]:
             if f:
                 fields[f["name"]] = f["id"]
