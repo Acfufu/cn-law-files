@@ -1,0 +1,30 @@
+name: 官网原文自动合并
+on:
+  workflow_run:
+    workflows: [资料校验]
+    types: [completed]
+permissions:
+  contents: write
+  pull-requests: write
+  checks: read
+jobs:
+  merge:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Only run trusted main code. PR files are read as blobs.
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+          lfs: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          prs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" | jq -r '.[] | select(.state == "open" and .base.ref == "main" and .head.sha == env.SHA) | .number')
+          for pr in $prs; do
+            python3 scripts/automerge.py "$pr"
+          done

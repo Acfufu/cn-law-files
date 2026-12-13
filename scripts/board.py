@@ -187,6 +187,11 @@ def law_progress(books):
     return result
 
 
+def complete(progress):
+    pairs = re.findall(r"(\d+)/(\d+)", progress)
+    return bool(pairs) and all(a == b and int(b) for a, b in pairs)
+
+
 def main():
     global PROJECT
     parser = argparse.ArgumentParser()
@@ -236,8 +241,10 @@ def main():
                         if entries else "待拆目")
         values = {"进度": progress,
                   "Status": args.status, "关联 PR": args.prs, "备注": args.note}
-        if args.status and args.status not in ("处理中", "待合并" if args.laws else "待审核", "有阻塞"):
-            parser.error("复核和完结由审核者在看板操作")
+        if args.status and args.status not in ("处理中", "已完成", "有阻塞"):
+            parser.error("状态可选处理中、已完成或有阻塞")
+        if args.status == "已完成" and not complete(progress):
+            parser.error("仍有收集缺口")
         changes = [change(row, fields, states, name, value) for name, value in values.items() if value]
         if args.laws and args.prs:
             update = refresh_body(row, key, books[key], published_base())

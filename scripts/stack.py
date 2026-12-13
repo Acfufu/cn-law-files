@@ -4,6 +4,7 @@ import re
 import subprocess
 from pathlib import Path
 
+import automerge
 import board
 from board import REPO, snapshot
 
@@ -52,7 +53,21 @@ def main():
               "--body-file", str(args.body))
     print(url)
     prs = (items[key].get("关联 PR", "") + " " + url).strip()
-    subprocess.run(["python3", "scripts/board.py", "update", key, "--status", "待合并" if key.startswith("L") else "待审核", "--prs", prs] + (["--laws"] if key.startswith("L") else []), check=True)
+    update = ["python3", "scripts/board.py", "update", key, "--prs", prs]
+    if key.startswith("L"):
+        update.append("--laws")
+    subprocess.run(update + ["--status", "处理中"], check=True)
+    if base == "main":
+        try:
+            merged = automerge.merge(int(url.rsplit("/", 1)[-1]))
+        except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as exc:
+            print(f"PR 已提交，未自动合并：{exc}")
+            return
+        if merged:
+            print("官网原文已合并", url)
+            progress = snapshot()[3][key].get("进度", "")
+            status = "已完成" if board.complete(progress) else "处理中"
+            subprocess.run(update + ["--status", status], check=True)
 
 
 if __name__ == "__main__":

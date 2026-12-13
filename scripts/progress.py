@@ -67,11 +67,10 @@ def build(docs, write=False):
     metrics = counts(tasks.values(), actual)
     total = len(docs)
     official = sum(m["获取方式"] == "官方原文" for m in docs.values())
-    verified = sum(m["校对状态"] == "复核完成" for m in docs.values())
     n = len({m["文献编号"] for m in docs.values()})
     rows = ["| 收集指标 | 进度 |", "| --- | --- |"]
-    for title, pair in zip(["目标文献至少一版", "已知全文版本", "独立修正案及决议", "全库官方来源", "全库独立复核"],
-                           [*metrics, (official, total), (verified, total)]):
+    for title, pair in zip(["目标文献至少一版", "已知全文版本", "独立修正案及决议", "全库官方来源"],
+                           [*metrics, (official, total)]):
         rows.append(f"| {title} | {bar(*pair)} |")
     intro = f"全库共 **{n}** 部文献、**{total}** 份版本正文。前三项只统计已列入[目标目录](REGISTRY.md)的任务。"
     summary = [intro, "", *rows, "", f"[查看进度与缺口](DASHBOARD.md) · [认领法律文献]({BOARD}) · [浏览已收录正文](corpus/INDEX.md)"]
