@@ -6,7 +6,7 @@ import re
 from urllib.parse import quote
 
 CODES = {
-    "宪法": "XF", "法律": "FL", "行政法规": "XZFG", "地方性法规": "DFXFG",
+    "宪法": "XF", "法律": "FL", "行政法规": "XZFG", "监察法规": "JCFG", "地方性法规": "DFXFG",
     "自治条例和单行条例": "ZZTL", "司法解释": "SFJS", "部门规章": "BMGZ",
     "地方政府规章": "DFGZ", "规范性文件": "GFXW", "指导性案例": "ZDAL",
     "典型案例": "DXAL", "法学文献": "FXWX",
