@@ -2,7 +2,7 @@
 
 ## 环境和权限
 
-使用 Python 3.10+、Git、Git LFS 和 GitHub CLI。组织成员需要仓库和[转换看板](https://github.com/orgs/lean-cn-law/projects/2/views/2)的写入权限。首次使用可执行以下命令，已克隆时跳过 clone。缺少 project 权限时执行 `gh auth refresh -h github.com -s project`。
+使用 Python 3.10+、Git、Git LFS 和 GitHub CLI。组织成员需要仓库和[转换看板](https://github.com/orgs/lean-cn-law/projects/2/views/2)的写入权限。首次使用可执行以下命令，已克隆时跳过 clone。用 `gh auth status` 查看现有权限。看板操作需要 `project`，修改 Actions 工作流还需要 `workflow`。同时维护两者时可一次执行 `gh auth refresh -h github.com -s project,workflow`。普通资料贡献无需申请工作流写入权限。
 
 ```bash
 git lfs install
@@ -49,7 +49,7 @@ git switch -c work/B001/02
 
 ## 官方原文自动合并
 
-项目无需人工审批或独立复核。具备合并权限的贡献者使用 stack.py 发布到 main 时，脚本自动比对官网原文并等待 GitHub 的 check 通过，按核验的提交合并。已发布的 PR 在调整 base、更新提交或网络恢复后，可从最新 main 运行 `python3 scripts/automerge.py 123`，将 123 换成 PR 编号。合并后用 board.py update 更新对应卡片。
+项目无需人工审批或独立复核。面向 main 的非草稿 PR 通过资料校验后，[GitHub Actions](.github/workflows/official-merge.yml) 自动比对来源并按核验的提交合并。直接在 GitHub 上提交也适用。已发布的 PR 在调整 base、更新提交或网络恢复后，可从最新 main 运行 `python3 scripts/automerge.py 123`，将 123 换成 PR 编号。合并后用 board.py update 更新对应卡片。
 
 自动合并只处理新增的“官方原文”版本及配套导航、元数据和书目映射。校对状态填“机器校验”，保留来源和获取日期。官网须能通过 HTTPS 读取并匹配标题和正文。草稿、未解决的疑点、来源不匹配、混合代码改动、OCR 和纠错 PR 不自动合并。其他 PR 仍需通过 CI。
 

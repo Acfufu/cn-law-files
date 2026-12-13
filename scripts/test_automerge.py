@@ -46,6 +46,13 @@ class Official(unittest.TestCase):
             self.assertFalse(auto.merge(1))
         self.assertEqual(run.call_count, 2)
 
+    @patch.object(auto, "run")
+    def test_skip_stale_workflow(self, run):
+        run.return_value = json.dumps(dict(draft=False, state="open", base=dict(ref="main"),
+                                           head=dict(sha="new")))
+        self.assertFalse(auto.merge(1, "old"))
+        run.assert_called_once()
+
     @patch.object(auto, "eligible")
     @patch.object(auto, "run")
     def test_merge_only_checked_commit(self, run, eligible):

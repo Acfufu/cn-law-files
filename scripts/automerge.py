@@ -122,12 +122,14 @@ def eligible(changes, before, after):
         verify(after(p))
 
 
-def merge(number):
+def merge(number, expected_sha=None):
     endpoint = f"repos/{REPO}/pulls/{number}"
     pr = json.loads(run("gh", "api", endpoint))
     if pr["draft"] or pr["state"] != "open" or pr["base"]["ref"] != "main":
         return False
     sha = pr["head"]["sha"]
+    if expected_sha and sha != expected_sha:
+        return False
     run("git", "fetch", "--no-tags", "origin", "main", f"refs/pull/{number}/head")
     base = run("git", "merge-base", pr["base"]["sha"], sha)
     diff = run("git", "diff", "--raw", "--no-renames", "-z", base, sha).rstrip("\0").split("\0")
@@ -157,8 +159,9 @@ def merge(number):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("number", type=int)
+    parser.add_argument("--sha", help="仅处理触发本次校验的提交")
     args = parser.parse_args()
     try:
-        print("已合并" if merge(args.number) else "跳过草稿、已关闭或非 main 的 PR")
+        print("已合并" if merge(args.number, args.sha) else "跳过草稿、已关闭、提交已变化或非 main 的 PR")
     except (ValueError, KeyError, OSError) as exc:
         raise SystemExit(f"未自动合并：{exc}")
