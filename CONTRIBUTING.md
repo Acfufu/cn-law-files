@@ -21,7 +21,7 @@ python3 scripts/board.py list --status 待领取
 python3 scripts/board.py claim B001 B002
 git fetch origin
 git switch --track origin/work/B001/01
-raw=$(python3 -c 'import json; print(json.load(open("collections/B001/book.json"))["raw"])')
+raw=$(python3 -c 'import json; print(json.load(open("collections/B001/book.json"))["原件"])')
 git lfs pull --include="$raw" --exclude=""
 python3 scripts/check.py
 ```
@@ -50,6 +50,6 @@ git switch -c work/B001/02
 ## 新增书目和校验
 
 1. 核实来源和分发范围。原件放入 rawdata，按来源保留子目录，检查 Git LFS 指针。
-2. 使用未占用的新书号建立 collections/Bxxx/book.json，沿用已有字段。source 为 rawdata 下的相对路径，sha256 为原件摘要。kind 取待整理、待检查、附件或重复。相同摘要在 duplicate_of 填首份书号。书号分配后保持稳定。
+2. 使用未占用的新书号建立 collections/Bxxx/book.json，沿用已有字段。“来源路径”为 rawdata 下的相对路径，“摘要”为原件的 SHA-256。“类型”取待整理、待检查、附件或重复。相同摘要在“重复书号”填首份书号。书号分配后保持稳定。
 3. 暂存原件，执行 `python3 scripts/check.py --index`，提交更新后的 CATALOG.md。合并后由维护者运行 `python3 scripts/board.py sync` 补齐卡片。附件和重复项跳过。
-4. 每批执行 `python3 scripts/check.py` 和 `git diff --cached --check`。推送和 PR 会触发 GitHub Actions。CI 校验 LFS 指针、书目映射、版本和正文格式，本地额外核对已下载原件。来源权威性、链接有效性、条文顺序与文字准确性由贡献者和复核者核对。
+4. 每批新增或更新版本时，按[版本规范](corpus/README.md)填写中文元数据，运行 `python3 scripts/check.py --index`，一并提交更改的索引、版本导航和书目。每批执行 `python3 scripts/check.py` 和 `git diff --cached --check`。推送和 PR 会触发 GitHub Actions。CI 校验 LFS 指针、书目映射、版本和正文格式，本地额外核对已下载原件。来源权威性、链接有效性、条文顺序与文字准确性由贡献者和复核者核对。

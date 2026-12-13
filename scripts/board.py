@@ -29,8 +29,8 @@ def inventory():
     result = {}
     for p in sorted(Path("collections").glob("*/book.json")):
         b = json.loads(p.read_text())
-        if b["kind"] not in ("附件", "重复"):
-            result[b["id"]] = b
+        if b["类型"] not in ("附件", "重复"):
+            result[b["书号"]] = b
     return result
 
 
@@ -87,9 +87,9 @@ def sync(books):
     for key, b in books.items():
         if key in items:
             continue
-        title = f"{key} {b['title']} · {Path(b['raw']).parent.name}"
-        body = f"[书目]({BASE}collections/{key}/book.json) · [原件]({BASE}{quote(b['raw'])})"
-        if b["kind"] == "待检查":
+        title = f"{key} {b['书名']} · {Path(b['原件']).parent.name}"
+        body = f"[书目]({BASE}collections/{key}/book.json) · [原件]({BASE}{quote(b['原件'])})"
+        if b["类型"] == "待检查":
             body += "\n\n内嵌压缩包，需先检查内容及权限。"
         lines.append(f'addProjectV2DraftIssue(input:{{projectId:{q(PROJECT)},title:{q(title)},body:{q(body)}}}){{projectItem{{id}}}}')
     batch(lines)
@@ -98,8 +98,8 @@ def sync(books):
     for key, b in books.items():
         row = items[key]
         if not row.get("认领人") and (not row.get("Status") or
-                (b["kind"] == "待检查" and row.get("Status") == "待领取")):
-            state = "有阻塞" if b["kind"] == "待检查" else "待领取"
+                (b["类型"] == "待检查" and row.get("Status") == "待领取")):
+            state = "有阻塞" if b["类型"] == "待检查" else "待领取"
             lines.append(change(row, fields, states, "Status", state))
     batch(lines)
 
@@ -153,11 +153,11 @@ def main():
         row = items[key]
         if row.get("认领人") != login:
             raise SystemExit(f"{key} 非本人任务")
-        entries = books[key]["entries"]
-        mapped = [e for e in entries if e["path"]]
+        entries = books[key]["条目"]
+        mapped = [e for e in entries if e["路径"]]
         from check import document
-        methods = [document(Path(e["path"]))["source_type"] for e in mapped]
-        progress = (f"{len(mapped)}/{len(entries)} · 官方 {methods.count('official')} · OCR {methods.count('ocr')}"
+        methods = [document(Path(e["路径"]))["获取方式"] for e in mapped]
+        progress = (f"{len(mapped)}/{len(entries)} · 官方 {methods.count('官方原文')} · OCR {methods.count('OCR')}"
                     if entries else "待拆目")
         values = {"进度": progress,
                   "Status": args.status, "关联 PR": args.prs, "备注": args.note}

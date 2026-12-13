@@ -2,7 +2,7 @@
 
 # 中文法律文献整理与共建
 
-[**馆藏目录**](CATALOG.md) | [**转换看板**](https://github.com/orgs/lean-cn-law/projects/2/views/2) | [**文献正文**](corpus/) | [**贡献指南**](CONTRIBUTING.md) | [**Agent 工作规程**](AGENTS.md) | [**主项目**](https://github.com/lean-cn-law/lean-cn-law)
+[**馆藏目录**](CATALOG.md) | [**转换看板**](https://github.com/orgs/lean-cn-law/projects/2/views/2) | [**文献索引**](corpus/INDEX.md) | [**贡献指南**](CONTRIBUTING.md) | [**Agent 工作规程**](AGENTS.md) | [**主项目**](https://github.com/lean-cn-law/lean-cn-law)
 
 [![资料校验](https://github.com/lean-cn-law/cn-law-files/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/lean-cn-law/cn-law-files/actions/workflows/check.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1854C0.svg)](CONTRIBUTING.md)
@@ -51,7 +51,7 @@
 | --- | --- |
 | 某本书有没有收录，原件在哪里 | [馆藏目录](CATALOG.md)按书号列出资料和原件链接 |
 | 某条文献在原书的哪一页 | [书目映射](collections/)按书号记录条目、位置、版本和正文路径 |
-| 某部法律有哪些版本，某地有哪些法规 | [文献库](corpus/)按类别、地区和版本组织整理后的正文，详见[分类与格式](corpus/README.md) |
+| 某部法律有哪些版本，某地有哪些法规 | [文献库](corpus/INDEX.md)按类别、地区和版本组织整理后的正文，详见[分类与格式](corpus/README.md) |
 | 转录内容和原件是否一致 | [原始资料](rawdata/)保留原始文件，可用 Git LFS 按需下载 |
 
 ## 四、如何参与整理和复核？
@@ -63,13 +63,17 @@
 
 ## 五、常见问题
 
+**怎样比较同一部文献的历次修订？**
+
+从[文献索引](corpus/INDEX.md)进入版本导航，按日期查看不同正文。文献编号沿用首次正式名称，版本编号追加日期。可[在本地比较任意两版正文](corpus/README.md#生成索引和比较版本)。仓库不判定法律效力。
+
 **需要下载整个资料库吗？**
 
 可以只下载书目和已有正文。按[贡献指南](CONTRIBUTING.md)跳过 Git LFS 批量下载，认领后再拉取目标原件。
 
 **馆藏里有这本书，是否表示全文已经整理完成？**
 
-馆藏记录说明原件已入库。打开对应书目的 `book.json`，可在 `entries` 中查看已整理的条目。正文路径 `path` 为空时，该版本仍待补充。
+馆藏记录说明原件已入库。打开对应书目的 `book.json`，可在 “条目” 中查看已整理的条目。“路径” 为空时，该版本仍待补充。
 
 **可以直接转载馆藏或把收录版本当作现行法使用吗？**
 
