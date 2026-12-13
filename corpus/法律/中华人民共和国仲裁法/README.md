@@ -6,3 +6,5 @@
 | --- | --- | --- | --- | --- | --- |
 | [2025-09-12](versions/2025-09-12.md) | 文件名日期 | 中华人民共和国仲裁法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=58d7569a322b4eca9b22feaa4f5d7d4f>) |
 | [2017-09-01](versions/2017-09-01.md) | 文件名日期 | 中华人民共和国仲裁法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf86e5b0a69>) |
+| [2009-08-27](versions/2009-08-27.md) | 上游标注日期 | 中华人民共和国仲裁法 | — | 待核验 | [官网线索](<https://www.audit.gov.cn/n7/n34/n58/c109684/content.html>) |
+| [1994-08-31](versions/1994-08-31.md) | 上游标注日期 | 中华人民共和国仲裁法 | — | 待核验 | [官网线索](<https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/199408/t19940801_444148.html>) |
