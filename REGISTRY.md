@@ -7,14 +7,14 @@
 | 任务 | 文献 | 优先级 | 全文版本 | 独立文件 |
 | --- | --- | --- | --- | --- |
 | [L001](#l001) | 中华人民共和国宪法 | P0 | `█████░░░░░` **54.5%** · 6/11 | `██████████` **100%** · 7/7 |
-| [L002](#l002) | 中华人民共和国民法典 | P0 | `░░░░░░░░░░` **0.0%** · 0/1 | — |
+| [L002](#l002) | 中华人民共和国民法典 | P0 | `██████████` **100%** · 1/1 | — |
 | [L003](#l003) | 中华人民共和国刑法 | P0 | `██░░░░░░░░` **25.0%** · 4/16 | `██████████` **100%** · 12/12 |
-| [L004](#l004) | 中华人民共和国民事诉讼法 | P0 | `░░░░░░░░░░` **0.0%** · 0/6 | — |
-| [L005](#l005) | 中华人民共和国刑事诉讼法 | P0 | `░░░░░░░░░░` **0.0%** · 0/4 | — |
-| [L006](#l006) | 中华人民共和国行政诉讼法 | P0 | `░░░░░░░░░░` **0.0%** · 0/3 | — |
-| [L007](#l007) | 中华人民共和国公司法 | P0 | `░░░░░░░░░░` **0.0%** · 0/7 | — |
-| [L008](#l008) | 中华人民共和国劳动法 | P0 | `░░░░░░░░░░` **0.0%** · 0/3 | — |
-| [L009](#l009) | 中华人民共和国劳动合同法 | P0 | `░░░░░░░░░░` **0.0%** · 0/2 | — |
+| [L004](#l004) | 中华人民共和国民事诉讼法 | P0 | `██████████` **100%** · 6/6 | — |
+| [L005](#l005) | 中华人民共和国刑事诉讼法 | P0 | `███████░░░` **75.0%** · 3/4 | — |
+| [L006](#l006) | 中华人民共和国行政诉讼法 | P0 | `██████████` **100%** · 3/3 | — |
+| [L007](#l007) | 中华人民共和国公司法 | P0 | `████████░░` **85.7%** · 6/7 | — |
+| [L008](#l008) | 中华人民共和国劳动法 | P0 | `██████████` **100%** · 3/3 | — |
+| [L009](#l009) | 中华人民共和国劳动合同法 | P0 | `██████████` **100%** · 2/2 | — |
 
 ## L001
 
@@ -47,7 +47,7 @@
 
 | 日期 | 对象 | 收录情况 | 来源 |
 | --- | --- | --- | --- |
-| 2020-05-28 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=ff808081729d1efe01729d50b5c500bf) |
+| 2020-05-28 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B0%91%E6%B3%95%E5%85%B8/versions/2020-05-28.md) | [核对依据](https://flk.npc.gov.cn/detail?id=ff808081729d1efe01729d50b5c500bf) |
 
 ## L003
 
@@ -90,12 +90,12 @@
 
 | 日期 | 对象 | 收录情况 | 来源 |
 | --- | --- | --- | --- |
-| 1991-04-09 | 全文 | 待收录 | [核对依据](https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/199104/t19910409_444140.html) |
-| 2007-10-28 | 全文 | 待收录 | [核对依据](https://quwei.bjtzh.gov.cn/jjw/djfg/gjflfg/2026052913401039024/index.shtml) |
-| 2012-08-31 | 全文 | 待收录 | [核对依据](https://www.court.gov.cn/zixun/xiangqing/4941.html) |
-| 2017-06-27 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf856910a05) |
-| 2021-12-24 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=ff8081817ed766ea017ee6ab99ad1cbc) |
-| 2023-09-01 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=ff8081818a21dc13018b425303b7086d) |
+| 1991-04-09 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B0%91%E4%BA%8B%E8%AF%89%E8%AE%BC%E6%B3%95/versions/1991-04-09.md) | [核对依据](https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/199104/t19910409_444140.html) |
+| 2007-10-28 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B0%91%E4%BA%8B%E8%AF%89%E8%AE%BC%E6%B3%95/versions/2007-10-28.md) | [核对依据](https://quwei.bjtzh.gov.cn/jjw/djfg/gjflfg/2026052913401039024/index.shtml) |
+| 2012-08-31 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B0%91%E4%BA%8B%E8%AF%89%E8%AE%BC%E6%B3%95/versions/2012-08-31.md) | [核对依据](https://www.court.gov.cn/zixun/xiangqing/4941.html) |
+| 2017-06-27 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B0%91%E4%BA%8B%E8%AF%89%E8%AE%BC%E6%B3%95/versions/2017-06-27.md) | [核对依据](https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf856910a05) |
+| 2021-12-24 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B0%91%E4%BA%8B%E8%AF%89%E8%AE%BC%E6%B3%95/versions/2021-12-24.md) | [核对依据](https://flk.npc.gov.cn/detail?id=ff8081817ed766ea017ee6ab99ad1cbc) |
+| 2023-09-01 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E6%B0%91%E4%BA%8B%E8%AF%89%E8%AE%BC%E6%B3%95/versions/2023-09-01.md) | [核对依据](https://flk.npc.gov.cn/detail?id=ff8081818a21dc13018b425303b7086d) |
 
 ## L005
 
@@ -104,9 +104,9 @@
 | 日期 | 对象 | 收录情况 | 来源 |
 | --- | --- | --- | --- |
 | 1979-07-01 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1d1b81b01351) |
-| 1996-03-17 | 全文 | 待收录 | [核对依据](https://quwei.bjtzh.gov.cn/jjw/djfg/gjflfg/2026052914082170429/index.shtml) |
-| 2012-03-14 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf73b09063b) |
-| 2018-10-26 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1d1b81b01351) |
+| 1996-03-17 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E4%BA%8B%E8%AF%89%E8%AE%BC%E6%B3%95/versions/1996-03-17.md) | [核对依据](https://quwei.bjtzh.gov.cn/jjw/djfg/gjflfg/2026052914082170429/index.shtml) |
+| 2012-03-14 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E4%BA%8B%E8%AF%89%E8%AE%BC%E6%B3%95/versions/2012-03-14.md) | [核对依据](https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf73b09063b) |
+| 2018-10-26 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%88%91%E4%BA%8B%E8%AF%89%E8%AE%BC%E6%B3%95/versions/2018-10-26.md) | [核对依据](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1d1b81b01351) |
 
 ## L006
 
@@ -114,9 +114,9 @@
 
 | 日期 | 对象 | 收录情况 | 来源 |
 | --- | --- | --- | --- |
-| 1989-04-04 | 全文 | 待收录 | [核对依据](https://gzb.nea.gov.cn/dtyw/tzgg/202308/t20230821_3246.html) |
-| 2014-11-01 | 全文 | 待收录 | [核对依据](https://public.huiji.gov.cn/D300101X/1276704.jhtml) |
-| 2017-06-27 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf858550a0f) |
+| 1989-04-04 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%A1%8C%E6%94%BF%E8%AF%89%E8%AE%BC%E6%B3%95/versions/1989-04-04.md) | [核对依据](https://gzb.nea.gov.cn/dtyw/tzgg/202308/t20230821_3246.html) |
+| 2014-11-01 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%A1%8C%E6%94%BF%E8%AF%89%E8%AE%BC%E6%B3%95/versions/2014-11-01.md) | [核对依据](https://public.huiji.gov.cn/D300101X/1276704.jhtml) |
+| 2017-06-27 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E8%AF%89%E8%AE%BC%E4%B8%8E%E9%9D%9E%E8%AF%89%E8%AE%BC%E7%A8%8B%E5%BA%8F%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E8%A1%8C%E6%94%BF%E8%AF%89%E8%AE%BC%E6%B3%95/versions/2017-06-27.md) | [核对依据](https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf858550a0f) |
 
 ## L007
 
@@ -125,12 +125,12 @@
 | 日期 | 对象 | 收录情况 | 来源 |
 | --- | --- | --- | --- |
 | 1993-12-29 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=ff8081818c9108eb018cb6922f750c07) |
-| 1999-12-25 | 全文 | 待收录 | [核对依据](https://www.gqb.gov.cn/news/2019/0605/46364.shtml) |
-| 2004-08-28 | 全文 | 待收录 | [核对依据](https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2004/art_fea65f23ab7f4a9683f1940bb3ef8952.html) |
-| 2005-10-27 | 全文 | 待收录 | [核对依据](https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/200510/t20051027_444341.html) |
-| 2013-12-28 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf76abb070d) |
-| 2018-10-26 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1cc98ad81134) |
-| 2023-12-29 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=ff8081818c9108eb018cb6922f750c07) |
+| 1999-12-25 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%B3%95/versions/1999-12-25.md) | [核对依据](https://www.gqb.gov.cn/news/2019/0605/46364.shtml) |
+| 2004-08-28 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%B3%95/versions/2004-08-28.md) | [核对依据](https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2004/art_fea65f23ab7f4a9683f1940bb3ef8952.html) |
+| 2005-10-27 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%B3%95/versions/2005-10-27.md) | [核对依据](https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/200510/t20051027_444341.html) |
+| 2013-12-28 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%B3%95/versions/2013-12-28.md) | [核对依据](https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf76abb070d) |
+| 2018-10-26 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%B3%95/versions/2018-10-26.md) | [核对依据](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1cc98ad81134) |
+| 2023-12-29 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%B3%95/versions/2023-12-29.md) | [核对依据](https://flk.npc.gov.cn/detail?id=ff8081818c9108eb018cb6922f750c07) |
 
 ## L008
 
@@ -138,9 +138,9 @@
 
 | 日期 | 对象 | 收录情况 | 来源 |
 | --- | --- | --- | --- |
-| 1994-07-05 | 全文 | 待收录 | [核对依据](https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/zcfg/fl_01/200410/t20041028_352508.shtml) |
-| 2009-08-27 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf6e3c00505) |
-| 2018-12-29 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f20f16ee11737) |
+| 1994-07-05 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E7%A4%BE%E4%BC%9A%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%8A%B3%E5%8A%A8%E6%B3%95/versions/1994-07-05.md) | [核对依据](https://www.chinamine-safety.gov.cn/zfxxgk/fdzdgknr/zcfg/fl_01/200410/t20041028_352508.shtml) |
+| 2009-08-27 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E7%A4%BE%E4%BC%9A%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%8A%B3%E5%8A%A8%E6%B3%95/versions/2009-08-27.md) | [核对依据](https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf6e3c00505) |
+| 2018-12-29 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E7%A4%BE%E4%BC%9A%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%8A%B3%E5%8A%A8%E6%B3%95/versions/2018-12-29.md) | [核对依据](https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f20f16ee11737) |
 
 ## L009
 
@@ -148,5 +148,5 @@
 
 | 日期 | 对象 | 收录情况 | 来源 |
 | --- | --- | --- | --- |
-| 2007-06-29 | 全文 | 待收录 | [核对依据](https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/200706/t20070601_444363.html) |
-| 2012-12-28 | 全文 | 待收录 | [核对依据](https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf74d7106b3) |
+| 2007-06-29 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E7%A4%BE%E4%BC%9A%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95/versions/2007-06-29.md) | [核对依据](https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/200706/t20070601_444363.html) |
+| 2012-12-28 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E7%A4%BE%E4%BC%9A%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%8A%B3%E5%8A%A8%E5%90%88%E5%90%8C%E6%B3%95/versions/2012-12-28.md) | [核对依据](https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf74d7106b3) |
