@@ -3,7 +3,7 @@ from datetime import date
 import json
 from pathlib import Path
 import re
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 CODES = {
     "宪法": "XF", "法律": "FL", "行政法规": "XZFG", "监察法规": "JCFG", "地方性法规": "DFXFG",
@@ -11,7 +11,7 @@ CODES = {
     "地方政府规章": "DFGZ", "规范性文件": "GFXW", "指导性案例": "ZDAL",
     "典型案例": "DXAL", "法学文献": "FXWX",
 }
-DATE_FIELDS = ("通过日期", "修订日期", "公布日期", "修正日期", "落款日期", "网页发布日期")
+DATE_FIELDS = ("通过日期", "修订日期", "公布日期", "修正日期", "落款日期", "网页发布日期", "文件名日期", "上游标注日期")
 ROOT = Path("corpus")
 
 
@@ -45,6 +45,44 @@ def check_registry(meta):
     require(meta["文献编号"] == doc_id(meta["类别"], first, suffix), f"文献编号错误 {name}")
 
 
+def source_link(m):
+    official = m["获取方式"] == "官方原文"
+    url = m["来源"] if official else m.get("官网链接")
+    if not url:
+        return "待核验"
+    host = urlsplit(url).hostname or ""
+    require(url.startswith(("https://", "http://")) and host, "无效来源链接")
+    if not official:
+        require(host.endswith(".gov.cn") or host == "news.12371.cn", "官网链接域名不符")
+    label = "官方原文" if official else "官网线索"
+    return f"[{label}](<{url}>)"
+
+
+def banner(m):
+    link = source_link(m)
+    if m["获取方式"] != "官方原文":
+        if link != "待核验":
+            link += " · " + m["校对状态"]
+        upstream = m.get("上游链接")
+        if upstream:
+            require(upstream.startswith("https://github.com/"), "无效上游链接")
+            link += f" · [上游资料](<{upstream}>)"
+    return "> " + link + " <!-- source -->"
+
+
+def strip_banner(body):
+    return re.sub(r"\A(\s*# [^\n]+\n)\n> [^\n]* <!-- source -->\n", r"\1", body, count=1)
+
+
+def sync_banner(path, m, write):
+    text = path.read_text()
+    header, body = text.split("\n---\n", 1)
+    first, rest = strip_banner(body).lstrip("\n").split("\n", 1)
+    expected = header + "\n---\n\n" + first + "\n\n" + banner(m) + "\n" + rest
+    if text != expected:
+        generated(path, expected, write)
+
+
 def read_version(path):
     header, body = path.read_text().split("\n---\n", 1)
     require(header.startswith("---\n"), path)
@@ -57,7 +95,7 @@ def read_version(path):
     require(m["日期依据"] in DATE_FIELDS and m.get(m["日期依据"]) == m["版本"], f"{path} 日期依据不符")
     require(path.parent.name == "versions" and path.stem == m["版本"], path)
     require(m["版本编号"] == m["文献编号"] + "@" + m["版本"], f"{path} 版本编号错误")
-    return m, body
+    return m, strip_banner(body)
 
 
 def generated(path, content, write):
@@ -94,6 +132,7 @@ def registry(docs, write=False):
                 and m["名称"] in [meta["名称"], *meta["历史名称"]], path)
         require(m["版本编号"] not in used, f"重复版本 {path}")
         used.add(m["版本编号"])
+        sync_banner(Path(path), m, write)
         versions.append(m)
     index = ["# 文献索引", "", f"共 {len(groups)} 部文献，{len(docs)} 份版本正文。按名称排序。", ""]
     for key, (folder, meta, versions) in sorted(groups.items(), key=lambda item: (item[1][1]["名称"], item[0])):
@@ -104,10 +143,10 @@ def registry(docs, write=False):
         nav = [f"# {title}", "", f"`{key}` · {meta['制定机关']} · [文献元数据](metadata.yaml)", ""]
         if meta["历史名称"]:
             nav.extend(["历史名称包括 " + "、".join(meta["历史名称"]), ""])
-        nav.extend(["| 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 |", "| --- | --- | --- | --- | --- |"])
+        nav.extend(["| 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |", "| --- | --- | --- | --- | --- | --- |"])
         for m in sorted(versions, key=lambda x: x["版本"], reverse=True):
             day = m["版本"]
-            nav.append(f"| [{day}](versions/{day}.md) | {m['日期依据']} | {m['名称']} | {m.get('文号','—')} | {m['校对状态']} |")
+            nav.append(f"| [{day}](versions/{day}.md) | {m['日期依据']} | {m['名称']} | {m.get('文号','—')} | {m['校对状态']} | {source_link(m)} |")
         generated(folder / "README.md", "\n".join(nav) + "\n", write)
     generated(ROOT / "INDEX.md", "\n".join(index) + "\n", write)
     return len(groups)

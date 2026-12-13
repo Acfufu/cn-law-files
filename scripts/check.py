@@ -10,8 +10,8 @@ from urllib.parse import quote, urlsplit
 from progress import build
 from versions import read_version, registry, require
 
-METHODS = {"官方原文", "文本提取", "OCR", "人工录入"}
-STATES = {"待校对", "机器校验", "人工校对", "复核完成"}
+METHODS = {"官方原文", "文本提取", "OCR", "人工录入", "上游整理"}
+STATES = {"待校对", "机器校验", "人工校对", "复核完成", "待核验"}
 
 
 def books():
@@ -22,7 +22,13 @@ def document(path):
     m, body = read_version(path)
     require(m["获取方式"] in METHODS and m["校对状态"] in STATES, path)
     url = urlsplit(m["来源"])
-    if m["获取方式"] == "官方原文":
+    if m["日期依据"] in ("文件名日期", "上游标注日期"):
+        require(m["校对状态"] == "待核验" and m["获取方式"] != "官方原文", path)
+    if m["获取方式"] == "上游整理":
+        require(m["来源"] == m.get("上游链接") and url.hostname == "github.com"
+                and m.get("上游版本") and m.get("上游编号") and m.get("获取日期"), path)
+        require(m.get("官网链接") or m["校对状态"] == "待核验", path)
+    elif m["获取方式"] == "官方原文":
         require(m.get("获取日期"), path)
         require(url.scheme in ("https", "http") and url.hostname, path)
     else:
@@ -78,6 +84,7 @@ def main():
         label = b["重复书号"] or ("书目" if b["类型"] == "待整理" else b["类型"])
         index.append(f"- [{key} {b['书名']}](collections/{key}/book.json) · {raw.parent.name} · {label} · [原件]({quote(str(raw))})")
     require(raws and raws == {p for p in Path("rawdata").rglob("*") if p.is_file()}, "原件与目录不符")
+    linked.update(p for p, m in docs.items() if m["获取方式"] == "上游整理")
     linked.update(build(docs, "--index" in sys.argv))
     require(set(docs) == linked, f"缺少书目映射 {set(docs)-linked}")
     catalog = Path("CATALOG.md")

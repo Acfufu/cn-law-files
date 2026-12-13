@@ -43,7 +43,7 @@
 
 想自己选书？在[馆藏目录](CATALOG.md)查到书号，把“一本待领取的书”换成“B003”或“B001 和 B003”。下次接着做，只需说“请按 AGENTS.md 继续我在转换看板上已领取的任务”。
 
-首次使用请先查看[环境和权限](CONTRIBUTING.md#环境和权限)。仓库可公开阅读，组织看板仍为私有。使用自动认领和提交流程需要仓库与看板的写入权限。
+首次使用请先查看[环境和权限](CONTRIBUTING.md#环境和权限)。仓库可公开阅读，组织看板可公开浏览。使用自动认领和提交流程需要仓库与看板的写入权限。
 
 ---
 
@@ -74,6 +74,19 @@
 | 某条文献在原书的哪一页 | [书目映射](collections/)按书号记录条目、位置、版本和正文路径 |
 | 某部法律有哪些版本，某地有哪些法规 | [文献库](corpus/INDEX.md)按类别、地区和版本组织整理后的正文，详见[分类与格式](corpus/README.md) |
 | 转录内容和原件是否一致 | [原始资料](rawdata/)保留原始文件，可用 Git LFS 按需下载 |
+
+### 四包原件与上游来源
+
+[法律](collections/B151/book.json)、[行政法规](collections/B152/book.json)、[监察法规](collections/B153/book.json)、[司法解释](collections/B154/book.json) 共 2,276 份 Word 文件。[四个原包](rawdata/法律文献汇集/2026-12-13/)按原样保存。书目记录包内路径和文件摘要。文件名日期仅用于定位，原目录名不代表本项目对效力的判断。
+
+版本导航和正文标题下的 **官方原文** 指向直接收录的官网页面。**官网线索** 用于对照同名同日的候选来源。**待核验** 表示正文、版本或来源仍需核实。覆盖率统计已收录版本，包含待核验文本。引用前请回到原件，尤其注意表格、插图和附件。
+
+本批官网链接和历史版本补充来自 [zaenzhang/lexorder-law-data v2026.12.12](https://github.com/zaenzhang/lexorder-law-data/releases/tag/v2026.12.12) 的全国性法规包，限上述四类及宪法历史版本。感谢以下上游项目，详见[来源清单及固定版本](https://github.com/zaenzhang/lexorder-law-data/blob/56c21711bcd278c962d61d05d7080dd9368e7bde/docs/sources.md)。
+
+- [whthomas/china-laws](https://github.com/whthomas/china-laws) 提供国家法律法规数据库链接和法规文本。
+- [LawRefBook/Laws](https://github.com/LawRefBook/Laws) 补充宪法、刑法等历史文本。
+- [13098806890/laws-data](https://github.com/13098806890/laws-data) 补充司法解释等材料。
+- [zaenzhang/lexorder-law-data](https://github.com/zaenzhang/lexorder-law-data) 整理检索索引和公司法等历史版本。
 
 ## 四、如何参与整理和纠错？
 
