@@ -2,7 +2,7 @@
 
 # 中文法律文献整理与共建
 
-[**馆藏目录**](CATALOG.md) | [**转换看板**](https://github.com/orgs/lean-cn-law/projects/2/views/2) | [**文献索引**](corpus/INDEX.md) | [**贡献指南**](CONTRIBUTING.md) | [**Agent 工作规程**](AGENTS.md) | [**主项目**](https://github.com/lean-cn-law/lean-cn-law)
+[**进度仪表盘**](DASHBOARD.md) | [**文献总目录**](REGISTRY.md) | [**馆藏目录**](CATALOG.md) | [**转换看板**](https://github.com/orgs/lean-cn-law/projects/2/views/2) | [**文献索引**](corpus/INDEX.md) | [**贡献指南**](CONTRIBUTING.md) | [**Agent 工作规程**](AGENTS.md) | [**主项目**](https://github.com/lean-cn-law/lean-cn-law)
 
 [![资料校验](https://github.com/lean-cn-law/cn-law-files/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/lean-cn-law/cn-law-files/actions/workflows/check.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1854C0.svg)](CONTRIBUTING.md)
@@ -12,9 +12,31 @@
 
 [LEAN-CHINA-LAW 主项目](https://github.com/lean-cn-law/lean-cn-law)研究如何用 Lean 4 对法律规则进行形式化建模与验证。本仓库关注这项工作的起点——找到版本准确、来源可查的法律文本。
 
+## 文献收集进度
+
+<!-- coverage:start -->
+全库共 **495** 部文献、**504** 份版本正文。前三项只统计已列入[目标目录](REGISTRY.md)的任务。
+
+| 收集指标 | 进度 |
+| --- | --- |
+| 目标文献至少一版 | `░░░░░░░░░░` **0.0%** · 0/9 |
+| 已知全文版本 | `░░░░░░░░░░` **0.0%** · 0/53 |
+| 独立修正案及决议 | `░░░░░░░░░░` **0.0%** · 0/19 |
+| 全库官方来源 | `██████████` **100%** · 504/504 |
+| 全库独立复核 | `░░░░░░░░░░` **0.0%** · 0/504 |
+
+[查看进度与缺口](DASHBOARD.md) · [认领法律文献](https://github.com/orgs/lean-cn-law/projects/3/views/2) · [浏览已收录正文](corpus/INDEX.md)
+<!-- coverage:end -->
+
 ## 一、复制一句话，让 Agent 开始工作
 
-将下面这句话发给能访问仓库和 GitHub Projects 的 AI 助手。
+从官方来源补齐法律历史版本时，复制这句话。
+
+```text
+请按 https://github.com/lean-cn-law/cn-law-files 的 AGENTS.md，从法律文献收集看板认领优先级最高且有缺口的可领取任务，核对官方全文，更新目录和进度并分批推送 Stacked PR。
+```
+
+整理电子书时，将下面这句话发给能访问仓库和 GitHub Projects 的 AI 助手。
 
 ```text
 请读取 https://github.com/lean-cn-law/cn-law-files 的 AGENTS.md，按规程从转换看板领取一本待领取的书，优先收录版本一致的官方全文，完成整理和校验，分批推送 Stacked PR 并更新看板。

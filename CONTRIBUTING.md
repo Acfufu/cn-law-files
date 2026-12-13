@@ -53,3 +53,21 @@ git switch -c work/B001/02
 2. 使用未占用的新书号建立 collections/Bxxx/book.json，沿用已有字段。“来源路径”为 rawdata 下的相对路径，“摘要”为原件的 SHA-256。“类型”取待整理、待检查、附件或重复。相同摘要在“重复书号”填首份书号。书号分配后保持稳定。
 3. 暂存原件，执行 `python3 scripts/check.py --index`，提交更新后的 CATALOG.md。合并后由维护者运行 `python3 scripts/board.py sync` 补齐卡片。附件和重复项跳过。
 4. 每批新增或更新版本时，按[版本规范](corpus/README.md)填写中文元数据，运行 `python3 scripts/check.py --index`，一并提交更改的索引、版本导航和书目。每批执行 `python3 scripts/check.py` 和 `git diff --cached --check`。推送和 PR 会触发 GitHub Actions。CI 校验 LFS 指针、书目映射、版本和正文格式，本地额外核对已下载原件。来源权威性、链接有效性、条文顺序与文字准确性由贡献者和复核者核对。
+
+## 法律文献收集
+
+[收集看板](https://github.com/orgs/lean-cn-law/projects/3/views/2)按文献组织任务，使用 L 编号。B 编号仍用于电子书。先从[总目录](REGISTRY.md)查缺失日期，再核对未合并 PR 和已认领任务。
+
+```bash
+python3 scripts/board.py mine --laws
+python3 scripts/board.py list --laws --status 待领取
+python3 scripts/board.py claim L001 --laws
+git fetch origin
+git switch --track origin/work/L001/01
+```
+
+任务号只用于协作。直接从官方来源收录的版本须与 registry 的文献编号和日期完全相符，可免建电子书映射。新增任务时在 registry/类别 下复制同类 JSON，分配未用的任务号，按实际沿革填写来源。修正案单列，缺失的全文不自行拼接。版本日期采用原文可核的公布、修正、修订或通过日期，记录相应依据。未能确认的只保留线索。
+
+更新正文后运行 `python3 scripts/check.py --index`，一并提交 README.md、DASHBOARD.md、REGISTRY.md、corpus/INDEX.md 和相关文献目录。CI 会按最新正文重算并检查结果。执行 `python3 -m unittest discover -s scripts` 测试统计和版本校验。按前述 Stacked PR 流程提交，stack.py 自动识别 L 分支并回填看板。维护者在合并后运行 `python3 scripts/board.py sync --laws` 更新看板进度，缺口仍在时可继续补收。
+
+文献覆盖率和版本覆盖率限定在已登记的收集计划。每个文献至少命中一份目标全文才计入覆盖。独立文件按其自身编号及日期精确匹配。官方来源率与独立复核率分母均为全库版本数，分别统计“官方原文”和“复核完成”。机器校验不计入独立复核。计划外文献见 corpus/INDEX.md。

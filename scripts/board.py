@@ -1,12 +1,14 @@
-"""Manage the private cn-law-files GitHub Project using the active gh account."""
+"""Manage the cn-law-files GitHub Projects using the active gh account."""
 import argparse
 import json
 from pathlib import Path
 import re
 import subprocess
+import time
 
 REPO = "lean-cn-law/cn-law-files"
 PROJECT = "PVT_kwDOFej--M4Bvrhw"
+LAW_PROJECT = "PVT_kwDOFej--M4BvsIM"
 BASE = f"https://github.com/{REPO}/blob/main/"
 q = lambda x: json.dumps(x, ensure_ascii=False)
 
@@ -26,6 +28,9 @@ def batch(lines):
 
 
 def inventory():
+    if PROJECT == LAW_PROJECT:
+        from progress import catalog
+        return catalog()
     result = {}
     for p in sorted(Path("collections").glob("*/book.json")):
         b = json.loads(p.read_text())
@@ -58,7 +63,7 @@ def snapshot():
                     states = {o["name"]: o["id"] for o in f["options"]}
         for item in project["items"]["nodes"]:
             title = (item["content"] or {}).get("title", "")
-            match = re.match(r"^(B[0-9]+) ", title)
+            match = re.match(r"^([BL][0-9]+) ", title)
             if match:
                 key = match[1]
                 if key in items:
@@ -87,19 +92,29 @@ def sync(books):
     for key, b in books.items():
         if key in items:
             continue
-        title = f"{key} {b['书名']} · {Path(b['原件']).parent.name}"
-        body = f"[书目]({BASE}collections/{key}/book.json) · [原件]({BASE}{quote(b['原件'])})"
-        if b["类型"] == "待检查":
-            body += "\n\n内嵌压缩包，需先检查内容及权限。"
+        if PROJECT == LAW_PROJECT:
+            title = f"{key} {b['名称']} · {b['优先级']}"
+            body = f"[版本清单]({BASE}REGISTRY.md#{key.lower()}) · [目录依据]({b['目录依据']})"
+        else:
+            title = f"{key} {b['书名']} · {Path(b['原件']).parent.name}"
+            body = f"[书目]({BASE}collections/{key}/book.json) · [原件]({BASE}{quote(b['原件'])})"
+            if b.get("类型") == "待检查":
+                body += "\n\n内嵌压缩包，需先检查内容及权限。"
         lines.append(f'addProjectV2DraftIssue(input:{{projectId:{q(PROJECT)},title:{q(title)},body:{q(body)}}}){{projectItem{{id}}}}')
     batch(lines)
-    _, fields, states, items = snapshot()
+    for delay in (0, 1, 3, 5):
+        time.sleep(delay)
+        _, fields, states, items = snapshot()
+        if books.keys() <= items.keys():
+            break
+    else:
+        raise SystemExit("看板尚未返回全部新卡片，请稍后核对并重新同步")
     lines = []
     for key, b in books.items():
         row = items[key]
         if not row.get("认领人") and (not row.get("Status") or
-                (b["类型"] == "待检查" and row.get("Status") == "待领取")):
-            state = "有阻塞" if b["类型"] == "待检查" else "待领取"
+                (b.get("类型") == "待检查" and row.get("Status") == "待领取")):
+            state = "有阻塞" if b.get("类型") == "待检查" else "待领取"
             lines.append(change(row, fields, states, "Status", state))
     batch(lines)
 
@@ -123,17 +138,36 @@ def claim(key, login, fields, states, items):
     print(key, login, branch)
 
 
+def law_progress(books):
+    from progress import counts
+    from versions import ROOT, read_version
+    actual = {read_version(p)[0]["版本编号"] for p in ROOT.rglob("versions/*.md")}
+    result = {}
+    for key, task in books.items():
+        _, (n, total), (a, amendments) = counts([task], actual)
+        result[key] = f"全文 {n}/{total}" + (f" · 独立文件 {a}/{amendments}" if amendments else "")
+    return result
+
+
 def main():
+    global PROJECT
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=["sync", "list", "mine", "claim", "update"])
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--status")
     parser.add_argument("--prs")
     parser.add_argument("--note")
+    parser.add_argument("--laws", action="store_true", help="使用法律文献收集看板")
     args = parser.parse_args()
+    if args.laws:
+        PROJECT = LAW_PROJECT
     books = inventory()
     if args.action == "sync":
         sync(books)
+        if args.laws:
+            _, fields, states, items = snapshot()
+            batch([change(items[k], fields, states, "进度", v) for k,v in law_progress(books).items()
+                   if items[k].get("进度") != v])
         return
     login, fields, states, items = snapshot()
     if args.action in ("list", "mine"):
@@ -145,7 +179,7 @@ def main():
             print(row["title"], row.get("Status"), row.get("认领人", ""), row.get("进度", ""), row.get("关联 PR", ""))
         return
     if not args.ids or not set(args.ids) <= (books.keys() & items.keys()):
-        parser.error("请提供可用书号，可一次指定多本")
+        parser.error("请提供有效的任务编号")
     for key in args.ids:
         if args.action == "claim":
             claim(key, login, fields, states, items)
@@ -153,12 +187,15 @@ def main():
         row = items[key]
         if row.get("认领人") != login:
             raise SystemExit(f"{key} 非本人任务")
-        entries = books[key]["条目"]
-        mapped = [e for e in entries if e["路径"]]
-        from check import document
-        methods = [document(Path(e["路径"]))["获取方式"] for e in mapped]
-        progress = (f"{len(mapped)}/{len(entries)} · 官方 {methods.count('官方原文')} · OCR {methods.count('OCR')}"
-                    if entries else "待拆目")
+        if args.laws:
+            progress = law_progress({key: books[key]})[key]
+        else:
+            entries = books[key]["条目"]
+            mapped = [e for e in entries if e["路径"]]
+            from check import document
+            methods = [document(Path(e["路径"]))["获取方式"] for e in mapped]
+            progress = (f"{len(mapped)}/{len(entries)} · 官方 {methods.count('官方原文')} · OCR {methods.count('OCR')}"
+                        if entries else "待拆目")
         values = {"进度": progress,
                   "Status": args.status, "关联 PR": args.prs, "备注": args.note}
         if args.status and args.status not in ("处理中", "待审核", "有阻塞"):

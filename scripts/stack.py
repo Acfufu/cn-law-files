@@ -4,6 +4,7 @@ import re
 import subprocess
 from pathlib import Path
 
+import board
 from board import REPO, snapshot
 
 
@@ -23,12 +24,14 @@ def main():
     parser.add_argument("body", type=Path)
     args = parser.parse_args()
     branch = run("git", "branch", "--show-current")
-    match = re.fullmatch(r"work/(B\d{3,})/(\d{2,})", branch)
+    match = re.fullmatch(r"work/([BL]\d{3,})/(\d{2,})", branch)
     if not match or run("git", "status", "--porcelain"):
         parser.error("请先在 work/Bxxx/01 等分支完成提交并保持工作区干净")
     key, part = match[1], int(match[2])
     if not args.body.read_text().strip() or run("gh", "repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner") != REPO:
         parser.error("请核对仓库与 PR 正文")
+    if key.startswith("L"):
+        board.PROJECT = board.LAW_PROJECT
     user, _, _, items = snapshot()
     if items[key].get("认领人") != user:
         parser.error("请先认领")
@@ -49,7 +52,7 @@ def main():
               "--body-file", str(args.body))
     print(url)
     prs = (items[key].get("关联 PR", "") + " " + url).strip()
-    subprocess.run(["python3", "scripts/board.py", "update", key, "--status", "待审核", "--prs", prs], check=True)
+    subprocess.run(["python3", "scripts/board.py", "update", key, "--status", "待审核", "--prs", prs] + (["--laws"] if key.startswith("L") else []), check=True)
 
 
 if __name__ == "__main__":
