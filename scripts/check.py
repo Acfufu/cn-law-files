@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
+from progress import build
 from versions import read_version, registry, require
 
 METHODS = {"官方原文", "文本提取", "OCR", "人工录入"}
@@ -77,6 +78,7 @@ def main():
         label = b["重复书号"] or ("书目" if b["类型"] == "待整理" else b["类型"])
         index.append(f"- [{key} {b['书名']}](collections/{key}/book.json) · {raw.parent.name} · {label} · [原件]({quote(str(raw))})")
     require(raws and raws == {p for p in Path("rawdata").rglob("*") if p.is_file()}, "原件与目录不符")
+    linked.update(build(docs, "--index" in sys.argv))
     require(set(docs) == linked, f"缺少书目映射 {set(docs)-linked}")
     catalog = Path("CATALOG.md")
     content = "\n".join(index) + "\n"

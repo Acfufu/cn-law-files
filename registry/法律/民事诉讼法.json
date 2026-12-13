@@ -1,0 +1,36 @@
+{
+  "任务": "L004",
+  "优先级": "P0",
+  "类别": "法律",
+  "部门": "诉讼与非诉讼程序法",
+  "名称": "中华人民共和国民事诉讼法",
+  "文献编号": "CN-FL-中华人民共和国民事诉讼法",
+  "目录依据": "https://www.npc.gov.cn/c2/c30834/202603/P020260316580245162685.pdf",
+  "已知版本": [
+    {
+      "日期": "1991-04-09",
+      "依据": "https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/199104/t19910409_444140.html"
+    },
+    {
+      "日期": "2007-10-28",
+      "依据": "https://quwei.bjtzh.gov.cn/jjw/djfg/gjflfg/2026052913401039024/index.shtml"
+    },
+    {
+      "日期": "2012-08-31",
+      "依据": "https://www.court.gov.cn/zixun/xiangqing/4941.html"
+    },
+    {
+      "日期": "2017-06-27",
+      "依据": "https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf856910a05"
+    },
+    {
+      "日期": "2021-12-24",
+      "依据": "https://flk.npc.gov.cn/detail?id=ff8081817ed766ea017ee6ab99ad1cbc"
+    },
+    {
+      "日期": "2023-09-01",
+      "依据": "https://flk.npc.gov.cn/detail?id=ff8081818a21dc13018b425303b7086d"
+    }
+  ],
+  "独立文件": []
+}
