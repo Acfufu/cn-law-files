@@ -80,7 +80,7 @@
 - **认领书目**　在[转换看板](https://github.com/orgs/lean-cn-law/projects/2/views/2)选择一本或多本书。每本书一张卡片，使用独立分支，无需创建 Issue。
 - **分批提交**　第一份 PR 提交目录清单，后续 PR 按专题分批提交正文，每一批以先前一批的分支为基础。具体操作见 [Stacked PR 指南](CONTRIBUTING.md#分批提交-stacked-pr)。
 - **参与纠错**　任何人都可以随时对照同版本官方原文或原件，直接提交纠错 PR，附上改动前后文字、来源链接和条号或页码。无需认领整本书。尤其留意否定词、例外条件、金额和日期。
-- **自动合并**　通过 [stack.py](CONTRIBUTING.md#官方原文自动合并) 提交的官网原文，在来源比对和 [CI 校验](.github/workflows/check.yml)通过后自动合并。无需人工审批或独立复核。
+- **自动合并**　符合[收录条件](CONTRIBUTING.md#官方原文自动合并)的官网原文，在来源比对和 [CI 校验](.github/workflows/check.yml)通过后自动合并。无需人工审批或独立复核。
 
 ## 五、常见问题
 
