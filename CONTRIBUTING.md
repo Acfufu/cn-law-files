@@ -1,48 +1,55 @@
-# 贡献指南
+# 共建操作指南
 
-每个 Issue 写明资料路径、版本、物理页码和任务类型。认领前检查重叠范围。每个 PR 聚焦同一资料的连续页码或一组相关纠错。
+## 环境和权限
 
-## 转录格式
-
-在资料的 chapters 目录下按阅读顺序创建 `001-标题.md`。沿用已有编号，跨页章节在换页处插入标记。PDF 从第 1 个物理页开始计数，另有印刷页码时一并注明。无固定页码的文档用标题和段落定位。
-
-```markdown
-# 原文标题
-
-<!-- 页码：PDF 3，印刷页 1 -->
-
-原文段落
-```
-
-Word 可用 `<!-- 定位：第二章 第三段 -->`。表格优先用 Markdown，合并单元格可用 HTML 表格。保留脚注与正文的对应关系。
-
-把资料 README 的“尚未转换”替换为进度表。逐项记录章节链接、页码、状态和疑点。未覆盖范围保持未转换。转换后由人工对照原件确认，再由另一位贡献者独立复核。
-
-| 章节 | 范围 | 状态 | 疑点 |
-| --- | --- | --- | --- |
-| [标题](chapters/001-标题.md) | PDF 1–3 | 机器转换 | 第 2 页末字待核 |
-
-状态依次为未转换、机器转换、人工校对、复核完成。修改已复核的文字后，重新标明受影响部分的校对状态。
-
-## 新增原件
-
-确认有权分享，核实来源、版本、授权范围和个人信息。公开发布前逐项确认原件和转录的分发许可。不要为整个资料库推定统一授权。
-
-在 `books/系列/分组/书名/` 下创建 original.pdf 或保留其他原始扩展名，另建 README.md、metadata.yaml 和 chapters/.gitkeep。不同版本分目录存放。原件由 .gitattributes 配置 Git LFS。metadata.yaml 沿用现有样例，每行一个键，值用 JSON 双引号字符串，填写 title、source、version、rights、sha256。用 `sha256sum` 计算原件摘要。先暂存原件，再执行 `python3 scripts/check.py --index` 更新馆藏目录。
-
-## 提交
-
-使用 Python 3.10 或更新版本。运行 `python3 scripts/check.py` 校验元数据、Git 暂存区中的 LFS 指针、本地已下载原件和章节格式。文字准确性需要对照原件检查。
+使用 Python 3.10+、Git、Git LFS 和 GitHub CLI。组织成员需要仓库和[转换看板](https://github.com/orgs/lean-cn-law/projects/2/views/2)的写入权限。首次使用可执行以下命令，已克隆时跳过 clone。缺少 project 权限时执行 `gh auth refresh -h github.com -s project`。
 
 ```bash
-git add -- "$book/chapters" "$book/README.md"
-git diff --cached --check
-git diff --cached
-git commit -m '转录公司法及司法解释全书增补文件第 1 页'
-git push -u origin HEAD
-gh pr create --web
+git lfs install
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/lean-cn-law/cn-law-files.git
+cd cn-law-files
+gh auth status
+python3 scripts/board.py mine
+python3 scripts/board.py list --status 待领取
 ```
 
-上例沿用首页的 book 变量和工作分支。新增资料时另行暂存元数据、原件和 CATALOG.md。PR 中关联 Issue，注明转换工具、校对人、页码和存疑位置。
+## 领取与续做
 
-每次推送或提交 PR 时，[GitHub Actions](.github/workflows/check.yml) 会自动运行资料校验。工作流跳过 LFS 原件下载，仅核对指针和元数据中的摘要。请在本地校验已下载的原件。
+以下命令以 B001、B002 为例，按需替换。先核对当前登录账号。每本书使用独立分支，认领时创建远端首个分支防止并发抢占。同批任务逐本认领，失败后用 mine 查看已成功的部分。
+
+```bash
+python3 scripts/board.py claim B001 B002
+git fetch origin
+git switch --track origin/work/B001/01
+raw=$(python3 -c 'import json; print(json.load(open("collections/B001/book.json"))["raw"])')
+git lfs pull --include="$raw" --exclude=""
+python3 scripts/check.py
+```
+
+已有本地分支直接切换。多书并行时使用独立 worktree。远端分支已存在而卡片仍未登记时，请维护者核对分支创建记录、提交和未关闭 PR 后修复卡片。不要覆盖已有分支。遇阻执行 `python3 scripts/board.py update B001 --status 有阻塞 --note "具体原因"`。
+
+## 分批提交 Stacked PR
+
+第一批只提交目录映射，后续每批建议收录 5～10 份相关文献，长篇可单独提交。参照[格式说明](corpus/README.md)。发布脚本会推送当前分支、创建指向前序分支的 PR，记录链接并更新进度。首次发布前，按 .github/pull_request_template.md 在仓库外写好本批 PR 正文。
+
+```bash
+git add collections/B001/book.json
+git diff --cached --check
+git diff --cached
+git commit -m 'B001 建立文献清单'
+python3 scripts/stack.py '建立文献清单' /tmp/B001-01.md
+git switch -c work/B001/02
+```
+
+第二批从第一批末尾分出，暂存本批正文及映射，提交后用新的标题和正文文件再次运行 stack.py。后续按 03、04 顺延。每批先核对前序 PR 的 head 与当前分支祖先关系。只修订已有 PR 时向原分支推送，再用 board.py update 刷新卡片。若 PR 已创建而更新失败，用 `--prs` 补录完整链接列表，不重复创建。
+
+按栈底到栈顶审核合并。前序合并后执行 `git fetch origin`，核对下一层差异，将其 base 改为 main。若 squash 或 rebase 合并造成重复提交，使用前序合并前的准确 head SHA 作为分界，在下一层分支执行 `git rebase --onto origin/main <前序原始SHA>`，检查差异并获授权后使用 `git push --force-with-lease`。逐层处理剩余分支，确认新 base 后再删除旧分支。不要改写他人的提交。
+
+认领人可以更新处理中、待审核和有阻塞。审核者按实际进度移至待复核，所有批次合并并独立复核后再移至已完成。进度显示已映射条目数与目录条目总数。
+
+## 新增书目和校验
+
+1. 核实来源和分发范围。原件放入 rawdata，按来源保留子目录，检查 Git LFS 指针。
+2. 使用未占用的新书号建立 collections/Bxxx/book.json，沿用已有字段。source 为 rawdata 下的相对路径，sha256 为原件摘要。kind 取待整理、待检查、附件或重复。相同摘要在 duplicate_of 填首份书号。书号分配后保持稳定。
+3. 暂存原件，执行 `python3 scripts/check.py --index`，提交更新后的 CATALOG.md。合并后由维护者运行 `python3 scripts/board.py sync` 补齐卡片。附件和重复项跳过。
+4. 每批执行 `python3 scripts/check.py` 和 `git diff --cached --check`。推送和 PR 会触发 GitHub Actions。CI 校验 LFS 指针、书目映射、版本和正文格式，本地额外核对已下载原件。来源权威性、链接有效性、条文顺序与文字准确性由贡献者和复核者核对。
