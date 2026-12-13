@@ -1,0 +1,2 @@
+**/original.* filter=lfs diff=lfs merge=lfs -text
+*.md text eol=lf
