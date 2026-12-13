@@ -43,16 +43,26 @@ git switch -c work/B001/02
 
 第二批从第一批末尾分出，暂存本批正文及映射，提交后用新的标题和正文文件再次运行 stack.py。后续按 03、04 顺延。每批先核对前序 PR 的 head 与当前分支祖先关系。只修订已有 PR 时向原分支推送，再用 board.py update 刷新卡片。若 PR 已创建而更新失败，用 `--prs` 补录完整链接列表，不重复创建。
 
-按栈底到栈顶审核合并。前序合并后执行 `git fetch origin`，核对下一层差异，将其 base 改为 main。若 squash 或 rebase 合并造成重复提交，使用前序合并前的准确 head SHA 作为分界，在下一层分支执行 `git rebase --onto origin/main <前序原始SHA>`，检查差异并获授权后使用 `git push --force-with-lease`。逐层处理剩余分支，确认新 base 后再删除旧分支。不要改写他人的提交。
+按栈底到栈顶合并。前序合并后执行 `git fetch origin`，核对下一层差异，将其 base 改为 main。若 squash 或 rebase 合并造成重复提交，使用前序合并前的准确 head SHA 作为分界，在下一层分支执行 `git rebase --onto origin/main <前序原始SHA>`，检查差异并获授权后使用 `git push --force-with-lease`。逐层处理剩余分支，确认新 base 后再删除旧分支。不要改写他人的提交。
 
-认领人可以更新处理中、待审核和有阻塞。审核者按实际进度移至待复核，所有批次合并并独立复核后再移至已完成。进度显示已映射条目数与目录条目总数。
+看板只保留待领取、处理中、已完成和有阻塞。提交后保持处理中，全部目标合入 main 后即可标为已完成。无法取得缺失版本时标为有阻塞并注明原因。完成后仍可继续纠错。
+
+## 官方原文自动合并
+
+项目无需人工审批或独立复核。具备合并权限的贡献者使用 stack.py 发布到 main 时，脚本自动比对官网原文并等待 GitHub 的 check 通过，按核验的提交合并。已发布的 PR 在调整 base、更新提交或网络恢复后，可从最新 main 运行 `python3 scripts/automerge.py 123`，将 123 换成 PR 编号。合并后用 board.py update 更新对应卡片。
+
+自动合并只处理新增的“官方原文”版本及配套导航、元数据和书目映射。校对状态填“机器校验”，保留来源和获取日期。官网须能通过 HTTPS 读取并匹配标题和正文。草稿、未解决的疑点、来源不匹配、混合代码改动、OCR 和纠错 PR 不自动合并。其他 PR 仍需通过 CI。
+
+## 持续纠错
+
+任何人都可从 main 直接提交纠错 PR，无需认领。写明版本编号、原文位置、改动前后文字和同版来源。只纠正收录偏差，保留原始文件中的表述。实际修法请新增版本。
 
 ## 新增书目和校验
 
 1. 核实来源和分发范围。原件放入 rawdata，按来源保留子目录，检查 Git LFS 指针。
 2. 使用未占用的新书号建立 collections/Bxxx/book.json，沿用已有字段。“来源路径”为 rawdata 下的相对路径，“摘要”为原件的 SHA-256。“类型”取待整理、待检查、附件或重复。相同摘要在“重复书号”填首份书号。书号分配后保持稳定。
 3. 暂存原件，执行 `python3 scripts/check.py --index`，提交更新后的 CATALOG.md。合并后由维护者运行 `python3 scripts/board.py sync` 补齐卡片。附件和重复项跳过。
-4. 每批新增或更新版本时，按[版本规范](corpus/README.md)填写中文元数据，运行 `python3 scripts/check.py --index`，一并提交更改的索引、版本导航和书目。每批执行 `python3 scripts/check.py` 和 `git diff --cached --check`。推送和 PR 会触发 GitHub Actions。CI 校验 LFS 指针、书目映射、版本和正文格式，本地额外核对已下载原件。来源权威性、链接有效性、条文顺序与文字准确性由贡献者和复核者核对。
+4. 每批新增或更新版本时，按[版本规范](corpus/README.md)填写中文元数据，运行 `python3 scripts/check.py --index`，一并提交更改的索引、版本导航和书目。每批执行 `python3 scripts/check.py` 和 `git diff --cached --check`。推送和 PR 会触发 GitHub Actions。CI 校验 LFS 指针、书目映射、版本和正文格式，本地额外核对已下载原件。来源权威性、链接有效性、条文顺序与文字准确性可由社区持续核对。
 
 ## 法律文献收集
 
@@ -70,6 +80,6 @@ git switch --track origin/work/L001/01
 
 更新正文后运行 `python3 scripts/check.py --index`，一并提交 README.md、DASHBOARD.md、REGISTRY.md、corpus/INDEX.md 和相关文献目录。CI 会按最新正文重算并检查结果。执行 `python3 -m unittest discover -s scripts` 测试统计和版本校验。按前述 Stacked PR 流程提交，stack.py 自动识别 L 分支并回填看板。维护者在合并后运行 `python3 scripts/board.py sync --laws` 更新看板进度，缺口仍在时可继续补收。
 
-文献覆盖率和版本覆盖率限定在已登记的收集计划。每个文献至少命中一份目标全文才计入覆盖。独立文件按其自身编号及日期精确匹配。官方来源率与独立复核率分母均为全库版本数，分别统计“官方原文”和“复核完成”。机器校验不计入独立复核。计划外文献见 corpus/INDEX.md。
+文献覆盖率和版本覆盖率限定在已登记的收集计划。每个文献至少命中一份目标全文才计入覆盖。独立文件按其自身编号及日期精确匹配。官方来源率统计全库版本中“官方原文”的占比。计划外文献见 corpus/INDEX.md。
 
-法律文献看板的“待合并”表示对应 PR 已提交、尚未合入主分支。卡片直接列出版本、正文链接和缺口。运行 `python3 scripts/board.py sync --laws` 前，先推送生成清单的提交。同步优先使用与本地清单一致的 main，否则链接到已推送的提交。合并后在更新的 main 上再次同步即可切回主分支。手写备注请放在自动生成的清单区域外。
+卡片直接列出版本、正文链接和缺口。运行 `python3 scripts/board.py sync --laws` 前，先推送生成清单的提交。同步优先使用与本地清单一致的 main，否则链接到已推送的提交。合并后在更新的 main 上再次同步即可切回主分支。手写备注请放在自动生成的清单区域外。

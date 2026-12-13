@@ -41,11 +41,14 @@ class Workflow(unittest.TestCase):
             for part, expected in (("01", "main"), ("02", "work/B001/01")):
                 branch = f"work/B001/{part}"
                 def run(*cmd):
+                    if cmd[1:3] == ("pr", "create"):
+                        return "https://github.com/" + board.REPO + "/pull/10"
                     return {"branch": branch, "repo": board.REPO, "pr": "OPEN"}.get(cmd[1], "")
                 with patch.object(stack, "run", side_effect=run) as calls, \
                      patch.object(stack, "snapshot", return_value=("alice", {}, {}, {"B001": {"认领人": "alice"}})), \
-                     patch.object(stack, "subprocess"), patch("sys.argv", ["stack.py", "test", str(body)]):
+                     patch.object(stack.automerge, "merge", return_value=False) as merge, patch.object(stack, "subprocess"), patch("sys.argv", ["stack.py", "test", str(body)]):
                     stack.main()
+                    self.assertEqual(merge.called, expected == "main")
                     self.assertEqual(calls.call_args.args[0:7], ("gh", "pr", "create", "--base", expected, "--head", branch))
 
 
