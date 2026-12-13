@@ -155,7 +155,11 @@ def main():
             raise SystemExit(f"{key} 非本人任务")
         entries = books[key]["entries"]
         mapped = [e for e in entries if e["path"]]
-        values = {"进度": f"{len(mapped)}/{len(entries)}" if entries else "待拆目",
+        from check import document
+        methods = [document(Path(e["path"]))["source_type"] for e in mapped]
+        progress = (f"{len(mapped)}/{len(entries)} · 官方 {methods.count('official')} · OCR {methods.count('ocr')}"
+                    if entries else "待拆目")
+        values = {"进度": progress,
                   "Status": args.status, "关联 PR": args.prs, "备注": args.note}
         if args.status and args.status not in ("处理中", "待审核", "有阻塞"):
             parser.error("复核和完结由审核者在看板操作")
