@@ -45,4 +45,4 @@ gh pr create --web
 
 上例沿用首页的 book 变量和工作分支。新增资料时另行暂存元数据、原件和 CATALOG.md。PR 中关联 Issue，注明转换工具、校对人、页码和存疑位置。
 
-仓库附带 [GitHub Actions 校验配置示例](scripts/check.yml.example)。有工作流写入权限的维护者可将其移至 `.github/workflows/check.yml` 启用推送及 PR 校验。
+每次推送或提交 PR 时，[GitHub Actions](.github/workflows/check.yml) 会自动运行资料校验。工作流跳过 LFS 原件下载，仅核对指针和元数据中的摘要。请在本地校验已下载的原件。
