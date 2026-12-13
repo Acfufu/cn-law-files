@@ -10,3 +10,4 @@
 | [2005-10-27](versions/2005-10-27.md) | 修订日期 | 中华人民共和国公司法 | — | 机器校验 | [官方原文](<https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/200510/t20051027_444341.html>) |
 | [2004-08-28](versions/2004-08-28.md) | 修正日期 | 中华人民共和国公司法 | — | 机器校验 | [官方原文](<https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2004/art_fea65f23ab7f4a9683f1940bb3ef8952.html>) |
 | [1999-12-25](versions/1999-12-25.md) | 修正日期 | 中华人民共和国公司法 | — | 机器校验 | [官方原文](<https://www.gqb.gov.cn/news/2019/0605/46364.shtml>) |
+| [1993-12-29](versions/1993-12-29.md) | 通过日期 | 中华人民共和国公司法 | — | 待核验 | [官网线索](<https://zjdy.zjdafw.gov.cn/zjzb/ZJZB-1994-04-04.pdf>) |

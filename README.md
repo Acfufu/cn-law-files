@@ -15,14 +15,14 @@
 ## 文献收集进度
 
 <!-- coverage:start -->
-全库共 **2024** 部文献、**2507** 份版本正文。前三项只统计已列入[目标目录](REGISTRY.md)的任务。
+全库共 **2374** 部文献、**3021** 份版本正文。前三项只统计已列入[目标目录](REGISTRY.md)的任务。
 
 | 收集指标 | 进度 |
 | --- | --- |
 | 目标文献至少一版 | `██████████` **100%** · 9/9 |
-| 已知全文版本 | `██████░░░░` **67.9%** · 36/53 |
+| 已知全文版本 | `█████████░` **98.1%** · 52/53 |
 | 独立修正案及决议 | `██████████` **100%** · 19/19 |
-| 全库官方来源 | `██░░░░░░░░` **22.3%** · 559/2507 |
+| 全库官方来源 | `█░░░░░░░░░` **18.5%** · 559/3021 |
 
 [查看进度与缺口](DASHBOARD.md) · [认领法律文献](https://github.com/orgs/lean-cn-law/projects/3/views/2) · [浏览已收录正文](corpus/INDEX.md)
 <!-- coverage:end -->
@@ -87,6 +87,8 @@
 - [LawRefBook/Laws](https://github.com/LawRefBook/Laws) 补充宪法、刑法等历史文本。
 - [13098806890/laws-data](https://github.com/13098806890/laws-data) 补充司法解释等材料。
 - [zaenzhang/lexorder-law-data](https://github.com/zaenzhang/lexorder-law-data) 整理检索索引和公司法等历史版本。
+
+此次从上游补充 514 份版本文本，另有 [18 条待核验线索](docs/sources/待核验.md) 暂未计入正文。来源项目的许可适用于其各自声明的范围，参见 [china-laws](docs/sources/china-laws-LICENSE.txt) 和 [laws-data](docs/sources/laws-data-LICENSE.txt)。LawRefBook 未声明统一许可，本库仅取法律文件文本，并保留来源链接。
 
 ## 四、如何参与整理和纠错？
 
