@@ -71,3 +71,5 @@ git switch --track origin/work/L001/01
 更新正文后运行 `python3 scripts/check.py --index`，一并提交 README.md、DASHBOARD.md、REGISTRY.md、corpus/INDEX.md 和相关文献目录。CI 会按最新正文重算并检查结果。执行 `python3 -m unittest discover -s scripts` 测试统计和版本校验。按前述 Stacked PR 流程提交，stack.py 自动识别 L 分支并回填看板。维护者在合并后运行 `python3 scripts/board.py sync --laws` 更新看板进度，缺口仍在时可继续补收。
 
 文献覆盖率和版本覆盖率限定在已登记的收集计划。每个文献至少命中一份目标全文才计入覆盖。独立文件按其自身编号及日期精确匹配。官方来源率与独立复核率分母均为全库版本数，分别统计“官方原文”和“复核完成”。机器校验不计入独立复核。计划外文献见 corpus/INDEX.md。
+
+法律文献看板的“待合并”表示对应 PR 已提交、尚未合入主分支。卡片直接列出版本、正文链接和缺口。运行 `python3 scripts/board.py sync --laws` 前，先推送生成清单的提交。同步优先使用与本地清单一致的 main，否则链接到已推送的提交。合并后在更新的 main 上再次同步即可切回主分支。手写备注请放在自动生成的清单区域外。

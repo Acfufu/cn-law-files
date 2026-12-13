@@ -46,7 +46,7 @@ def snapshot():
         query = """{viewer{login} node(id:PROJECT){... on ProjectV2{
           public fields(first:40){nodes{... on ProjectV2Field{name id} ... on ProjectV2SingleSelectField{name id options{name id}}}}
           items(first:80,after:CURSOR){pageInfo{hasNextPage endCursor} nodes{
-            id content{... on DraftIssue{title}} fieldValues(first:30){nodes{
+            id content{... on DraftIssue{id title body}} fieldValues(first:30){nodes{
               ... on ProjectV2ItemFieldTextValue{text field{... on ProjectV2Field{name}}}
               ... on ProjectV2ItemFieldSingleSelectValue{name field{... on ProjectV2SingleSelectField{name}}}
             }}
@@ -68,7 +68,7 @@ def snapshot():
                 key = match[1]
                 if key in items:
                     raise SystemExit(f"重复任务 {key}")
-                row = {"id": item["id"], "title": title}
+                row = {"id": item["id"], "title": title, "draft": item["content"]}
                 for v in item["fieldValues"]["nodes"]:
                     if v and v.get("field"):
                         row[v["field"]["name"]] = v.get("text", v.get("name"))
@@ -85,16 +85,54 @@ def change(row, fields, states, name, value):
             + ',fieldId:' + q(fields[name]) + ',value:{' + val + '}}){projectV2Item{id}}')
 
 
+def published_base():
+    """Only link to a published revision with the same registry as the working tree."""
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    local = subprocess.check_output(["git", "hash-object", "REGISTRY.md"], text=True).strip()
+    remote = api('{repository(owner:"lean-cn-law",name:"cn-law-files"){'
+                 'main:object(expression:"main:REGISTRY.md"){oid} '
+                 'head:object(expression:"' + head + ':REGISTRY.md"){oid}}}')["repository"]
+    for field, ref in [("main", "main"), ("head", head)]:
+        if (remote[field] or {}).get("oid") == local:
+            return f"https://github.com/{REPO}/blob/{ref}/"
+    raise SystemExit("请先提交并推送与当前版本清单一致的分支")
+
+
+def law_body(key, task, base, old=""):
+    start, end = "<!-- law-list:start -->", "<!-- law-list:end -->"
+    registry = Path("REGISTRY.md").read_text()
+    section = registry.split(f"\n## {key}\n", 1)[1].split("\n## ", 1)[0].strip()
+    section = section.replace("](corpus/", f"]({base}corpus/")
+    link = f"[版本清单]({base}REGISTRY.md#{key.lower()})"
+    block = f"{start}\n{link}\n\n{section}\n{end}"
+    if start in old and end in old:
+        return old.split(start, 1)[0] + block + old.split(end, 1)[1]
+    legacy = f"[版本清单]({BASE}REGISTRY.md#{key.lower()}) · [目录依据]({task['目录依据']})"
+    notes = old.removeprefix(legacy).strip()
+    return block + ("\n\n" + notes if notes else "")
+
+
+def refresh_body(row, key, task, base):
+    draft = row["draft"]
+    body = law_body(key, task, base, draft["body"])
+    if body != draft["body"]:
+        return ('updateProjectV2DraftIssue(input:{draftIssueId:' + q(draft["id"])
+                + ',body:' + q(body) + '}){draftIssue{id}}')
+
+
 def sync(books):
     from urllib.parse import quote
     items = snapshot()[3]
+    base = published_base() if PROJECT == LAW_PROJECT else None
     lines = []
     for key, b in books.items():
         if key in items:
+            if base and (update := refresh_body(items[key], key, b, base)):
+                lines.append(update)
             continue
         if PROJECT == LAW_PROJECT:
             title = f"{key} {b['名称']} · {b['优先级']}"
-            body = f"[版本清单]({BASE}REGISTRY.md#{key.lower()}) · [目录依据]({b['目录依据']})"
+            body = law_body(key, b, base)
         else:
             title = f"{key} {b['书名']} · {Path(b['原件']).parent.name}"
             body = f"[书目]({BASE}collections/{key}/book.json) · [原件]({BASE}{quote(b['原件'])})"
@@ -198,9 +236,14 @@ def main():
                         if entries else "待拆目")
         values = {"进度": progress,
                   "Status": args.status, "关联 PR": args.prs, "备注": args.note}
-        if args.status and args.status not in ("处理中", "待审核", "有阻塞"):
+        if args.status and args.status not in ("处理中", "待合并" if args.laws else "待审核", "有阻塞"):
             parser.error("复核和完结由审核者在看板操作")
-        batch([change(row, fields, states, name, value) for name, value in values.items() if value])
+        changes = [change(row, fields, states, name, value) for name, value in values.items() if value]
+        if args.laws and args.prs:
+            update = refresh_body(row, key, books[key], published_base())
+            if update:
+                changes.append(update)
+        batch(changes)
 
 
 if __name__ == "__main__":

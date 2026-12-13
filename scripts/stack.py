@@ -52,7 +52,7 @@ def main():
               "--body-file", str(args.body))
     print(url)
     prs = (items[key].get("关联 PR", "") + " " + url).strip()
-    subprocess.run(["python3", "scripts/board.py", "update", key, "--status", "待审核", "--prs", prs] + (["--laws"] if key.startswith("L") else []), check=True)
+    subprocess.run(["python3", "scripts/board.py", "update", key, "--status", "待合并" if key.startswith("L") else "待审核", "--prs", prs] + (["--laws"] if key.startswith("L") else []), check=True)
 
 
 if __name__ == "__main__":
