@@ -13,7 +13,7 @@ from zipfile import ZipFile
 
 from board import REPO
 from progress import START, END
-from versions import fields, require
+from versions import fields, require, strip_banner
 
 LIMIT = 16 * 1024 * 1024
 
@@ -62,6 +62,7 @@ def compact(text):
 def verify(text):
     header, body = text.split("\n---\n", 1)
     meta = fields(header[4:])
+    body = strip_banner(body)
     require(meta["获取方式"] == "官方原文" and meta["校对状态"] == "机器校验"
             and "待核" not in body, "仅自动合并无待核项的机器校验官方原文")
     url = meta["来源"]

@@ -106,6 +106,8 @@ def build(docs, write=False):
         for is_extra in (False, True):
             for key, entry in targets(task, is_extra):
                 link = f"[查阅正文]({quote(paths[key])})" if key in paths else "待收录"
+                if key in actual and docs[paths[key]]["校对状态"] == "待核验":
+                    link += "（待核验）"
                 details.append(f"| {entry['日期']} | {entry.get('名称','全文')} | {link} | [核对依据]({entry['依据']}) |")
     if metrics[1][0] == metrics[1][1]:
         dash.append("已覆盖当前清单中所有全文版本。")

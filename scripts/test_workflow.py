@@ -94,6 +94,24 @@ class Versions(unittest.TestCase):
         with self.assertRaises(ValueError):
             versions.registry(docs)
 
+    def test_sources(self):
+        path = self.version()
+        m, original = versions.read_version(path)
+        versions.sync_banner(path, m, True)
+        versions.sync_banner(path, m, False)
+        self.assertIn("[官方原文](<https://example.org/doc>)", path.read_text())
+        self.assertEqual(versions.read_version(path)[1].strip(), original.strip())
+        m.update(获取方式="上游整理", 校对状态="待核验", 上游链接="https://github.com/example/data")
+        self.assertIn("待核验", versions.banner(m))
+        self.assertNotIn("官方原文", versions.banner(m))
+        m["官网链接"] = "https://flk.npc.gov.cn/detail?id=123"
+        self.assertIn("官网线索", versions.banner(m))
+        with self.assertRaises(ValueError):
+            versions.sync_banner(path, m, False)
+        m["官网链接"] = "https://gov.cn.example.org/file"
+        with self.assertRaises(ValueError):
+            versions.banner(m)
+
     def test_reject_legacy_and_wrong_dates(self):
         for args in [dict(版本编号="法释〔2025〕1号"), dict(版本="法释〔2025〕1号"),
                      dict(公布日期="2025-02-29"), dict(公布日期="2025-01-03")]:
