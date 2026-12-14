@@ -62,3 +62,33 @@ class Collection(unittest.TestCase):
         with patch.object(Path, "read_text", return_value="\n".join(data)):
             rows = list(history.reconcile(self.docs, []))
         self.assertEqual([row[0] for row in rows], ["编号关联", "同名同日", "日期待查", "同名异日", "名称未匹配"])
+
+    def test_official_id_unique(self):
+        first = self.docs["a"]
+        first["来源"] = history.FLK + "a1"
+        second = dict(first, 版本编号="b@2010-01-01",
+                      来源="http://FLK.NPC.GOV.CN/detail/?from=search&id=A1#top")
+        with self.assertRaisesRegex(ValueError, "a1.*a@2000.*b@2010"):
+            history.reference_index({"a": first, "b": second}, [])
+        self.assertIsNone(history.flk_id("https://example.org/detail?id=a1"))
+        with self.assertRaisesRegex(ValueError, "不唯一"):
+            history.flk_id(history.FLK + "a1&id=b2")
+
+    def test_hints_and_repeated_book_mappings(self):
+        self.docs["a"]["来源"] = history.FLK + "a1"
+        self.entry["官网链接"] = history.FLK + "a1"
+        with patch("builtins.print") as warn:
+            history.reference_index(self.docs, [self.book, self.book])
+            warn.assert_not_called()
+            self.docs["b"] = dict(self.docs["a"], 版本编号="b@2000-01-01", 获取方式="文本提取",
+                                  来源="rawdata/原件", 官网链接=history.FLK + "a1")
+            history.reference_index(self.docs, [self.book])
+            warn.assert_called_once_with("官网线索关联冲突", "a1", "a@2000-01-01 / b@2000-01-01")
+
+    def test_number_variants_only_warn(self):
+        self.docs["a"]["文号"] = "法释〔2021〕24号"
+        self.docs["b"] = dict(self.docs["a"], 版本编号="b@2021-12-30", 文号="法释 [２０２１] ２４ 号")
+        self.docs["c"] = dict(self.docs["a"], 版本编号="c@2021-12-30", 文号="法发（2021）24号")
+        with patch("builtins.print") as warn:
+            history.reference_index(self.docs, [])
+            warn.assert_called_once_with("文号重复，请核查", "法释〔2021〕24号", "a@2000-01-01 / b@2021-12-30")
