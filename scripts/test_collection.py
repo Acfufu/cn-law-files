@@ -93,6 +93,15 @@ class Collection(unittest.TestCase):
             history.reference_index(self.docs, [])
             warn.assert_called_once_with("文号重复，请核查", "法释〔2021〕24号", "a@2000-01-01 / b@2021-12-30")
 
+    def test_lawtext_supplement(self):
+        row = "a"*32 + "\t条例\t2024-12-06\t国务院\t行政法规"
+        other = "b"*32 + row[32:]
+        self.assertEqual(history.merge_rows([other], [], [row]), [row, other])
+        with self.assertRaises(ValueError):
+            history.merge_rows([row], [], [row])
+        with self.assertRaises(ValueError):
+            history.merge_rows([], [], [row.replace("12-06", "02-30")])
+
     def test_supplement(self):
         base = ["b"*32 + "\t原文\t2020-01-01\t甲\t法律"]
         new = ["a"*32 + "\t新增\t地方法规"]
