@@ -6,11 +6,11 @@
 
 ## 社区自助流程
 
-无需加入组织、申请 `project` 授权、创建 Issue 或运行 `board.py claim`。指定了具体文献的用户可以直接按[从 Fork 贡献](#从-fork-贡献)办理。
+收到 README 的通用请求时，Agent 自行完成以下步骤。用户无需加入组织、申请 `project` 授权或创建 Issue。社区自助只用个人 Fork，跳过 `board.py claim`、`stack.py` 和看板回填。指定了具体文献的用户可以直接按[从 Fork 贡献](#从-fork-贡献)办理。
 
 ### 自动选一项
 
-先续做本人尚未完成的社区 PR。没有时，从最新上游 `main` 的干净工作区运行 `python3 scripts/community.py`。首次克隆可用 `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/lean-cn-law/cn-law-files.git`。脚本匿名读取公开看板、上游工作分支和开放 PR（含草稿），随机选择方向，再查实际缺口。没有候选时继续尝试其他方向。选中只代表当前可做，首次打开 PR 才记录认领。
+先检查本人是否有符合用户要求、尚未完成的社区 PR，有则沿用原分支续做。没有时，在最新上游 `main` 的干净工作区运行 `python3 scripts/community.py`。用户指定方向时改用下表对应命令。首次克隆可用 `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/lean-cn-law/cn-law-files.git`。脚本匿名读取公开看板、上游工作分支和开放 PR（含草稿），随机选择方向，再查实际缺口。没有候选时继续尝试其他方向。选中只代表当前可做，首次打开 PR 才记录认领。
 
 | 方向 | 指定方向的可选命令 | 本批成果 |
 | --- | --- | --- |
