@@ -68,3 +68,10 @@ class TitleVariants(unittest.TestCase):
             file.write_text("".join(f"{k}: {json.dumps(v)}\n" for k, v in meta.items()))
             self.assertEqual(list(versions.lookup("早期规定(一)")), [(meta["文献编号"], "甲", file)])
             self.assertEqual(list(versions.lookup("早期规定(一)", "法律")), [])
+
+    def test_status_suffixes(self):
+        for suffix in ("（失效）", "(已失效)", "（废止）", " ( 已废止 )"):
+            with self.subTest(suffix=suffix), self.assertRaisesRegex(ValueError, "名称或历史名称冲突"):
+                versions.check_names([self.record("示例规定"), self.record("示例规定" + suffix)])
+        for name in ("关于废止示例规定的决定", "示例规定（2018）", "示例规定（一）", "示例规定（失效）说明"):
+            self.assertEqual(versions.title_key(name), name)
