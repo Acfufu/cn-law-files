@@ -54,8 +54,12 @@ def check_registry(meta):
     require(meta["文献编号"] == doc_id(meta["类别"], first, suffix), f"文献编号错误 {name}")
 
 
+def is_official(m):
+    return m["获取方式"] == "官方原文"
+
+
 def source_link(m):
-    official = m["获取方式"] == "官方原文"
+    official = is_official(m)
     url = m["来源"] if official else m.get("官网链接")
     if not url:
         return "待核验"

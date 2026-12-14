@@ -70,12 +70,12 @@ class Community(unittest.TestCase):
             return Path(day), {"版本编号": "CN-FL-示例法@" + day, "校对状态": state, "类别": "法律",
                                "日期依据": "公布日期", "获取方式": "文本提取", "来源": "rawdata/book.pdf"}
         a, b = row("2000-01-01"), row("2010-01-01")
-        key = community.verification(*a, "V001")["任务号"]
+        key = community.official_task(*a, "V001")["任务号"]
         busy = board.pr_tasks([{"head": {"ref": "community/" + key}, "title": "核验"},
                                {"head": {"ref": "patch"}, "title": "[L005] 补收"}])
         self.assertEqual(busy, {key, "L005"})
-        with patch.object(community, "versions", return_value=[a, b, row("2011-01-01", "机器校验")]):
-            self.assertEqual(community.choose(["V001"], busy, kind="verify")["路径"], "2010-01-01")
+        with patch.object(community, "versions", return_value=[a, b, (a[0], dict(a[1], 获取方式="官方原文"))]):
+            self.assertEqual(community.choose(["V001"], busy, kind="official")["路径"], "2010-01-01")
             self.assertIsNone(community.choose(["V001"], busy, key))
             self.assertEqual(community.choose(["V001"], set(), key)["路径"], "2000-01-01")
             self.assertIsNone(community.choose(["V001"], set(), kind="history"))
@@ -85,3 +85,17 @@ class Community(unittest.TestCase):
              patch.object(community, "catalog", return_value={}), \
              patch.object(community, "tasks", return_value=iter([{"任务号": "B004"}])):
             self.assertEqual(community.choose(["L005", "V001", "B004"], set())["任务号"], "B004")
+
+    def test_priority_and_provenance(self):
+        def row(day, **extra):
+            return Path(day), dict({"版本编号": "法@" + day, "类别": "法律", "来源": "旧稿",
+                                    "获取方式": "文本提取", "校对状态": "机器校验", "日期依据": "公布日期"}, **extra)
+        rows = [row("2000", 官网链接="https://example.gov.cn"), row("2020"),
+                row("2021", 获取方式="官方原文", 校对状态="待校对")]
+        plan = {"L001": {"优先级": "P0", "文献编号": "法", "已知版本": [{"日期": "2020"}], "独立文件": []}}
+        with patch.object(community, "versions", return_value=rows), patch.object(community, "catalog", return_value=plan):
+            selected = community.choose(["V001", "B001"], set())
+            self.assertEqual(selected["版本编号"], "法@2020")
+            self.assertEqual(selected["类型"], "官方原文补全")
+            self.assertEqual(community.choose(["V001"], {selected["任务号"]})["版本编号"], "法@2000")
+        self.assertIsNone(community.official_task(*rows[-1], "V001"))

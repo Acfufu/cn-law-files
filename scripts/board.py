@@ -8,7 +8,7 @@ import time
 
 REPO = "lean-cn-law/cn-law-files"
 PROJECT = "PVT_kwDOFej--M4Bvrhw"
-KINDS = {"B": "原件转换", "L": "历史补收", "V": "正文核验"}
+KINDS = {"B": "原件转换", "L": "历史补收", "V": "官方原文补全"}
 BASE = f"https://github.com/{REPO}/blob/main/"
 q = lambda x: json.dumps(x, ensure_ascii=False)
 
@@ -130,14 +130,21 @@ def sync(books):
     base = published_base() if any(k.startswith("L") for k in books) else None
     lines = []
     for key, b in books.items():
-        if key in items:
+        if key.startswith("V"):
+            title = f"{key} 补全官方原文 · {b['类别']}"
+            body = (f"运行 `python3 scripts/community.py {key}` 获取一份尚缺官方原文的版本。"
+                    "直接采用同版官网全文，检查版本、首末条和附件，保留来源。无法确定同版时保留原稿。"
+                    f"不同版本可并行，用完整任务号提交 Fork PR。\n\n[社区指南]({BASE}CONTRIBUTING.md#社区自助流程)")
+            if key in items:
+                draft = items[key]["draft"]
+                if draft["title"] != title or draft["body"] != body:
+                    lines.append('updateProjectV2DraftIssue(input:{draftIssueId:' + q(draft["id"])
+                                 + ',title:' + q(title) + ',body:' + q(body) + '}){draftIssue{id}}')
+                continue
+        elif key in items:
             if key.startswith("L") and (update := refresh_body(items[key], key, b, base)):
                 lines.append(update)
             continue
-        if key.startswith("V"):
-            title = f"{key} 核验{b['类别']}正文"
-            body = (f"按版本分工，可同时领取不同版本。运行 `python3 scripts/community.py {key}` 获取一份待核验正文，"
-                    f"核对同版官网全文并用完整任务号提交一个 Fork PR。\n\n[社区指南]({BASE}CONTRIBUTING.md#社区自助流程)")
         elif key.startswith("L"):
             title = f"{key} {b['名称']} · {b['优先级']}"
             body = law_body(key, b, base)
@@ -213,11 +220,12 @@ def claim(key, login, fields, states, items):
     print(key, login, branch)
 
 
-def verification_pools():
+def official_pools():
     from collections import Counter
     from opportunities import POOLS, versions
-    pending = Counter(m["类别"] for _, m in versions() if m["校对状态"] in ("待核验", "待校对"))
-    return {key: {"类别": name, "剩余": pending[name], "进度": f"待核验 {pending[name]} 版"}
+    from versions import is_official
+    pending = Counter(m["类别"] for _, m in versions() if not is_official(m))
+    return {key: {"类别": name, "剩余": pending[name], "进度": f"待补官方原文 {pending[name]} 版"}
             for key, name in POOLS.items() if pending[name] or (Path("corpus") / name).is_dir()}
 
 
@@ -246,11 +254,11 @@ def main():
     parser.add_argument("--note")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--laws", action="store_true", help="历史补收任务")
-    mode.add_argument("--verify", action="store_true", help="同步或查看正文核验任务")
+    mode.add_argument("--official", "--verify", action="store_true", help="同步或查看官方原文补全任务")
     args = parser.parse_args()
-    if args.verify and args.action not in ("list", "sync"):
-        parser.error("核验按版本领取，请用 community.py --kind verify")
-    books = verification_pools() if args.verify else inventory(args.laws)
+    if args.official and args.action not in ("list", "sync"):
+        parser.error("官方原文按版本领取，请用 community.py --kind official")
+    books = official_pools() if args.official else inventory(args.laws)
     if args.action == "sync":
         sync(books)
         if args.laws:

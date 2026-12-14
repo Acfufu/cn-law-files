@@ -2,7 +2,7 @@
 import hashlib
 
 from progress import targets
-from versions import ROOT, fields
+from versions import ROOT, fields, is_official
 
 # Permanent pool numbers. A claim identifies a version within its pool.
 POOLS = {
@@ -42,11 +42,12 @@ def history(registry, actual, available, busy):
             yield result
 
 
-def verification(path, meta, pool):
-    if meta["校对状态"] not in ("待核验", "待校对"):
+def official_task(path, meta, pool):
+    if is_official(meta):
         return None
     vid = meta["版本编号"]
     tag = hashlib.sha256(vid.encode()).hexdigest()[:16]
-    return {"任务号": f"{pool}-{tag}", "类型": "正文核验", "版本编号": vid,
+    return {"任务号": f"{pool}-{tag}", "类型": "官方原文补全", "版本编号": vid,
             "路径": str(path), "日期依据": meta["日期依据"], "来源": meta["来源"],
-            "官网线索": meta.get("官网链接") or (meta["来源"] if meta["获取方式"] == "官方原文" else None)}
+            "官网线索": meta.get("官网链接"),
+            "任务": "查找同版官方全文，直接提取到原路径并记录出处。检查日期、末条和附件，无法确认则保留原稿。"}
