@@ -51,7 +51,7 @@ class Collection(unittest.TestCase):
                  dict(self.book, 类型="重复"), dict(self.book, 类型="待检查", 条目=[]),
                  dict(self.book, 条目=[self.entry, {"路径": None}])]
         counts, _ = progress.book_counts(books, self.docs)
-        self.assertEqual([counts[k] for k in ("原件", "全部核验", "条目", "已核验", "待检查")],
+        self.assertEqual([counts[k] for k in ("原件", "全部官方", "条目", "官方原文", "待检查")],
                          [4, 1, 3, 2, 1])
 
     def test_snapshot_matches(self):

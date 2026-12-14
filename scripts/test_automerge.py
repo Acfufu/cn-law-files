@@ -70,3 +70,33 @@ class Official(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     auto.merge(1)
                 self.assertNotIn("merge", run.call_args.args)
+
+    def test_official_replacement(self):
+        url = "https://flk.npc.gov.cn/detail?id=ab12"
+        old = f'---\n名称: "示例"\n版本: "2020-01-01"\n官网链接: "{url}"\n来源: "旧稿"\n获取方式: "文本提取"\n校对状态: "待核验"\n---\n# 示例\n旧内容'
+        new = old.replace('来源: "旧稿"', f'原来源: "旧稿"\n来源: "{url}"\n获取日期: "2026-12-14"')
+        new = new.replace("文本提取", "官方原文").replace("待核验", "机器校验").replace("旧内容", "2020年1月1日通过\n第一条 正文")
+        with patch.object(auto, "npc_text", return_value="示例 2020年1月1日通过 第一条 正文"):
+            def check(text):
+                auto.eligible({self.path: "M"}, lambda _: old, lambda _: text)
+            check(new)
+            for x, y in [("正文", "片段"), ("2020年", "2019年"), ("旧稿", "无出处"),
+                         ("ab12", "abcd"), ("通过", "通过2024年1月1日修订")]:
+                with self.assertRaises(ValueError):
+                    check(new.replace(x, y))
+            with self.assertRaises(ValueError):
+                auto.replacement(new, new)
+
+    def test_docx_preview(self):
+        import official
+        meta = {"名称": "示例", "获取方式": "文本提取", "官网链接": "https://flk.npc.gov.cn/detail?id=ab12"}
+        for tag in ("", "<w:tbl/>", "<w:drawing/>"):
+            data = auto.BytesIO()
+            with auto.ZipFile(data, "w") as z:
+                z.writestr("word/document.xml", f'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:t>示例</w:t></w:p>{tag}<w:p><w:t>全文</w:t></w:p></w:document>')
+            with patch.object(auto, "download", side_effect=[b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}', data.getvalue()]):
+                if tag:
+                    with self.assertRaises(ValueError):
+                        official.preview(meta)
+                else:
+                    self.assertEqual(official.preview(meta), "示例\n\n全文")

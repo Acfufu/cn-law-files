@@ -59,6 +59,44 @@ def compact(text):
     return re.sub(r"\s+", "", text)
 
 
+def npc_text(identifier):
+    """Extract plain paragraphs only. Leave complex documents to a separate PR."""
+    require(re.fullmatch(r"[a-fA-F0-9]+", identifier), "详情编号无效")
+    api = "https://flk.npc.gov.cn/law-search/download/pc?format=docx&bbbs="
+    file = json.loads(download(api + identifier + "&fileId="))["data"]["url"]
+    require(file.startswith("https://flkoss.obs-bj2.cucloud.cn/"), "下载地址异常")
+    with ZipFile(BytesIO(download(file))) as z:
+        require(z.getinfo("word/document.xml").file_size <= LIMIT, "正文过大")
+        xml = ET.fromstring(z.read("word/document.xml"))
+    ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    complex_tags = {"tbl", "drawing", "object", "pict", "footnoteReference", "endnoteReference",
+                    "altChunk", "numPr", "del", "ins", "sym", "fldSimple", "instrText", "oMath"}
+    require(not any(el.tag.split("}")[-1] in complex_tags for el in xml.iter()), "复杂排版需另行处理")
+    paragraphs = ["".join(t.text or "" for t in p.iter(ns + "t")) for p in xml.iter(ns + "p")]
+    text = "\n\n".join(p.strip() for p in paragraphs if p.strip())
+    require(text and "附件" not in text, "空文档或含附件线索")
+    return text
+
+
+def replacement(old, new):
+    require(old.startswith("---\n") and new.startswith("---\n"), "缺少版本信息")
+    a, b = [fields(text[4:].split("\n---\n", 1)[0]) for text in (old, new)]
+    require(a["获取方式"] != "官方原文" and b["获取方式"] == "官方原文", "仅补全非官方稿")
+    require(b["来源"] == a.get("官网链接") and
+            re.fullmatch(r"https://flk\.npc\.gov\.cn/detail\?id=[a-fA-F0-9]+", b["来源"]),
+            "替换仅自动接受原有国家法律法规数据库线索")
+    require(b.get("原来源") == a["来源"] and b.get("获取日期"), "缺少原来源或获取日期")
+    mutable = {"获取方式", "获取日期", "来源", "校对状态", "原来源"}
+    require({k:v for k,v in a.items() if k not in mutable} ==
+            {k:v for k,v in b.items() if k not in mutable}, "版本依据或其他信息变化需另行处理")
+    day = b["版本"].split("-")
+    date = f"{day[0]}年{int(day[1])}月{int(day[2])}日"
+    body = strip_banner(new.split("\n---\n", 1)[1])
+    heading = compact(body.strip().split("\n", 1)[-1]).split("第一条", 1)[0][:1500]
+    dates = re.findall(r"\d{4}年\d{1,2}月\d{1,2}日", heading)
+    require(dates == [date], "题注日期不唯一或与版本不符")
+
+
 def verify(text):
     header, body = text.split("\n---\n", 1)
     meta = fields(header[4:])
@@ -73,14 +111,7 @@ def verify(text):
     require(content and title, "正文为空")
     npc = re.fullmatch(r"https://flk\.npc\.gov\.cn/detail\?id=([a-fA-F0-9]+)", url)
     if npc:
-        api = "https://flk.npc.gov.cn/law-search/download/pc?format=docx&bbbs="
-        file = json.loads(download(api + npc[1] + "&fileId="))["data"]["url"]
-        require(file.startswith("https://flkoss.obs-bj2.cucloud.cn/"), "下载地址异常")
-        with ZipFile(BytesIO(download(file))) as z:
-            require(z.getinfo("word/document.xml").file_size <= LIMIT, "正文过大")
-            xml = ET.fromstring(z.read("word/document.xml"))
-        ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-        source = compact("".join(t.text or "" for t in xml.iter(ns + "t")))
+        source = compact(npc_text(npc[1]))
         require(source == title + content, "国家法律法规数据库正文不匹配")
     else:
         page = Page()
@@ -95,9 +126,9 @@ def verify(text):
 
 
 def eligible(changes, before, after):
-    versions = {p for p, status in changes.items() if status == "A" and
+    versions = {p for p, status in changes.items() if status in ("A", "M") and
                 re.fullmatch(r"corpus/(?:[^/]+/){2,}versions/\d{4}-\d\d-\d\d.md", p)}
-    require(versions, "无新增版本")
+    require(versions, "无新增或补全版本")
     allowed = {"corpus/INDEX.md", "DASHBOARD.md", "REGISTRY.md",
                "history/README.md", "history/馆藏版本.tsv"} | versions
     for p in versions:
@@ -121,7 +152,10 @@ def eligible(changes, before, after):
         else:
             raise ValueError(p)
     for p in sorted(versions):
-        verify(after(p))
+        text = after(p)
+        if changes[p] == "M":
+            replacement(before(p), text)
+        verify(text)
 
 
 def merge(number, expected_sha=None):

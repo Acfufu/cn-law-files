@@ -1,4 +1,4 @@
-"""Find one public history, verification or conversion task without Projects credentials."""
+"""Find one public official source, history or conversion task without Projects credentials."""
 import argparse
 import json
 from pathlib import Path
@@ -8,8 +8,8 @@ from urllib.error import URLError
 from urllib.request import urlopen
 
 from board import REPO, pr_tasks
-from opportunities import POOLS, history, verification, versions
-from progress import catalog
+from opportunities import POOLS, history, official_task, versions
+from progress import catalog, targets
 
 PROJECT = "orgs/lean-cn-law/projectsV2/2"
 
@@ -52,21 +52,31 @@ def tasks(keys, busy, root=Path("collections")):
                "书目": str(book), "任务": f"补充未关联条目（剩余 {gaps} 条）" if entries else "整理目录"}
 
 
-def audit(keys, busy, requested=None):
+def source_task(keys, busy, requested=None):
     pools = {POOLS[key]: key for key in keys if key in POOLS}
+    priority = {vid: t["优先级"] for t in catalog().values()
+                for extra in (False, True) for vid, _ in targets(t, extra)}
+    best = None
     selected = None
     count = 0
     for path, meta in versions():
         pool = pools.get(meta["类别"])
         if not pool:
             continue
-        task = verification(path, meta, pool)
+        task = official_task(path, meta, pool)
         if not task or task["任务号"] in busy:
             continue
+        level = priority.get(meta["版本编号"])
+        task["优先级"] = level or "计划外"
         if requested:
             if task["任务号"] == requested:
                 return task
         else:
+            rank = (level is None, level or "", not task["官网线索"])
+            if best is not None and rank > best:
+                continue
+            if best != rank:
+                best, count = rank, 0
             count += 1
             if random.randrange(count) == 0:
                 selected = task
@@ -74,9 +84,8 @@ def audit(keys, busy, requested=None):
 
 
 def choose(keys, busy, requested=None, kind=None):
-    kinds = {"history": "L", "verify": "V", "convert": "B"}
-    order = [kinds[kind]] if kind else list(kinds.values())
-    random.shuffle(order)
+    kinds = {"official": "V", "history": "L", "convert": "B", "verify": "V"}
+    order = [kinds[kind]] if kind else ["V", "L", "B"]
     if requested:
         keys = [k for k in keys if k == requested.split("-", 1)[0]]
     random.shuffle(keys)
@@ -90,7 +99,7 @@ def choose(keys, busy, requested=None, kind=None):
             actual = {m["版本编号"] for _, m in versions()}
             task = next(history(catalog(), actual, free, busy), None)
         else:
-            task = audit(free, busy, requested if requested and "-" in requested else None)
+            task = source_task(free, busy, requested if requested and "-" in requested else None)
         if task:
             return task
     return None
@@ -99,7 +108,7 @@ def choose(keys, busy, requested=None, kind=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", nargs="?", help="指定看板卡片或复查完整任务号")
-    parser.add_argument("--kind", choices=("history", "verify", "convert"))
+    parser.add_argument("--kind", choices=("official", "history", "verify", "convert"))
     args = parser.parse_args()
     if args.task and not re.fullmatch(r"[BL]\d{3,}|V\d{3,}(?:-[a-f0-9]{16})?", args.task):
         parser.error("任务号格式无效")
