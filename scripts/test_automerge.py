@@ -100,3 +100,58 @@ class Official(unittest.TestCase):
                         official.preview(meta)
                 else:
                     self.assertEqual(official.preview(meta), "示例\n\n全文")
+
+    def test_docx_non_zip(self):
+        with patch.object(auto, "download", side_effect=[
+                b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}',
+                b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"]):
+            with self.assertRaises(ValueError) as caught:
+                auto.npc_text("ab12")
+        self.assertIn("不是可解压的完整 zip", str(caught.exception))
+
+    def docx(self, body, corrupt=False):
+        data = auto.BytesIO()
+        with auto.ZipFile(data, "w") as z:
+            z.writestr("word/document.xml", body)
+        raw = bytearray(data.getvalue())
+        if corrupt:
+            raw[raw.find(b"abc") + 1] ^= 0xFF
+        return bytes(raw)
+
+    def test_docx_bad_crc(self):
+        body = ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                '<w:p><w:t>abc</w:t></w:p></w:document>')
+        with patch.object(auto, "download", side_effect=[
+                b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}', self.docx(body, True)]):
+            with self.assertRaises(ValueError) as caught:
+                auto.npc_text("ab12")
+        self.assertIn("不是可解压的完整 zip", str(caught.exception))
+
+    def test_docx_bad_xml(self):
+        with patch.object(auto, "download", side_effect=[
+                b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}',
+                self.docx(b'<w:document xmlns:w="http://schemas.openxmlformats.org/'
+                          b'wordprocessingml/2006/main"><w:p><w:t>')]):
+            with self.assertRaises(ValueError) as caught:
+                auto.npc_text("ab12")
+        self.assertIn("不是合法 XML", str(caught.exception))
+
+    def test_docx_deflate_stream_error(self):
+        import zlib
+        import zipfile
+        body = ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                '<w:p><w:t>' + "lorem ipsum dolor " * 200 + "</w:t></w:p></w:document>").encode()
+        data = auto.BytesIO()
+        with auto.ZipFile(data, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("word/document.xml", body)
+        raw = bytearray(data.getvalue())
+        info = auto.ZipFile(auto.BytesIO(bytes(raw))).getinfo("word/document.xml")
+        start = 30 + len("word/document.xml") + len(info.extra)
+        for offset in range(start + 1, start + 40, 13):
+            broken = bytearray(raw)
+            broken[offset] ^= 0xFF
+            with patch.object(auto, "download", side_effect=[
+                    b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}', bytes(broken)]):
+                with self.assertRaises(ValueError) as caught:
+                    auto.npc_text("ab12")
+            self.assertIsInstance(caught.exception.__cause__, (zlib.error, auto.BadZipFile))

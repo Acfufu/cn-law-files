@@ -9,7 +9,8 @@ import subprocess
 import time
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 import xml.etree.ElementTree as ET
-from zipfile import ZipFile
+import zlib
+from zipfile import BadZipFile, ZipFile
 
 from board import REPO
 from progress import START, END
@@ -65,9 +66,15 @@ def npc_text(identifier):
     api = "https://flk.npc.gov.cn/law-search/download/pc?format=docx&bbbs="
     file = json.loads(download(api + identifier + "&fileId="))["data"]["url"]
     require(file.startswith("https://flkoss.obs-bj2.cucloud.cn/"), "下载地址异常")
-    with ZipFile(BytesIO(download(file))) as z:
-        require(z.getinfo("word/document.xml").file_size <= LIMIT, "正文过大")
-        xml = ET.fromstring(z.read("word/document.xml"))
+    try:
+        with ZipFile(BytesIO(download(file))) as z:
+            require(z.getinfo("word/document.xml").file_size <= LIMIT, "正文过大")
+            xml = ET.fromstring(z.read("word/document.xml"))
+    except (BadZipFile, zlib.error) as exc:
+        raise ValueError(f"来源文件不是可解压的完整 zip（疑似旧版 .doc 伪装 .docx 或条目损坏），"
+                         f"需另行处理：{exc}") from exc
+    except ET.ParseError as exc:
+        raise ValueError(f"word/document.xml 不是合法 XML，需另行处理：{exc}") from exc
     ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
     complex_tags = {"tbl", "drawing", "object", "pict", "footnoteReference", "endnoteReference",
                     "altChunk", "numPr", "del", "ins", "sym", "fldSimple", "instrText", "oMath"}
