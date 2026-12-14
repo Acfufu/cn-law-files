@@ -1,6 +1,6 @@
 # 法律文献总目录
 
-[进度仪表盘](DASHBOARD.md) · [法律文献看板](https://github.com/orgs/lean-cn-law/projects/3/views/2) · [全库文献索引](corpus/INDEX.md)
+[进度仪表盘](DASHBOARD.md) · [法律文献看板（需授权）](https://github.com/orgs/lean-cn-law/projects/3/views/2) · [全库文献索引](corpus/INDEX.md)
 
 下表是已建立版本清单的收集目标。未列入计划的馆藏仍可从全库索引查阅。日期依据见各项来源，未收录的版本不据修正案自行拼接。
 
