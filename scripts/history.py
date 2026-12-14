@@ -42,10 +42,18 @@ def merge_rows(base, additions, lawtext=()):
         require(key not in records, f"重复索引号 {key}")
         records[key] = line
     for line in additions:
-        key, title, day, agency, category = line.split("\t")
-        require(re.fullmatch(r"[a-f0-9]{32}", key) and title and category, "增补记录格式无效")
+        cols = line.split("\t")
+        require(len(cols) == 5, f"增补记录应为五列：{line[:40]}")
+        key, title, day, agency, category = cols
+        require(re.fullmatch(r"[a-f0-9]{32}", key) and title.strip() and category.strip(),
+                f"增补记录格式无效 {key}")
+        require(all(c == c.strip() for c in cols), f"增补记录字段含多余空白 {key}")
         if day:
-            require(date.fromisoformat(day).isoformat() == day, "增补记录日期格式无效")
+            try:
+                parsed = date.fromisoformat(day)
+            except ValueError:
+                parsed = None
+            require(parsed and parsed.isoformat() == day, f"增补记录日期格式无效 {day} {key}")
         require(key not in records, f"重复索引号 {key}")
         records[key] = line
     for line in lawtext:
