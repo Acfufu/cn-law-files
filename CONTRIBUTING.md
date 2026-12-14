@@ -21,6 +21,12 @@ git switch --no-track -c contribution/source-fix upstream/main
 
 修改后运行 `python3 scripts/check.py --index`，检查生成的导航和目录，暂存相关文件后执行 `python3 scripts/check.py` 和 `git diff --cached --check`。提交并推送到自己的 Fork 后即可在 GitHub 上发起 PR。
 
+### 提交状态
+
+每批工作完成且本地校验通过后，默认提交正式 PR（Ready for review）。使用 GitHub CLI 时直接运行 `gh pr create`，省略 `--draft`。此规则适用于 Fork、看板任务和 Stacked PR。即使整本书尚未整理完，或前序 PR 尚未合并，已完成的批次也可直接提交正式 PR。
+
+仅在本批仍有工作未完成时使用 Draft，并在说明中列出剩余事项。完成并通过校验后，在原 PR 页面点击 **Ready for review**，或运行 `gh pr ready 123`（将 123 换成实际编号）。CI 通过后草稿仍需主动转为正式 PR。[自动合并条件](#官方原文自动合并)另行适用。
+
 ### 使用看板脚本
 
 `board.py claim` 在上游创建分支并写入目标看板，`stack.py` 向上游推送分支并更新卡片。两者需要仓库和对应看板的写权限。请维护者分别授予访问权。GitHub CLI 的授权范围只决定工具能使用哪些已有权限，无法授予账号新的仓库或看板角色。
