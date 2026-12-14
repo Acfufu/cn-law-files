@@ -18,6 +18,8 @@
 | L 历史补收 | `python3 scripts/community.py --kind history` | 按优先级查公开 `registry/` 中缺失的全文、修正案或决议。用版本编号核对日期和正式名称，查同版官方全文，按[版本规范](corpus/README.md)新增独立文件。 |
 | B 原件转换 | `python3 scripts/community.py --kind convert` | 只下载对应原件并核对 SHA-256。未拆目的书先整理目录及页码或定位，未匹配的路径填 `null`。已有目录则选一条缺口，先复用同版正文，再查官方全文。 |
 
+新建文献前用 `python3 scripts/versions.py "正式题名"` 检索异写和历史名称，按[编号规则](corpus/README.md#编号)核对结果，避免重复建档。
+
 ### 补全官方原文
 
 1. 查看任务给出的路径和官网线索。核对正式名称、制定机关、文号、题注、通过或修订日期。L 和 B 任务同样优先找同版官方全文。共享同一网址的多个日期应分别查证。
