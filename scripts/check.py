@@ -53,7 +53,7 @@ def main():
             continue
         docs[str(path)] = document(path)
     count = registry(docs, "--index" in sys.argv)
-    index = ["# 馆藏目录", "", "按书号在转换看板认领。附件及重复副本仅供追溯。", ""]
+    index = ["# 馆藏目录", "", "按书号在社区任务看板选择原件转换任务。附件及重复副本仅供追溯。", ""]
     seen, raws, linked = {}, set(), set()
     for b in books():
         key, raw = b["书号"], Path(b["原件"])

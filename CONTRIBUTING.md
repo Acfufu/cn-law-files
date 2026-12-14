@@ -2,7 +2,31 @@
 
 ## 环境和权限
 
-仓库公开，所有人都能查看[总目录](REGISTRY.md)和[进度](DASHBOARD.md)。[转换看板 #2](https://github.com/orgs/lean-cn-law/projects/2/views/2)公开可读，[法律文献看板 #3](https://github.com/orgs/lean-cn-law/projects/3/views/2)为私有。打开 #3 提示 404 时，可以从公开目录查看版本和缺口。
+[社区任务看板 #2](https://github.com/orgs/lean-cn-law/projects/2/views/3)、[总目录](REGISTRY.md)和[进度](DASHBOARD.md)均公开。社区成员可以直接从个人 Fork 提 PR。只有维护看板、向上游推送分支才需要相应写权限。
+
+## 社区自助流程
+
+收到 README 的通用请求时，Agent 自行完成以下步骤。用户无需加入组织、申请 `project` 授权或创建 Issue。社区自助只用个人 Fork，跳过 `board.py claim`、`stack.py` 和看板回填。指定了具体文献的用户可以直接按[从 Fork 贡献](#从-fork-贡献)办理。
+
+### 自动选一项
+
+先检查本人是否有符合用户要求、尚未完成的社区 PR，有则沿用原分支续做。没有时，在最新上游 `main` 的干净工作区运行 `python3 scripts/community.py`。用户指定方向时改用下表对应命令。首次克隆可用 `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/lean-cn-law/cn-law-files.git`。脚本匿名读取公开看板、上游工作分支和开放 PR（含草稿），随机选择方向，再查实际缺口。没有候选时继续尝试其他方向。选中只代表当前可做，首次打开 PR 才记录认领。
+
+| 方向 | 指定方向的可选命令 | 本批成果 |
+| --- | --- | --- |
+| L 历史补收 | `python3 scripts/community.py --kind history` | 按优先级查公开 `registry/` 中缺失的全文、修正案或决议。用版本编号核对日期和正式名称，查同版官方全文，按[版本规范](corpus/README.md)新增独立文件。 |
+| V 正文核验 | `python3 scripts/community.py --kind verify` | 从已收录的待核验、待校对正文中选一版。按[核验与转录](.agents/skills/law-work/references/verification.md)检查标题、日期依据、文号、全文和附件，保留原始出处，列出纠错位置和依据。 |
+| B 原件转换 | `python3 scripts/community.py --kind convert` | 只下载对应原件并核对 SHA-256。未拆目的书先整理目录及页码或定位，未匹配的路径填 `null`。已有目录则选一条缺口，先复用同版正文，再查官方全文。 |
+
+官网链接仅作线索。L 遇到同一链接指向多个日期，另找同版依据，不拼接推测历史全文。V 只有实际核对同版全文后才可标为“机器校验”，保留核验依据。只改状态、无法确认同版、缺少附件或仍有疑点时，不宣称完成。上游整理稿改为官方原文时仍须有书目或目标目录映射。缺少可靠材料时，换另一个可做的任务，不要求用户找材料。用户限定方向时只在该范围内选择。
+
+### 一个 PR 认领并交付
+
+1. 用当前 GitHub 账号创建或复用个人 Fork，核对父仓库，禁止覆盖同名无关仓库。分支用 `community/<任务号>`，标题以 `[任务号]` 开头，均自动代入脚本返回的完整任务号。V 卡片按类别分组，完整任务号含由版本编号生成的摘要，同类不同版本可以并行。
+2. 按[从 Fork 贡献](#从-fork-贡献)生成索引并校验。首次发布前，在干净的最新上游 `main` 工作区运行 `python3 scripts/community.py <任务号>` 复查，核对返回的版本编号，并查看其他开放 PR 的改动是否涉及同一文献或书目。不要在已补齐缺口的修改分支上复查。接口不可用时核对公开网页及 PR，不能确认空闲时说明原因。
+3. 只推送自己的分支，向 `lean-cn-law/cn-law-files:main` 提一个正式 PR，写明任务号、版本、范围、依据、缺口和校验结果，将链接交给用户。需跨时段续做时，有实质改动后可先发 Draft，完成后在同一 PR 转为正式。无需回填看板。发布需要 GitHub 登录和个人 Fork 写权限，缺少时先完成可做的本地工作。
+
+认领以开放 PR 为准。脚本按分支名或标题开头的任务号避开已占用任务。并发提交时优先保留先开的 PR。合并后以主干书目、版本和校对状态判断剩余缺口。维护者在主干运行 `python3 scripts/board.py sync`、`sync --laws` 和 `sync --verify` 分别刷新 B、L 和 V 卡片。V 卡片展示该类待核验数量，不独占整类。
 
 ### 从 Fork 贡献
 
@@ -103,7 +127,7 @@ git switch -c work/B001/02
 
 ## 法律文献收集
 
-[收集看板](https://github.com/orgs/lean-cn-law/projects/3/views/2)按文献组织任务，使用 L 编号。B 编号仍用于电子书。先从[总目录](REGISTRY.md)查缺失日期，再核对未合并 PR 和已认领任务。以下 L001 仅示范命令，认领前请替换为有缺口且可领取的任务号。没有可领取项时，可以参与[持续纠错](#持续纠错)。
+[社区任务看板](https://github.com/orgs/lean-cn-law/projects/2/views/3)按文献组织任务，使用 L 编号。B 编号仍用于电子书。先从[总目录](REGISTRY.md)查缺失日期，再核对未合并 PR 和已认领任务。以下 L001 仅示范命令，认领前请替换为有缺口且可领取的任务号。没有可领取项时，可以参与[持续纠错](#持续纠错)。
 
 ```bash
 python3 scripts/board.py mine --laws
