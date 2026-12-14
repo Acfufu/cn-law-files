@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2021-04-29](versions/2021-04-29.md) | 文件名日期 | 中华人民共和国进出口商品检验法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817ab22b8a017abd7dcaad05ee>) |
 | [2018-12-29](versions/2018-12-29.md) | 文件名日期 | 中华人民共和国进出口商品检验法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f20ee6f1f1728>) |
-| [2018-04-27](versions/2018-04-27.md) | 文件名日期 | 中华人民共和国进出口商品检验法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf75e6c06db>) |
+| [2018-04-27](versions/2018-04-27.md) | 公布日期 | 中华人民共和国进出口商品检验法 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf75e6c06db>) |

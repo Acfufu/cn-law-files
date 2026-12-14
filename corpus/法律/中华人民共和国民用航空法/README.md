@@ -7,4 +7,4 @@
 | [2025-12-27](versions/2025-12-27.md) | 文件名日期 | 中华人民共和国民用航空法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=7ee5a369049e412bbd1a96a2fef74abb>) |
 | [2021-04-29](versions/2021-04-29.md) | 文件名日期 | 中华人民共和国民用航空法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817ab22b8a017abd83bfe30602>) |
 | [2018-12-29](versions/2018-12-29.md) | 文件名日期 | 中华人民共和国民用航空法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f21015ef51765>) |
-| [2017-11-04](versions/2017-11-04.md) | 文件名日期 | 中华人民共和国民用航空法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf887110ae1>) |
+| [2017-11-04](versions/2017-11-04.md) | 公布日期 | 中华人民共和国民用航空法 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf887110ae1>) |
