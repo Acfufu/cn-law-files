@@ -8,7 +8,7 @@ import time
 
 REPO = "lean-cn-law/cn-law-files"
 PROJECT = "PVT_kwDOFej--M4Bvrhw"
-LAW_PROJECT = "PVT_kwDOFej--M4BvsIM"
+KINDS = {"B": "原件转换", "L": "历史补收", "V": "正文核验"}
 BASE = f"https://github.com/{REPO}/blob/main/"
 q = lambda x: json.dumps(x, ensure_ascii=False)
 
@@ -27,8 +27,8 @@ def batch(lines):
         print(min(start + 10, len(lines)), "/", len(lines), flush=True)
 
 
-def inventory():
-    if PROJECT == LAW_PROJECT:
+def inventory(laws=False):
+    if laws:
         from progress import catalog
         return catalog()
     result = {}
@@ -42,6 +42,7 @@ def inventory():
 def snapshot():
     items, fields, states = {}, {}, {}
     cursor = None
+    kinds = {}
     while True:
         query = """{viewer{login} node(id:PROJECT){... on ProjectV2{
           public fields(first:40){nodes{... on ProjectV2Field{name id} ... on ProjectV2SingleSelectField{name id options{name id}}}}
@@ -59,11 +60,14 @@ def snapshot():
         for f in project["fields"]["nodes"]:
             if f:
                 fields[f["name"]] = f["id"]
+                if f["name"] == "任务类型":
+                    kinds = {o["name"]: o["id"] for o in f["options"]}
                 if f["name"] == "Status":
                     states = {o["name"]: o["id"] for o in f["options"]}
+        states.update(kinds)
         for item in project["items"]["nodes"]:
             title = (item["content"] or {}).get("title", "")
-            match = re.match(r"^([BL][0-9]+) ", title)
+            match = re.match(r"^([BLV][0-9]+) ", title)
             if match:
                 key = match[1]
                 if key in items:
@@ -80,7 +84,7 @@ def snapshot():
 
 
 def change(row, fields, states, name, value):
-    val = "singleSelectOptionId:" + q(states[value]) if name == "Status" else "text:" + q(value)
+    val = "singleSelectOptionId:" + q(states[value]) if name in ("Status", "任务类型") else "text:" + q(value)
     return ('updateProjectV2ItemFieldValue(input:{projectId:' + q(PROJECT) + ',itemId:' + q(row["id"])
             + ',fieldId:' + q(fields[name]) + ',value:{' + val + '}}){projectV2Item{id}}')
 
@@ -123,14 +127,18 @@ def refresh_body(row, key, task, base):
 def sync(books):
     from urllib.parse import quote
     items = snapshot()[3]
-    base = published_base() if PROJECT == LAW_PROJECT else None
+    base = published_base() if any(k.startswith("L") for k in books) else None
     lines = []
     for key, b in books.items():
         if key in items:
-            if base and (update := refresh_body(items[key], key, b, base)):
+            if key.startswith("L") and (update := refresh_body(items[key], key, b, base)):
                 lines.append(update)
             continue
-        if PROJECT == LAW_PROJECT:
+        if key.startswith("V"):
+            title = f"{key} 核验{b['类别']}正文"
+            body = (f"按版本分工，可同时领取不同版本。运行 `python3 scripts/community.py {key}` 获取一份待核验正文，"
+                    f"核对同版官网全文并用完整任务号提交一个 Fork PR。\n\n[社区指南]({BASE}CONTRIBUTING.md#社区自助流程)")
+        elif key.startswith("L"):
             title = f"{key} {b['名称']} · {b['优先级']}"
             body = law_body(key, b, base)
         else:
@@ -150,6 +158,16 @@ def sync(books):
     lines = []
     for key, b in books.items():
         row = items[key]
+        kind = KINDS[key[0]]
+        if row.get("任务类型") != kind:
+            lines.append(change(row, fields, states, "任务类型", kind))
+        if key.startswith("V") and row.get("进度") != b["进度"]:
+            lines.append(change(row, fields, states, "进度", b["进度"]))
+        if key.startswith("V") and not row.get("认领人"):
+            status = "待领取" if b["剩余"] else "已完成"
+            if row.get("Status") != status:
+                lines.append(change(row, fields, states, "Status", status))
+            continue
         if not row.get("认领人") and (not row.get("Status") or
                 (b.get("类型") == "待检查" and row.get("Status") == "待领取")):
             state = "有阻塞" if b.get("类型") == "待检查" else "待领取"
@@ -157,14 +175,14 @@ def sync(books):
     batch(lines)
 
 
-def pr_books(pulls):
-    """Include draft PRs and existing fork stacks, even before a card is updated."""
+def pr_tasks(pulls):
+    """Include drafts and fork stacks. Verification claims cover just one version."""
     busy = set()
     for pr in pulls:
-        match = re.match(r"^(?:work|community)/(B[0-9]{3,})(?:/|$)", pr["head"]["ref"])
+        match = re.match(r"^(?:work|community)/([BL][0-9]{3,}|V[0-9]{3,}-[0-9a-f]{16})(?:/|$)", pr["head"]["ref"])
         if match:
             busy.add(match[1])
-        title = re.match(r"^\[?(B[0-9]{3,})(?=[\s/\]]|$)", pr["title"])
+        title = re.match(r"^\[?([BL][0-9]{3,}|V[0-9]{3,}-[0-9a-f]{16})(?=[\s/\]]|$)", pr["title"])
         if title:
             busy.add(title[1])
     return busy
@@ -177,12 +195,12 @@ def claim(key, login, fields, states, items):
         return
     if row.get("Status") != "待领取" or row.get("认领人"):
         raise SystemExit(f"{key} 不可认领")
-    if key.startswith("B"):
+    if key.startswith(("B", "L")):
         pulls = subprocess.check_output(
             ["gh", "api", "--paginate", f"repos/{REPO}/pulls?state=open&per_page=100",
              "--jq", ".[] | {title,head:{ref:.head.ref}} | @json"], text=True)
-        if key in pr_books(json.loads(line) for line in pulls.splitlines()):
-            raise SystemExit(f"{key} 已有开放 PR，请改选其他书目")
+        if key in pr_tasks(json.loads(line) for line in pulls.splitlines()):
+            raise SystemExit(f"{key} 已有开放 PR，请改选其他任务")
     # GitHub rejects a second create of the same ref, even for simultaneous claims.
     sha = subprocess.check_output(["gh", "api", f"repos/{REPO}/git/ref/heads/main", "--jq", ".object.sha"], text=True).strip()
     branch = f"work/{key}/01"
@@ -193,6 +211,14 @@ def claim(key, login, fields, states, items):
     if current.get("认领人") != login or current.get("Status") != "处理中":
         raise SystemExit("认领不完整，请核对分支和看板")
     print(key, login, branch)
+
+
+def verification_pools():
+    from collections import Counter
+    from opportunities import POOLS, versions
+    pending = Counter(m["类别"] for _, m in versions() if m["校对状态"] in ("待核验", "待校对"))
+    return {key: {"类别": name, "剩余": pending[name], "进度": f"待核验 {pending[name]} 版"}
+            for key, name in POOLS.items() if pending[name] or (Path("corpus") / name).is_dir()}
 
 
 def law_progress(books):
@@ -212,28 +238,39 @@ def complete(progress):
 
 
 def main():
-    global PROJECT
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=["sync", "list", "mine", "claim", "update"])
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--status")
     parser.add_argument("--prs")
     parser.add_argument("--note")
-    parser.add_argument("--laws", action="store_true", help="使用法律文献收集看板")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--laws", action="store_true", help="历史补收任务")
+    mode.add_argument("--verify", action="store_true", help="同步或查看正文核验任务")
     args = parser.parse_args()
-    if args.laws:
-        PROJECT = LAW_PROJECT
-    books = inventory()
+    if args.verify and args.action not in ("list", "sync"):
+        parser.error("核验按版本领取，请用 community.py --kind verify")
+    books = verification_pools() if args.verify else inventory(args.laws)
     if args.action == "sync":
         sync(books)
         if args.laws:
             _, fields, states, items = snapshot()
-            batch([change(items[k], fields, states, "进度", v) for k,v in law_progress(books).items()
-                   if items[k].get("进度") != v])
+            changes = []
+            for key, progress in law_progress(books).items():
+                row = items[key]
+                if row.get("进度") != progress:
+                    changes.append(change(row, fields, states, "进度", progress))
+                if not row.get("认领人") and row.get("Status") in ("待领取", "已完成"):
+                    status = "已完成" if complete(progress) else "待领取"
+                    if row.get("Status") != status:
+                        changes.append(change(row, fields, states, "Status", status))
+            batch(changes)
         return
     login, fields, states, items = snapshot()
     if args.action in ("list", "mine"):
         for key, row in sorted(items.items()):
+            if key not in books:
+                continue
             if args.action == "mine" and row.get("认领人") != login:
                 continue
             if args.status and row.get("Status") != args.status:

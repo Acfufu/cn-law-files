@@ -1,4 +1,4 @@
-"""Read the public conversion board and offer one book without Projects credentials."""
+"""Find one public history, verification or conversion task without Projects credentials."""
 import argparse
 import json
 from pathlib import Path
@@ -7,7 +7,9 @@ import re
 from urllib.error import URLError
 from urllib.request import urlopen
 
-from board import REPO, pr_books
+from board import REPO, pr_tasks
+from opportunities import POOLS, history, verification, versions
+from progress import catalog
 
 PROJECT = "orgs/lean-cn-law/projectsV2/2"
 
@@ -28,7 +30,7 @@ def available():
     for card in pages(f"{PROJECT}/items?fields={ids}&per_page=100"):
         title = (card.get("content") or {}).get("title", "")
         key = title.split(" ", 1)[0]
-        if card.get("archived_at") or not re.fullmatch(r"B[0-9]{3,}", key):
+        if card.get("archived_at") or not re.fullmatch(r"[BLV][0-9]{3,}", key):
             continue
         values = {f["name"]: f["value"] or {} for f in card["fields"]}
         if (values.get("Status", {}).get("name", {}).get("raw") == "待领取"
@@ -46,27 +48,71 @@ def tasks(keys, busy, root=Path("collections")):
         gaps = sum(not e["路径"] for e in entries)
         if data["类型"] != "待整理" or (entries and not gaps):
             continue
-        yield {"书号": key, "书名": data["书名"], "原件": data["原件"],
+        yield {"任务号": key, "类型": "原件转换", "书号": key, "书名": data["书名"], "原件": data["原件"],
                "书目": str(book), "任务": f"补充未关联条目（剩余 {gaps} 条）" if entries else "整理目录"}
+
+
+def audit(keys, busy, requested=None):
+    pools = {POOLS[key]: key for key in keys if key in POOLS}
+    selected = None
+    count = 0
+    for path, meta in versions():
+        pool = pools.get(meta["类别"])
+        if not pool:
+            continue
+        task = verification(path, meta, pool)
+        if not task or task["任务号"] in busy:
+            continue
+        if requested:
+            if task["任务号"] == requested:
+                return task
+        else:
+            count += 1
+            if random.randrange(count) == 0:
+                selected = task
+    return selected
+
+
+def choose(keys, busy, requested=None, kind=None):
+    kinds = {"history": "L", "verify": "V", "convert": "B"}
+    order = [kinds[kind]] if kind else list(kinds.values())
+    random.shuffle(order)
+    if requested:
+        keys = [k for k in keys if k == requested.split("-", 1)[0]]
+    random.shuffle(keys)
+    for prefix in order:
+        free = [k for k in keys if k.startswith(prefix) and k not in busy]
+        if not free:
+            continue
+        if prefix == "B":
+            task = next(tasks(free, busy), None)
+        elif prefix == "L":
+            actual = {m["版本编号"] for _, m in versions()}
+            task = next(history(catalog(), actual, free, busy), None)
+        else:
+            task = audit(free, busy, requested if requested and "-" in requested else None)
+        if task:
+            return task
+    return None
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("book", nargs="?", help="复查指定书号是否仍可领取")
+    parser.add_argument("task", nargs="?", help="指定看板卡片或复查完整任务号")
+    parser.add_argument("--kind", choices=("history", "verify", "convert"))
     args = parser.parse_args()
+    if args.task and not re.fullmatch(r"[BL]\d{3,}|V\d{3,}(?:-[a-f0-9]{16})?", args.task):
+        parser.error("任务号格式无效")
     try:
         keys = list(available())
-        busy = pr_books(pages(f"repos/{REPO}/pulls?state=open&per_page=100"))
+        busy = pr_tasks(pages(f"repos/{REPO}/pulls?state=open&per_page=100"))
         for branch in pages(f"repos/{REPO}/branches?per_page=100"):
-            match = re.fullmatch(r"work/(B[0-9]+)/[0-9]+", branch["name"])
+            match = re.fullmatch(r"work/([BL][0-9]+)/[0-9]+", branch["name"])
             if match:
                 busy.add(match[1])
     except (URLError, TimeoutError, KeyError, ValueError) as error:
         raise SystemExit(f"无法确认公开任务，请稍后重试或人工核对看板和开放 PR。{error}")
-    random.shuffle(keys)
-    if args.book:
-        keys = [k for k in keys if k == args.book]
-    task = next(tasks(keys, busy), None)
+    task = choose(keys, busy, args.task, args.kind)
     if not task:
         raise SystemExit("当前没有符合条件的可领取任务")
     print(json.dumps(task, ensure_ascii=False, indent=2))

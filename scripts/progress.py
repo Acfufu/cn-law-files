@@ -8,7 +8,7 @@ from urllib.parse import quote, urlsplit
 
 from versions import CODES, doc_id, generated, require
 
-BOARD = "https://github.com/orgs/lean-cn-law/projects/3/views/2"
+BOARD = "https://github.com/orgs/lean-cn-law/projects/2/views/3"
 START, END = "<!-- coverage:start -->", "<!-- coverage:end -->"
 
 
@@ -73,7 +73,7 @@ def build(docs, write=False):
                            [*metrics, (official, total)]):
         rows.append(f"| {title} | {bar(*pair)} |")
     intro = f"全库共 **{n}** 部文献、**{total}** 份版本正文。前三项只统计已列入[目标目录](REGISTRY.md)的任务。覆盖数包含待核验版本，官方来源率只统计直接收录的官方原文。"
-    summary = [intro, "", *rows, "", f"[查看进度与缺口](DASHBOARD.md) · [法律文献看板（需授权）]({BOARD}) · [浏览已收录正文](corpus/INDEX.md)"]
+    summary = [intro, "", *rows, "", f"[查看进度与缺口](DASHBOARD.md) · [社区任务看板]({BOARD}) · [浏览已收录正文](corpus/INDEX.md)"]
     home = Path("README.md")
     text = home.read_text()
     require(text.count(START) == text.count(END) == 1 and text.index(START) < text.index(END), home)
@@ -90,7 +90,7 @@ def build(docs, write=False):
         keys = {m["文献编号"] for m in docs.values() if m["类别"] == cat}
         dash.append(f"| {cat} | {len(keys)} | {totals[cat]} |")
     dash.extend(["", "## 尚缺全文的版本", "", "按收集优先级排列。修正案与修正后的完整文本分开计算。", ""])
-    reg = ["# 法律文献总目录", "", f"[进度仪表盘](DASHBOARD.md) · [法律文献看板（需授权）]({BOARD}) · [全库文献索引](corpus/INDEX.md)",
+    reg = ["# 法律文献总目录", "", f"[进度仪表盘](DASHBOARD.md) · [社区任务看板]({BOARD}) · [全库文献索引](corpus/INDEX.md)",
            "", "下表是已建立版本清单的收集目标。未列入计划的馆藏仍可从全库索引查阅。日期依据见各项来源，未收录的版本不据修正案自行拼接。", "",
            "| 任务 | 文献 | 优先级 | 全文版本 | 独立文件 |", "| --- | --- | --- | --- | --- |"]
     details = []

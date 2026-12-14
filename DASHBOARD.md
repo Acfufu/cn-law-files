@@ -9,7 +9,7 @@
 | 独立修正案及决议 | `██████████` **100%** · 19/19 |
 | 全库官方来源 | `░░░░░░░░░░` **1.7%** · 559/32394 |
 
-[查看进度与缺口](DASHBOARD.md) · [法律文献看板（需授权）](https://github.com/orgs/lean-cn-law/projects/3/views/2) · [浏览已收录正文](corpus/INDEX.md)
+[查看进度与缺口](DASHBOARD.md) · [社区任务看板](https://github.com/orgs/lean-cn-law/projects/2/views/3) · [浏览已收录正文](corpus/INDEX.md)
 
 ## 分项进度
 

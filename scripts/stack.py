@@ -31,8 +31,6 @@ def main():
     key, part = match[1], int(match[2])
     if not args.body.read_text().strip() or run("gh", "repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner") != REPO:
         parser.error("请核对仓库与 PR 正文")
-    if key.startswith("L"):
-        board.PROJECT = board.LAW_PROJECT
     user, _, _, items = snapshot()
     if items[key].get("认领人") != user:
         parser.error("请先认领")

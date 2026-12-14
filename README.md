@@ -2,7 +2,7 @@
 
 # 中文法律文献整理与共建
 
-[**进度仪表盘**](DASHBOARD.md) | [**文献总目录**](REGISTRY.md) | [**馆藏目录**](CATALOG.md) | [**转换看板**](https://github.com/orgs/lean-cn-law/projects/2/views/2) | [**文献索引**](corpus/INDEX.md) | [**贡献指南**](CONTRIBUTING.md) | [**Agent 工作规程**](AGENTS.md) | [**主项目**](https://github.com/lean-cn-law/lean-cn-law)
+[**进度仪表盘**](DASHBOARD.md) | [**文献总目录**](REGISTRY.md) | [**馆藏目录**](CATALOG.md) | [**任务看板**](https://github.com/orgs/lean-cn-law/projects/2/views/3) | [**文献索引**](corpus/INDEX.md) | [**贡献指南**](CONTRIBUTING.md) | [**Agent 工作规程**](AGENTS.md) | [**主项目**](https://github.com/lean-cn-law/lean-cn-law)
 
 [![资料校验](https://github.com/lean-cn-law/cn-law-files/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/lean-cn-law/cn-law-files/actions/workflows/check.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1854C0.svg)](CONTRIBUTING.md)
@@ -15,12 +15,18 @@
 ## 一、复制这句话给 Agent
 
 ```text
-请按 https://github.com/lean-cn-law/cn-law-files 的 AGENTS.md 走社区自助流程，从公开转换看板自动选一个空闲任务，核对原件并完成一批整理和校验，创建或复用我的 Fork，向上游 main 提交一个正式 PR，最后给我链接。
+请按 https://github.com/lean-cn-law/cn-law-files 的 AGENTS.md，从公开看板自动选一项历史版本补收、正文核验或原件转换任务，完成整理和校验，创建或复用我的 Fork，向上游 main 提交一个正式 PR 并给我链接。
 ```
 
-组织外成员也可以参加。无需选书、提供材料、申请看板权限或创建 Issue。Agent 会从[公开转换看板](https://github.com/orgs/lean-cn-law/projects/2/views/2)找任务，避开已有 PR。你只需让 Agent 能用自己的 GitHub 账号创建 Fork 和提交 PR。
+[社区任务看板](https://github.com/orgs/lean-cn-law/projects/2/views/3)向所有人开放。Agent 会自动找材料、避开已认领的任务。只需允许 Agent 使用你的 GitHub 账号创建 Fork 和提 PR，无需加入组织、申请看板权限或创建 Issue。
 
-**一个 PR 就够了。** 带书号的 PR 同时记录认领和提交成果。公开看板的卡片可能稍后才更新，外部贡献者无需回填。详见[社区自助流程](CONTRIBUTING.md#社区自助流程)和[维护者权限](CONTRIBUTING.md#使用看板脚本)。
+| 任务 | 一次贡献 |
+| --- | --- |
+| 历史补收 L | 从[总目录](REGISTRY.md)找到缺失的历史版本，核对当时发布的全文并独立收录。 |
+| 正文核验 V | 对照同版官网全文或原件，纠正转录差异、核实日期和来源。多人可以同时核验同一类别的不同版本。 |
+| 原件转换 B | 整理一本书的目录，或将尚未关联的条目对应到正文。 |
+
+一个 PR 同时记录认领和成果，无需手动回填看板。想指定方向时，在上面的话里加上“只做正文核验”等要求即可。详见[社区自助流程](CONTRIBUTING.md#社区自助流程)。
 
 ## 文献收集进度
 
@@ -34,7 +40,7 @@
 | 独立修正案及决议 | `██████████` **100%** · 19/19 |
 | 全库官方来源 | `░░░░░░░░░░` **1.7%** · 559/32394 |
 
-[查看进度与缺口](DASHBOARD.md) · [法律文献看板（需授权）](https://github.com/orgs/lean-cn-law/projects/3/views/2) · [浏览已收录正文](corpus/INDEX.md)
+[查看进度与缺口](DASHBOARD.md) · [社区任务看板](https://github.com/orgs/lean-cn-law/projects/2/views/3) · [浏览已收录正文](corpus/INDEX.md)
 <!-- coverage:end -->
 
 ## 二、一本汇编怎样变成可复用的法律文献？
@@ -56,7 +62,7 @@
 
 ## 三、从哪里查资料？
 
-首批馆藏《法律法规全书系列电子目录与增补》共 **149 份原件**，其中 146 份 PDF、2 份 Word 文档和 1 个压缩包。扣除 4 份下载联系说明和 1 份重复副本，首批共建立 **144 项整理任务**。最新进度见[转换看板](https://github.com/orgs/lean-cn-law/projects/2/views/2)。
+首批馆藏《法律法规全书系列电子目录与增补》共 **149 份原件**，其中 146 份 PDF、2 份 Word 文档和 1 个压缩包。扣除 4 份下载联系说明和 1 份重复副本，首批共建立 **144 项整理任务**。最新进度见[任务看板](https://github.com/orgs/lean-cn-law/projects/2/views/3)。
 
 | 我想查什么 | 从这里开始 |
 | --- | --- |
