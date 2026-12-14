@@ -154,8 +154,13 @@ def fill_rows(rows: list[list[str]], fetched: dict, only_empty_date: bool):
             out.append(row)
             continue
         rec = fetched[key]
-        if rec.get("title") and rec["title"] != row[1]:
-            report["mismatches"].append({"key": key, "ledger": row[1], "fetched": rec["title"]})
+        fetched_title = rec.get("title", "")
+        if not fetched_title:
+            report["errors"].append({"key": key, "reason": "取数记录缺少题名,无法核对"})
+            out.append(row)
+            continue
+        if fetched_title != row[1]:
+            report["mismatches"].append({"key": key, "ledger": row[1], "fetched": fetched_title})
             out.append(row)
             continue
         try:
