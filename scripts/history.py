@@ -1,5 +1,6 @@
 """Reconcile a pinned public catalogue against local version identifiers and book aliases."""
 from collections import Counter, defaultdict
+from datetime import date
 import hashlib
 import json
 from pathlib import Path
@@ -12,6 +13,7 @@ from versions import generated, is_official, require
 ROOT = Path("history")
 SNAPSHOT = ROOT / "来源清单.tsv"
 SUPPLEMENT = ROOT / "法规索引增补.tsv"
+LAWTEXT = ROOT / "lawtext增补.tsv"
 UPSTREAM = "https://github.com/whthomas/china-laws/blob/fc520b5a25098df3ca6e5982ae4dfd87229a6902/new_list.json"
 SHA = "88fb87da090cf2d2c15f166e1c4c8a019cd441396c27cbb67c583c131585a7e6"
 FLK = "https://flk.npc.gov.cn/detail?id="
@@ -25,11 +27,15 @@ def snapshot(path):
     for row in sorted(rows, key=lambda x: x["bbbs"]):
         lines.append("\t".join(" ".join((row[k] or "").split()) for k in
                                ("bbbs", "title", "gbrq", "zdjgName", "flxz")) + ("" if row["flxz"] else "未分类"))
-    merged = merge_rows(lines[1:], SUPPLEMENT.read_text().splitlines()[1:])
+    merged = merge_rows(lines[1:], *supplements())
     SNAPSHOT.write_text("\n".join([lines[0], *merged]) + "\n")
 
 
-def merge_rows(base, additions):
+def supplements():
+    return (SUPPLEMENT.read_text().splitlines()[1:], LAWTEXT.read_text().splitlines()[1:])
+
+
+def merge_rows(base, additions, lawtext=()):
     records = {}
     for line in base:
         key, title, day, agency, category = line.split("\t")
@@ -40,6 +46,12 @@ def merge_rows(base, additions):
         require(re.fullmatch(r"[a-f0-9]{32}", key) and title and category, "增补记录格式无效")
         require(key not in records, f"重复索引号 {key}")
         records[key] = "\t".join((key, title, "", "", category))
+    for line in lawtext:
+        key, title, day, agency, category = line.split("\t")
+        require(re.fullmatch(r"[a-f0-9]{32}", key) and title and agency and category
+                and date.fromisoformat(day).isoformat() == day, "lawtext 记录格式无效")
+        require(key not in records, f"重复索引号 {key}")
+        records[key] = line
     return [records[k] for k in sorted(records)]
 
 
@@ -99,10 +111,10 @@ def reference_index(docs, books):
 
 def snapshot_rows():
     rows = SNAPSHOT.read_text().splitlines()[1:]
-    additions = SUPPLEMENT.read_text().splitlines()[1:]
-    extra_ids = {row.split("\t", 1)[0] for row in additions}
+    additions, lawtext = supplements()
+    extra_ids = {row.split("\t", 1)[0] for row in additions + lawtext}
     base = [row for row in rows if row.split("\t", 1)[0] not in extra_ids]
-    require(rows == merge_rows(base, additions), "请重建来源清单")
+    require(rows == merge_rows(base, additions, lawtext), "请重建来源清单")
     return rows
 
 
@@ -145,8 +157,8 @@ def build(docs, books, write):
     generated(ROOT / "馆藏版本.tsv", "\n".join(lines) + "\n", write)
     overview = ["# 全库历史版本对照", "",
                 f"[馆藏版本清单](馆藏版本.tsv)覆盖 {len({m['文献编号'] for m in docs.values()})} 部文献、{len(docs)} 份版本正文，按文献编号和日期排列。大文件建议下载查看。",
-                "", f"[外部清单](来源清单.tsv)按详情编号合并 [china-laws 固定快照]({UPSTREAM}) 和 [2026-12-14 法规索引增补](法规索引增补.tsv)，共 {counts.total()} 条。"
-                "增补记录缺少公布日期和制定机关，保留空值。[来源和合并方法](../CONTRIBUTING.md#索引来源)见贡献指南。", "",
+                "", f"[外部清单](来源清单.tsv)按详情编号合并 [china-laws 固定快照]({UPSTREAM})、[法规索引增补](法规索引增补.tsv)和 [lawtext/laws 增补](lawtext增补.tsv)，共 {counts.total()} 条。"
+                "不同编号可能指向同一版本。缺少的日期和机关保留空值。[来源和合并方法](../CONTRIBUTING.md#索引来源)见贡献指南。", "",
                 "只将国家法律法规数据库详情编号或唯一的同名同日记录作为匹配线索，不据此判断效力、全文一致或历次版本齐全。",
                 "", "本库可用通过、修订、批准等日期定位版本，上游使用公布日期。日期不同、标题异写或曾经更名都可能造成未匹配。"
                 "下表需核对制定机关、题注和全文再决定是否增补，不能直接计为缺失版本。",

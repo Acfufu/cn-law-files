@@ -89,6 +89,7 @@
 
 本批官网链接和历史版本补充来自 [zaenzhang/lexorder-law-data v2026.12.12](https://github.com/zaenzhang/lexorder-law-data/releases/tag/v2026.12.12) 的全国性法规包，限上述四类及宪法历史版本。感谢以下上游项目，详见[来源清单及固定版本](https://github.com/zaenzhang/lexorder-law-data/blob/56c21711bcd278c962d61d05d7080dd9368e7bde/docs/sources.md)。
 
+- [lawtext/laws](https://github.com/lawtext/laws/tree/3a1e178ea06a202cb6f50acc904fba85228dd7a6/content) 为[历史版本对照](history/README.md)补充行政法规和司法解释的数据库详情编号。
 - [whthomas/china-laws](https://github.com/whthomas/china-laws) 提供国家法律法规数据库链接和法规文本。
 - [LawRefBook/Laws](https://github.com/LawRefBook/Laws) 补充宪法、刑法等历史文本。
 - [13098806890/laws-data](https://github.com/13098806890/laws-data) 补充司法解释等材料。
