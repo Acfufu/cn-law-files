@@ -11,6 +11,7 @@ from versions import generated, is_official, require
 
 ROOT = Path("history")
 SNAPSHOT = ROOT / "来源清单.tsv"
+SUPPLEMENT = ROOT / "法规索引增补.tsv"
 UPSTREAM = "https://github.com/whthomas/china-laws/blob/fc520b5a25098df3ca6e5982ae4dfd87229a6902/new_list.json"
 SHA = "88fb87da090cf2d2c15f166e1c4c8a019cd441396c27cbb67c583c131585a7e6"
 FLK = "https://flk.npc.gov.cn/detail?id="
@@ -24,7 +25,22 @@ def snapshot(path):
     for row in sorted(rows, key=lambda x: x["bbbs"]):
         lines.append("\t".join(" ".join((row[k] or "").split()) for k in
                                ("bbbs", "title", "gbrq", "zdjgName", "flxz")) + ("" if row["flxz"] else "未分类"))
-    SNAPSHOT.write_text("\n".join(lines) + "\n")
+    merged = merge_rows(lines[1:], SUPPLEMENT.read_text().splitlines()[1:])
+    SNAPSHOT.write_text("\n".join([lines[0], *merged]) + "\n")
+
+
+def merge_rows(base, additions):
+    records = {}
+    for line in base:
+        key, title, day, agency, category = line.split("\t")
+        require(key not in records, f"重复索引号 {key}")
+        records[key] = line
+    for line in additions:
+        key, title, category = line.split("\t")
+        require(re.fullmatch(r"[a-f0-9]{32}", key) and title and category, "增补记录格式无效")
+        require(key not in records, f"重复索引号 {key}")
+        records[key] = "\t".join((key, title, "", "", category))
+    return [records[k] for k in sorted(records)]
 
 
 def norm(s):
@@ -55,16 +71,18 @@ def reference_index(docs, books):
             ids[source].add(path)
             if is_official(meta):
                 official[source].add(path)
-        if hint := flk_id(meta.get("官网链接")):
-            ids[hint].add(path)
+        for field in ("官网链接", "数据库链接"):
+            if hint := flk_id(meta.get(field)):
+                ids[hint].add(path)
         if number := meta.get("文号"):
             key = number_key(number)
             if re.search(r"\d", key):
                 numbers[key].add(path)
     for book in books:
         for entry in book["条目"]:
-            if entry["路径"] and (hint := flk_id(entry.get("官网链接"))):
-                ids[hint].add(entry["路径"])
+            for field in ("官网链接", "数据库链接"):
+                if entry["路径"] and (hint := flk_id(entry.get(field))):
+                    ids[hint].add(entry["路径"])
 
     def versions(paths):
         return " / ".join(sorted(docs[p]["版本编号"] for p in paths))
@@ -79,6 +97,15 @@ def reference_index(docs, books):
     return ids
 
 
+def snapshot_rows():
+    rows = SNAPSHOT.read_text().splitlines()[1:]
+    additions = SUPPLEMENT.read_text().splitlines()[1:]
+    extra_ids = {row.split("\t", 1)[0] for row in additions}
+    base = [row for row in rows if row.split("\t", 1)[0] not in extra_ids]
+    require(rows == merge_rows(base, additions), "请重建来源清单")
+    return rows
+
+
 def reconcile(docs, books):
     ids = reference_index(docs, books)
     dates, titles = defaultdict(set), set()
@@ -86,7 +113,7 @@ def reconcile(docs, books):
         name = norm(m["名称"])
         titles.add(name)
         dates[name, m["版本"]].add(path)
-    for line in SNAPSHOT.read_text().splitlines()[1:]:
+    for line in snapshot_rows():
         key, title, day, agency, category = line.split("\t")
         name = norm(title)
         same = dates.get((name, day), set())
@@ -118,7 +145,8 @@ def build(docs, books, write):
     generated(ROOT / "馆藏版本.tsv", "\n".join(lines) + "\n", write)
     overview = ["# 全库历史版本对照", "",
                 f"[馆藏版本清单](馆藏版本.tsv)覆盖 {len({m['文献编号'] for m in docs.values()})} 部文献、{len(docs)} 份版本正文，按文献编号和日期排列。大文件建议下载查看。",
-                "", f"[外部清单](来源清单.tsv)取自 [china-laws 固定快照]({UPSTREAM})，共 {counts.total()} 条。"
+                "", f"[外部清单](来源清单.tsv)按详情编号合并 [china-laws 固定快照]({UPSTREAM}) 和 [2026-12-14 法规索引增补](法规索引增补.tsv)，共 {counts.total()} 条。"
+                "增补记录缺少公布日期和制定机关，保留空值。[来源和合并方法](../CONTRIBUTING.md#索引来源)见贡献指南。", "",
                 "只将国家法律法规数据库详情编号或唯一的同名同日记录作为匹配线索，不据此判断效力、全文一致或历次版本齐全。",
                 "", "本库可用通过、修订、批准等日期定位版本，上游使用公布日期。日期不同、标题异写或曾经更名都可能造成未匹配。"
                 "下表需核对制定机关、题注和全文再决定是否增补，不能直接计为缺失版本。",

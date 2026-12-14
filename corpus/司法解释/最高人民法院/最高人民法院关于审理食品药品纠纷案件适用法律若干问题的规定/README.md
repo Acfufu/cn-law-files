@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2021-11-18](versions/2021-11-18.md) | 文件名日期 | 最高人民法院关于审理食品药品纠纷案件适用法律若干问题的规定 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e9af07ac66ce5>) |
 | [2020-12-29](versions/2020-12-29.md) | 文件名日期 | 最高人民法院关于审理食品药品纠纷案件适用法律若干问题的规定 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181799df6140179b0a14faa2bae>) |
-| [2013-12-23](versions/2013-12-23.md) | 落款日期 | 最高人民法院关于审理食品药品纠纷案件适用法律若干问题的规定 | 法释〔2013〕28号 | 机器校验 | [官方原文](<https://www.court.gov.cn/fabu/xiangqing/6042.html>) |
+| [2013-12-23](versions/2013-12-23.md) | 落款日期 | 最高人民法院关于审理食品药品纠纷案件适用法律若干问题的规定 | 法释〔2013〕28号 | 机器校验 | [官方原文](<https://www.court.gov.cn/fabu/xiangqing/6042.html>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=402881e45ffbbe41015ffc5f06a00b2d>) |

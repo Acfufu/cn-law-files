@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-06-16](versions/2021-06-16.md) | 落款日期 | 人民法院在线诉讼规则 | 法释〔2021〕12号 | 机器校验 | [官方原文](<https://www.court.gov.cn/fabu/xiangqing/309551.html>) |
+| [2021-06-16](versions/2021-06-16.md) | 落款日期 | 人民法院在线诉讼规则 | 法释〔2021〕12号 | 机器校验 | [官方原文](<https://www.court.gov.cn/fabu/xiangqing/309551.html>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8081817b969375017b9bb46a9a0d4a>) |

@@ -68,7 +68,13 @@ def source_link(m):
     if not official:
         require(host.endswith(".gov.cn") or host == "news.12371.cn", "官网链接域名不符")
     label = "官方原文" if official else "官网线索"
-    return f"[{label}](<{url}>)"
+    link = f"[{label}](<{url}>)"
+    extra = m.get("数据库链接") or (m.get("官网链接") if official else None)
+    if extra and extra != url:
+        require(re.fullmatch(r"https://flk\.npc\.gov\.cn/detail\?id=[a-fA-F0-9]{32}", extra),
+                "无效的国家法律法规数据库链接")
+        link += f" · [数据库线索](<{extra}>)"
+    return link
 
 
 def banner(m):

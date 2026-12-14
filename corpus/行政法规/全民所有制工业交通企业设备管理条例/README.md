@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [1987-07-28](versions/1987-07-28.md) | 公布日期 | 全民所有制工业交通企业设备管理条例 | — | 待核验 | [官网线索](<https://xzfg.moj.gov.cn/front/law/detail?LawID=130>) |
+| [1987-07-28](versions/1987-07-28.md) | 公布日期 | 全民所有制工业交通企业设备管理条例 | — | 待核验 | [官网线索](<https://xzfg.moj.gov.cn/front/law/detail?LawID=130>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f4149fc60204c>) |

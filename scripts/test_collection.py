@@ -59,7 +59,7 @@ class Collection(unittest.TestCase):
         data = ["header", "a\t法\t2000-01-01\t甲\t法律", "b\t法\t2000-01-01\t甲\t法律",
                 "c\t其他\t\t乙\t法律", "d\t法\t2001-02-01\t甲\t法律",
                 "e\t新\t2001-02-01\t乙\t法律"]
-        with patch.object(Path, "read_text", return_value="\n".join(data)):
+        with patch.object(history, "snapshot_rows", return_value=data[1:]):
             rows = list(history.reconcile(self.docs, []))
         self.assertEqual([row[0] for row in rows], ["编号关联", "同名同日", "日期待查", "同名异日", "名称未匹配"])
 
@@ -92,3 +92,21 @@ class Collection(unittest.TestCase):
         with patch("builtins.print") as warn:
             history.reference_index(self.docs, [])
             warn.assert_called_once_with("文号重复，请核查", "法释〔2021〕24号", "a@2000-01-01 / b@2021-12-30")
+
+    def test_supplement(self):
+        base = ["b"*32 + "\t原文\t2020-01-01\t甲\t法律"]
+        new = ["a"*32 + "\t新增\t地方法规"]
+        self.assertEqual(history.merge_rows(base, new), ["a"*32 + "\t新增\t\t\t地方法规", *base])
+        with self.assertRaises(ValueError):
+            history.merge_rows(base, ["b"*32 + "\t冲突\t法律"])
+
+    def test_secondary_links(self):
+        from versions import banner
+        m = self.docs["a"]
+        m["数据库链接"] = history.FLK + "a"*32
+        self.assertIn(m["来源"], banner(m))
+        self.assertIn(m["数据库链接"], banner(m))
+        self.assertEqual(history.reference_index(self.docs, [])["a"*32], {"a"})
+        m["数据库链接"] = "https://example.com"
+        with self.assertRaises(ValueError):
+            banner(m)
