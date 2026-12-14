@@ -117,9 +117,40 @@ def generated(path, content, write):
     require(path.is_file() and path.read_text() == content, f"{path} 请运行 python3 scripts/check.py --index")
 
 
+def title_key(name):
+    """Compare title variants without changing the source title or document ID."""
+    folded = name.translate(str.maketrans("〈〉():", "《》（）："))
+    folded = re.sub(r"[\s、\u200b\ufeff]+", "", folded)
+    return re.sub(r"[—―–]+|[-－]{2,}", "—", folded)
+
+
+def check_names(records):
+    aliases, first_names = {}, {}
+    for meta in records:
+        category, key = meta["类别"], meta["文献编号"]
+        first = (category, title_key(meta["首次正式名称"]))
+        first_names.setdefault(first, []).append(meta)
+        for name in [meta["名称"], *meta["历史名称"]]:
+            alias = (category, title_key(name), meta["制定机关"])
+            previous = aliases.setdefault(alias, key)
+            require(previous == key, f"名称或历史名称冲突，请核对并合并同一文献：{previous} / {key}")
+    for same in first_names.values():
+        if len(same) > 1:
+            require(all(m.get("同名区分") for m in same), f"同名文献须追加制定机关 {same[0]['首次正式名称']}")
+
+
+def lookup(name, category=None):
+    target = title_key(name)
+    for file in ROOT.rglob("metadata.yaml"):
+        meta = fields(file.read_text())
+        if category and meta["类别"] != category:
+            continue
+        if any(title_key(n) == target for n in [meta["名称"], *meta["历史名称"]]):
+            yield meta["文献编号"], meta["制定机关"], file
+
+
 def registry(docs, write=False):
-    groups, aliases, used = {}, {}, set()
-    names = {}
+    groups, used = {}, set()
     for file in ROOT.rglob("metadata.yaml"):
         meta = fields(file.read_text())
         check_registry(meta)
@@ -128,14 +159,7 @@ def registry(docs, write=False):
         key = meta["文献编号"]
         require(key not in groups, f"重复文献 {key}")
         groups[key] = (folder, meta, [])
-        names.setdefault((meta["类别"], meta["首次正式名称"]), []).append(meta)
-        for name in [meta["名称"], *meta["历史名称"]]:
-            alias = (meta["类别"], name, meta["制定机关"])
-            require(alias not in aliases, f"名称或历史名称冲突 {name}")
-            aliases[alias] = key
-    for same in names.values():
-        if len(same) > 1:
-            require(all(m.get("同名区分") for m in same), f"同名文献须追加制定机关 {same[0]['首次正式名称']}")
+    check_names(meta for _, meta, _ in groups.values())
     for path, m in docs.items():
         key = m["文献编号"]
         require(key in groups, f"缺少文献级元数据 {path}")
@@ -192,3 +216,15 @@ def navigation(sections, count, total, write, size=500):
         require("[返回文献索引](../../../INDEX.md)" in stale.read_text(), stale)
         stale.unlink()
     generated(ROOT / "INDEX.md", "\n".join(index) + "\n", write)
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="在现名和历史名称中查找同名文献及标点变体")
+    parser.add_argument("name", help="待查正式题名")
+    parser.add_argument("--category", choices=CODES, help="仅查所选类别")
+    args = parser.parse_args()
+    matches = sorted(lookup(args.name, args.category))
+    for row in matches:
+        print(*row, sep="\t")
+    if not matches:
+        print("未找到同名记录，请继续检查曾用名和开放 PR。")

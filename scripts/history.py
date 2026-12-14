@@ -4,8 +4,10 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import unicodedata
+from urllib.parse import parse_qs, urlsplit
 
-from versions import generated, require
+from versions import generated, is_official, require
 
 ROOT = Path("history")
 SNAPSHOT = ROOT / "来源清单.tsv"
@@ -29,25 +31,66 @@ def norm(s):
     return re.sub(r"[\s\u200b\ufeff]+", "", s)
 
 
+def flk_id(link):
+    url = urlsplit(link or "")
+    if (url.scheme not in ("http", "https") or url.hostname != "flk.npc.gov.cn"
+            or url.path.rstrip("/") != "/detail"):
+        return None
+    ids = parse_qs(url.query, keep_blank_values=True).get("id", [])
+    require(len(ids) == 1 and re.fullmatch(r"[a-zA-Z0-9_-]+", ids[0]),
+            f"国家法律法规数据库详情编号缺失或不唯一 {link}")
+    return ids[0].lower()
+
+
+def number_key(value):
+    text = norm(unicodedata.normalize("NFKC", value))
+    return re.sub(r"[〔【(\[]([0-9]{4})[〕】)\]]", r"〔\1〕", text)
+
+
+def reference_index(docs, books):
+    ids, official, numbers = defaultdict(set), defaultdict(set), defaultdict(set)
+    for path, meta in docs.items():
+        source = flk_id(meta["来源"])
+        if source:
+            ids[source].add(path)
+            if is_official(meta):
+                official[source].add(path)
+        if hint := flk_id(meta.get("官网链接")):
+            ids[hint].add(path)
+        if number := meta.get("文号"):
+            key = number_key(number)
+            if re.search(r"\d", key):
+                numbers[key].add(path)
+    for book in books:
+        for entry in book["条目"]:
+            if entry["路径"] and (hint := flk_id(entry.get("官网链接"))):
+                ids[hint].add(entry["路径"])
+
+    def versions(paths):
+        return " / ".join(sorted(docs[p]["版本编号"] for p in paths))
+
+    for key, paths in sorted(official.items()):
+        if len(paths) > 1:
+            raise ValueError(f"官方原文重复使用国家法律法规数据库编号 {key}：{versions(paths)}")
+    for label, groups in (("官网线索关联冲突", ids), ("文号重复，请核查", numbers)):
+        for key, paths in sorted(groups.items()):
+            if len(paths) > 1:
+                print(label, key, versions(paths))
+    return ids
+
+
 def reconcile(docs, books):
-    ids, dates, titles = defaultdict(set), defaultdict(set), set()
+    ids = reference_index(docs, books)
+    dates, titles = defaultdict(set), set()
     for path, m in docs.items():
         name = norm(m["名称"])
         titles.add(name)
         dates[name, m["版本"]].add(path)
-        for link in (m.get("官网链接", ""), m["来源"]):
-            if link.startswith(FLK):
-                ids[link[len(FLK):]].add(path)
-    for book in books:
-        for entry in book["条目"]:
-            link = entry.get("官网链接", "")
-            if entry["路径"] and link.startswith(FLK):
-                ids[link[len(FLK):]].add(entry["路径"])
     for line in SNAPSHOT.read_text().splitlines()[1:]:
         key, title, day, agency, category = line.split("\t")
         name = norm(title)
         same = dates.get((name, day), set())
-        links = ids.get(key, set())
+        links = ids.get(key.lower(), set())
         if links:
             state = "编号关联" if len(links) == 1 and (not same or same == links) else "关联冲突"
         elif len(same) == 1:
