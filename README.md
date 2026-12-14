@@ -2,7 +2,7 @@
 
 # 中文法律文献整理与共建
 
-[**进度仪表盘**](DASHBOARD.md) | [**文献总目录**](REGISTRY.md) | [**馆藏目录**](CATALOG.md) | [**任务看板**](https://github.com/orgs/lean-cn-law/projects/2/views/3) | [**文献索引**](corpus/INDEX.md) | [**贡献指南**](CONTRIBUTING.md) | [**Agent 工作规程**](AGENTS.md) | [**主项目**](https://github.com/lean-cn-law/lean-cn-law)
+[**进度仪表盘**](DASHBOARD.md) | [**文献总目录**](REGISTRY.md) | [**历史版本清单**](history/README.md) | [**馆藏目录**](CATALOG.md) | [**任务看板**](https://github.com/orgs/lean-cn-law/projects/2/views/3) | [**文献索引**](corpus/INDEX.md) | [**贡献指南**](CONTRIBUTING.md) | [**Agent 工作规程**](AGENTS.md) | [**主项目**](https://github.com/lean-cn-law/lean-cn-law)
 
 [![资料校验](https://github.com/lean-cn-law/cn-law-files/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/lean-cn-law/cn-law-files/actions/workflows/check.yml)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-1854C0.svg)](CONTRIBUTING.md)
@@ -27,14 +27,18 @@
 ## 文献收集进度
 
 <!-- coverage:start -->
-全库共 **23058** 部文献、**32394** 份版本正文。前三项只统计已列入[目标目录](REGISTRY.md)的任务。覆盖数包含待核验版本，官方来源率只统计直接收录的官方原文。
+全库共 **23058** 部文献、**32395** 份版本正文。前三项限[目标目录](REGISTRY.md)。全库尚有 **31804** 份正文待核验，[历史清单](history/README.md)另有 **86** 条外部记录需辨别。
 
 | 收集指标 | 进度 |
 | --- | --- |
 | 目标文献至少一版 | `██████████` **100%** · 9/9 |
-| 已知全文版本 | `█████████░` **98.1%** · 52/53 |
+| 已知全文版本 | `██████████` **100%** · 53/53 |
 | 独立修正案及决议 | `██████████` **100%** · 19/19 |
-| 全库官方来源 | `░░░░░░░░░░` **1.7%** · 559/32394 |
+| 全库官方来源 | `░░░░░░░░░░` **1.8%** · 591/32395 |
+| 全库正文已核验 | `░░░░░░░░░░` **1.8%** · 591/32395 |
+| 原件已建立清单 | `░░░░░░░░░░` **5.9%** · 9/152 |
+| 原件已全部关联正文 | `░░░░░░░░░░` **5.3%** · 8/152 |
+| 原件已全部关联并核验 | `░░░░░░░░░░` **1.3%** · 2/152 |
 
 [查看进度与缺口](DASHBOARD.md) · [社区任务看板](https://github.com/orgs/lean-cn-law/projects/2/views/3) · [浏览已收录正文](corpus/INDEX.md)
 <!-- coverage:end -->
@@ -75,7 +79,7 @@
 
 ### 四包原件与上游来源
 
-[法律](collections/B151/book.json)、[行政法规](collections/B152/book.json)、[监察法规](collections/B153/book.json)、[司法解释](collections/B154/book.json) 共 2,276 份 Word 文件。[四个原包](rawdata/法律文献汇集/2026-12-13/)按原样保存。书目记录包内路径和文件摘要。尚未核实的文件名日期仅用于定位，原目录名不代表本项目对效力的判断。
+[法律](collections/B151/book.json)、[行政法规](collections/B152/book.json)、[监察法规](collections/B153/book.json)、[司法解释](collections/B154/book.json) 共 2,276 份 Word 文件。[馆藏目录](CATALOG.md)记录各原包的在库状态及历史下载链接。书目记录包内路径和文件摘要。尚未核实的文件名日期仅用于定位，原目录名不代表本项目对效力的判断。
 
 版本导航和正文标题下的 **官方原文** 指向直接收录的官网页面。**官网线索** 供读者核对候选来源。**待核验** 表示正文、版本或来源仍需核实。覆盖率统计已收录版本，包含待核验文本。引用前请回到原件，尤其注意表格、插图和附件。
 
@@ -95,6 +99,10 @@
 - **自动合并**　目标为 `main` 的非草稿 PR 新增[符合条件的官网原文](CONTRIBUTING.md#官方原文自动合并)时，来源比对和 [CI 校验](.github/workflows/check.yml)通过且无冲突即可自动合并。纠错、待核验文本和目录计划变更由维护者合并。
 
 ## 五、常见问题
+
+**哪些原件已退出？**
+
+[仪表盘](DASHBOARD.md#原件整理)列出每包的收录、核验和退出情况。完整录入且通过[退出检查](history/原件核对.md)的包保留书目、摘要和历史链接。退出可减少新克隆时的 LFS 下载量，历史对象配额另计。
 
 **怎样比较同一部文献的历次修订？**
 

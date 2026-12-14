@@ -125,6 +125,12 @@ git switch -c work/B001/02
 3. 暂存原件，执行 `python3 scripts/check.py --index`，提交更新后的 CATALOG.md。合并后由维护者运行 `python3 scripts/board.py sync` 补齐卡片。附件和重复项跳过。
 4. 每批新增或更新版本时，按[版本规范](corpus/README.md)填写中文元数据，运行 `python3 scripts/check.py --index`，一并提交更改的索引、版本导航和书目。每批执行 `python3 scripts/check.py` 和 `git diff --cached --check`。推送和 PR 会触发 GitHub Actions。CI 校验 LFS 指针、书目映射、版本和正文格式，本地额外核对已下载原件。来源权威性、链接有效性、条文顺序与文字准确性可由社区持续核对。
 
+### 历史清单与原件退出
+
+`python3 scripts/check.py --index` 也更新 `history/馆藏版本.tsv` 和 `history/README.md`，提交时一并检查。外部基线由 `scripts/history.py` 中固定的上游快照生成。下载相应的 `new_list.json` 后用 `python3 scripts/history.py <文件路径>` 校验摘要并生成 `history/来源清单.tsv`。更新快照时同时核对提交号、摘要、字段和差异。
+
+按[原件比对与退出规程](history/原件核对.md)复查书目。不要直接删除原件。对退出包保留原书号和历史链接，新增贡献不得依赖已退出路径。
+
 ## 法律文献收集
 
 [社区任务看板](https://github.com/orgs/lean-cn-law/projects/2/views/3)按文献组织任务，使用 L 编号。B 编号仍用于电子书。先从[总目录](REGISTRY.md)查缺失日期，再核对未合并 PR 和已认领任务。以下 L001 仅示范命令，认领前请替换为有缺口且可领取的任务号。没有可领取项时，可以参与[持续纠错](#持续纠错)。

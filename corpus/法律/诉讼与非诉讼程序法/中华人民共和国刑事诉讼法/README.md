@@ -7,3 +7,4 @@
 | [2018-10-26](versions/2018-10-26.md) | 公布日期 | 中华人民共和国刑事诉讼法 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816f135f46016f1d1b81b01351>) |
 | [2012-03-14](versions/2012-03-14.md) | 公布日期 | 中华人民共和国刑事诉讼法 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf73b09063b>) |
 | [1996-03-17](versions/1996-03-17.md) | 修正日期 | 中华人民共和国刑事诉讼法 | — | 机器校验 | [官方原文](<https://quwei.bjtzh.gov.cn/jjw/djfg/gjflfg/2026052914082170429/index.shtml>) |
+| [1979-07-01](versions/1979-07-01.md) | 通过日期 | 中华人民共和国刑事诉讼法 | 全国人民代表大会常务委员会委员长令第六号 | 机器校验 | [官方原文](<http://lawdb.cncourt.org/show.php?fid=1070>) |

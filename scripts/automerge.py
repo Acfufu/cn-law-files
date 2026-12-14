@@ -98,12 +98,13 @@ def eligible(changes, before, after):
     versions = {p for p, status in changes.items() if status == "A" and
                 re.fullmatch(r"corpus/(?:[^/]+/){2,}versions/\d{4}-\d\d-\d\d.md", p)}
     require(versions, "无新增版本")
-    allowed = {"corpus/INDEX.md", "DASHBOARD.md", "REGISTRY.md"} | versions
+    allowed = {"corpus/INDEX.md", "DASHBOARD.md", "REGISTRY.md",
+               "history/README.md", "history/馆藏版本.tsv"} | versions
     for p in versions:
         allowed.update(str(Path(p).parents[1] / name) for name in ("README.md", "metadata.yaml"))
     for p, status in changes.items():
         require(status in ("A", "M"), p)
-        if p in allowed:
+        if p in allowed or re.fullmatch(r"corpus/索引/[^/]+/[0-9]+/README.md", p):
             continue
         if p == "README.md":
             def outside(s):
