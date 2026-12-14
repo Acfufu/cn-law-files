@@ -1,5 +1,6 @@
 """Document identity, version metadata and generated navigation."""
 from datetime import date
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -11,7 +12,7 @@ CODES = {
     "地方政府规章": "DFGZ", "规范性文件": "GFXW", "指导性案例": "ZDAL",
     "典型案例": "DXAL", "法学文献": "FXWX",
 }
-DATE_FIELDS = ("通过日期", "修订日期", "公布日期", "修正日期", "落款日期", "网页发布日期", "文件名日期", "上游标注日期")
+DATE_FIELDS = ("批准日期", "制定日期", "通过日期", "修订日期", "公布日期", "修正日期", "落款日期", "网页发布日期", "文件名日期", "上游标注日期")
 ROOT = Path("corpus")
 
 
@@ -32,6 +33,14 @@ def fields(text):
 def doc_id(category, first, suffix=None):
     require(category in CODES and first and first == first.strip() and "@" not in first, first)
     return f"CN-{CODES[category]}-{first}" + (f"-{suffix}" if suffix else "")
+
+
+def folder_name(title):
+    safe = re.sub(r'[<>:"/\\|?*]', "_", title)
+    encoded = safe.encode()
+    if safe == title and len(encoded) <= 240:
+        return title
+    return encoded[:210].decode(errors="ignore") + "-" + hashlib.sha256(title.encode()).hexdigest()[:16]
 
 
 def check_registry(meta):
@@ -111,7 +120,7 @@ def registry(docs, write=False):
         meta = fields(file.read_text())
         check_registry(meta)
         folder = file.parent
-        require(folder.parts[1] == meta["类别"] and folder.name == meta["首次正式名称"], file)
+        require(folder.parts[1] == meta["类别"] and folder.name in (meta["首次正式名称"], folder_name(meta["首次正式名称"])), file)
         key = meta["文献编号"]
         require(key not in groups, f"重复文献 {key}")
         groups[key] = (folder, meta, [])
@@ -134,12 +143,14 @@ def registry(docs, write=False):
         used.add(m["版本编号"])
         sync_banner(Path(path), m, write)
         versions.append(m)
-    index = ["# 文献索引", "", f"共 {len(groups)} 部文献，{len(docs)} 份版本正文。按名称排序。", ""]
+    sections = {}
     for key, (folder, meta, versions) in sorted(groups.items(), key=lambda item: (item[1][1]["名称"], item[0])):
         require(versions, f"缺少正文 {key}")
         title = meta["名称"]
-        link = quote(str(folder.relative_to(ROOT)))
-        index.append(f"- [{title}]({link}/README.md) · {meta['类别']} · {meta['制定机关']} · {len(versions)} 版")
+        section = meta["类别"]
+        if section == "地方性法规" and len(folder.parts) > 3:
+            section += "·" + folder.parts[2]
+        sections.setdefault(section, []).append((folder, title, meta["制定机关"], len(versions)))
         nav = [f"# {title}", "", f"`{key}` · {meta['制定机关']} · [文献元数据](metadata.yaml)", ""]
         if meta["历史名称"]:
             nav.extend(["历史名称包括 " + "、".join(meta["历史名称"]), ""])
@@ -148,5 +159,32 @@ def registry(docs, write=False):
             day = m["版本"]
             nav.append(f"| [{day}](versions/{day}.md) | {m['日期依据']} | {m['名称']} | {m.get('文号','—')} | {m['校对状态']} | {source_link(m)} |")
         generated(folder / "README.md", "\n".join(nav) + "\n", write)
-    generated(ROOT / "INDEX.md", "\n".join(index) + "\n", write)
+    navigation(sections, len(groups), len(docs), write)
     return len(groups)
+
+
+def navigation(sections, count, total, write, size=500):
+    index = ["# 文献索引", "", f"共 {count} 部文献，{total} 份版本正文。各分区内按名称排序。", ""]
+    pages = ROOT / "索引"
+    expected = set()
+    for section, entries in sorted(sections.items()):
+        index.append(f"- {section}（{len(entries)} 部）")
+        for start in range(0, len(entries), size):
+            chunk = entries[start:start + size]
+            page = pages / section / str(start // size + 1) / "README.md"
+            expected.add(page)
+            if write:
+                page.parent.mkdir(parents=True, exist_ok=True)
+            label = f"{start + 1}–{start + len(chunk)}"
+            link = quote(str(page.relative_to(ROOT)))
+            index.append(f"  - [{label}]({link}) · {chunk[0][1]} 至 {chunk[-1][1]}")
+            lines = [f"# {section} · {label}", "", "[返回文献索引](../../../INDEX.md)", ""]
+            for folder, title, authority, versions in chunk:
+                link = quote(str(folder.relative_to(ROOT)))
+                lines.append(f"- [{title}](../../../{link}/README.md) · {authority} · {versions} 版")
+            generated(page, "\n".join(lines) + "\n", write)
+    for stale in set(pages.glob("*/*/README.md")) - expected:
+        require(write, f"分区索引已过期 {stale}")
+        require("[返回文献索引](../../../INDEX.md)" in stale.read_text(), stale)
+        stale.unlink()
+    generated(ROOT / "INDEX.md", "\n".join(index) + "\n", write)
