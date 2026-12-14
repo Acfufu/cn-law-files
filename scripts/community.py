@@ -1,11 +1,12 @@
 """Find one public official source, history or conversion task without Projects credentials."""
 import argparse
 import json
+import os
 from pathlib import Path
 import random
 import re
 from urllib.error import URLError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from board import REPO, pr_tasks
 from opportunities import POOLS, history, official_task, versions
@@ -14,10 +15,17 @@ from progress import catalog, targets
 PROJECT = "orgs/lean-cn-law/projectsV2/2"
 
 
+def request(url):
+    headers = {"Accept": "application/vnd.github+json"}
+    if token := os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {token}"
+    return Request(url, headers=headers)
+
+
 def pages(endpoint):
     url = "https://api.github.com/" + endpoint
     while url:
-        with urlopen(url, timeout=30) as response:
+        with urlopen(request(url), timeout=30) as response:
             yield from json.load(response)
             link = response.headers.get("Link", "")
         match = re.search(r'<(https://api\.github\.com/[^>]+)>; rel="next"', link)
