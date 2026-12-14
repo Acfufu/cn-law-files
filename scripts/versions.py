@@ -121,6 +121,7 @@ def title_key(name):
     """Compare title variants without changing the source title or document ID."""
     folded = name.translate(str.maketrans("〈〉():", "《》（）："))
     folded = re.sub(r"[\s、\u200b\ufeff]+", "", folded)
+    folded = re.sub(r"(?:（已?(?:失效|废止)）)+$", "", folded)
     return re.sub(r"[—―–]+|[-－]{2,}", "—", folded)
 
 
