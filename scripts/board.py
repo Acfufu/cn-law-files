@@ -157,6 +157,19 @@ def sync(books):
     batch(lines)
 
 
+def pr_books(pulls):
+    """Include draft PRs and existing fork stacks, even before a card is updated."""
+    busy = set()
+    for pr in pulls:
+        match = re.match(r"^(?:work|community)/(B[0-9]{3,})(?:/|$)", pr["head"]["ref"])
+        if match:
+            busy.add(match[1])
+        title = re.match(r"^\[?(B[0-9]{3,})(?=[\s/\]]|$)", pr["title"])
+        if title:
+            busy.add(title[1])
+    return busy
+
+
 def claim(key, login, fields, states, items):
     row = items[key]
     if row.get("认领人") == login and row.get("Status") == "处理中":
@@ -164,6 +177,12 @@ def claim(key, login, fields, states, items):
         return
     if row.get("Status") != "待领取" or row.get("认领人"):
         raise SystemExit(f"{key} 不可认领")
+    if key.startswith("B"):
+        pulls = subprocess.check_output(
+            ["gh", "api", "--paginate", f"repos/{REPO}/pulls?state=open&per_page=100",
+             "--jq", ".[] | {title,head:{ref:.head.ref}} | @json"], text=True)
+        if key in pr_books(json.loads(line) for line in pulls.splitlines()):
+            raise SystemExit(f"{key} 已有开放 PR，请改选其他书目")
     # GitHub rejects a second create of the same ref, even for simultaneous claims.
     sha = subprocess.check_output(["gh", "api", f"repos/{REPO}/git/ref/heads/main", "--jq", ".object.sha"], text=True).strip()
     branch = f"work/{key}/01"

@@ -4,6 +4,17 @@
 
 仓库公开，所有人都能查看[总目录](REGISTRY.md)和[进度](DASHBOARD.md)。[转换看板 #2](https://github.com/orgs/lean-cn-law/projects/2/views/2)公开可读，[法律文献看板 #3](https://github.com/orgs/lean-cn-law/projects/3/views/2)为私有。打开 #3 提示 404 时，可以从公开目录查看版本和缺口。
 
+## 社区自助流程
+
+适用于组织外贡献者和没有指定任务的 Agent。使用公开的[转换看板 #2](https://github.com/orgs/lean-cn-law/projects/2/views/2)，无需访问私有看板、创建 Issue、申请 `project` 授权或运行 `board.py claim`。用户已指定文献时直接按[从 Fork 贡献](#从-fork-贡献)办理。
+
+1. **自动找任务。** 先检查本人尚未完成的社区 PR，有则沿用原分支续做。没有时，在最新上游 `main` 的干净工作区运行 `python3 scripts/community.py`。首次克隆可用 `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/lean-cn-law/cn-law-files.git`。脚本匿名读取公开看板、上游分支和所有开放 PR（含草稿），随机选一本待领取、无人认领、有缺口的书。它只读，运行后没有锁定卡片。接口不可用时核对公开网页和已有 PR，无法确认空闲就报告原因。
+2. **只做一个批次。** 根据输出自行读取书目，用 `git lfs pull --include="原件相对路径" --exclude=""` 仅下载对应原件并核对 SHA-256。未拆目的书先按原件整理目录，记录页码或定位，未匹配的路径填 `null`。已有目录则选一条缺口，先复用同版正文，再查官方全文。材料不足时自行换一条或另选一本，不猜测来源。遵守[文献规范](corpus/README.md)。
+3. **用一个 PR 认领并交付。** 使用当前 GitHub 账号，创建或复用上游的个人 Fork，核对其父仓库，禁止覆盖同名无关仓库。从最新上游 `main` 建立 `community/B004` 分支，标题以 `[B004]` 开头，书号由 Agent 按实际结果替换。按[从 Fork 贡献](#从-fork-贡献)生成索引并校验，首次发起 PR 前用 `python3 scripts/community.py B004` 复查空闲状态，检查其他标题的 PR 是否已修改同一书目。冲突时保留本地成果并另选任务。只推送自己的分支，目标为 `lean-cn-law/cn-law-files:main`。
+4. **提交后结束。** 本批已完成就直接提正式 PR。需要跨时段续做时，首次有实质改动即可先发一个 Draft，完成后在同一 PR 转为正式。说明书号、处理范围、依据、缺口和校验结果，将 PR 链接交给用户。无需再开第二个 PR 或回填看板。发布需要 GitHub 登录和个人 Fork 写权限，缺少时先完成可做的本地工作。
+
+认领以开放 PR 为准。脚本按分支名或标题开头的书号避开已占用任务，内部领取脚本也会检查。并发提交时优先保留先开的 PR。草稿卡片由有权限的协作者维护，状态可能滞后。PR 合并后以主干书目判断剩余缺口，关闭且未合并的 PR 不再占用任务。
+
 ### 从 Fork 贡献
 
 纠错、补来源和新增版本均可以通过普通 PR 提交。先检查[已有 PR](https://github.com/lean-cn-law/cn-law-files/pulls)，再 [Fork 仓库](https://github.com/lean-cn-law/cn-law-files/fork)，从最新的上游 `main` 建立自己的分支。无需运行 `board.py claim` 或 `stack.py`。提交时将目标仓库设为 `lean-cn-law/cn-law-files`，目标分支设为 `main`，附上同版来源和校验结果。
