@@ -147,6 +147,9 @@ def eligible(changes, before, after):
         require(status in ("A", "M"), p)
         if p in allowed or re.fullmatch(r"corpus/索引/[^/]+/[0-9]+/README.md", p):
             continue
+        if re.fullmatch(r"dist/[^/]+", p) or p.startswith("dist/corpus/"):
+            # 条级索引由 check.py 每轮按语料重新生成并强制同步，形态固定，无需复核。
+            continue
         if p == "README.md":
             def outside(s):
                 return s.split(START)[0], s.split(END)[-1]

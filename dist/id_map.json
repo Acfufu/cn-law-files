@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "admin_litigation_filing_period_interp",
+      "status": "new",
+      "source_doc_id": "CN-SFJS-最高人民法院关于适用行政诉讼起诉期限若干问题的解释",
+      "source_version_id": "CN-SFJS-最高人民法院关于适用行政诉讼起诉期限若干问题的解释@2026-04-30",
+      "title_zh": "最高人民法院关于适用行政诉讼起诉期限若干问题的解释",
+      "document_number": "法释〔2026〕3号",
+      "source_file": "corpus/司法解释/最高人民法院/最高人民法院关于适用行政诉讼起诉期限若干问题的解释/versions/2026-04-30.md",
+      "source_sha256": "3fc5c513d2b6c1ecf2f28b10b3e6b9a499375335e539c74cc27f9970a1df3f12",
+      "local_file": "corpus/admin_litigation_filing_period_interp",
+      "format": "per_article_dir",
+      "verification": "机器校验"
+    }
+  ]
+}
