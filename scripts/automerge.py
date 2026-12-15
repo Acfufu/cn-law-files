@@ -135,9 +135,14 @@ def verify(text):
         require(title in source and content in source, "官网标题或正文不匹配")
 
 
+def version_files(changes):
+    """改动里的正文文件；自动合并只对它们生效。"""
+    return {p for p, status in changes.items() if status in ("A", "M") and
+            re.fullmatch(r"corpus/(?:[^/]+/){2,}versions/\d{4}-\d\d-\d\d.md", p)}
+
+
 def eligible(changes, before, after):
-    versions = {p for p, status in changes.items() if status in ("A", "M") and
-                re.fullmatch(r"corpus/(?:[^/]+/){2,}versions/\d{4}-\d\d-\d\d.md", p)}
+    versions = version_files(changes)
     require(versions, "无新增或补全版本")
     allowed = {"corpus/INDEX.md", "DASHBOARD.md", "REGISTRY.md",
                "history/README.md", "history/馆藏版本.tsv"} | versions
@@ -186,6 +191,8 @@ def merge(number, expected_sha=None):
     for info, path in zip(diff[::2], diff[1::2]):
         require(info.split()[1] == "100644", path)
         changes[path] = info.split()[-1]
+    if not version_files(changes):
+        return False
     require(len(changes) == pr["changed_files"], "PR 文件列表有变化")
     eligible(changes, lambda p: run("git", "show", base + ":" + p),
              lambda p: run("git", "show", sha + ":" + p))
@@ -205,12 +212,52 @@ def merge(number, expected_sha=None):
     return True
 
 
-if __name__ == "__main__":
+def pull_requests(sha):
+    """触发提交的 PR：仅保留开启中、目标 main、头部未变的。"""
+    listed = json.loads(run("gh", "api", f"repos/{REPO}/commits/{sha}/pulls"))
+    return sorted(pr["number"] for pr in listed
+                  if pr["state"] == "open" and pr["base"]["ref"] == "main" and
+                  pr["head"]["sha"] == sha)
+
+
+def batch(sha):
+    """逐份记账：单份被拒不中断整批，处理完全部 PR 后才反映结果。"""
+    numbers = pull_requests(sha)
+    print(f"提交 {sha[:7]} 关联 {len(numbers)} 个 PR：{' '.join(map(str, numbers)) or '无'}")
+    rejected = []
+    for number in numbers:
+        try:
+            print(f"#{number} " + ("已合并" if merge(number, sha) else "跳过"), flush=True)
+        except Exception as exc:  # noqa: BLE001 - CalledProcessError 不是 OSError，逐份记账须兜住全部失败
+            rejected.append(number)
+            print(f"#{number} 拒：{type(exc).__name__}: {exc}", flush=True)
+    return rejected
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("number", type=int)
+    parser.add_argument("number", type=int, nargs="?")
     parser.add_argument("--sha", help="仅处理触发本次校验的提交")
-    args = parser.parse_args()
-    try:
-        print("已合并" if merge(args.number, args.sha) else "跳过草稿、已关闭、提交已变化或非 main 的 PR")
-    except (ValueError, KeyError, OSError) as exc:
-        raise SystemExit(f"未自动合并：{exc}")
+    parser.add_argument("--batch", metavar="SHA", help="处理该提交上的全部 PR，单份被拒不中断整批")
+    args = parser.parse_args(argv)
+    if (args.number is not None) == bool(args.batch):
+        parser.error("number 与 --batch 给且只给一个")
+    if args.batch:
+        try:
+            rejected = batch(args.batch)
+        except Exception as exc:  # noqa: BLE001 - 列不出 PR 时给出单行错误而非回溯
+            raise SystemExit(f"未自动合并：列不出提交 {args.batch[:7]} 关联的 PR，"
+                             f"{type(exc).__name__}: {exc}")
+        if rejected:
+            raise SystemExit(f"未自动合并：{len(rejected)} 份被拒 {' '.join(map(str, rejected))}")
+        print("批量处理完毕")
+    else:
+        try:
+            print("已合并" if merge(args.number, args.sha)
+                  else "跳过草稿、已关闭、提交已变化、无正文版本或非 main 的 PR")
+        except (ValueError, KeyError, OSError) as exc:
+            raise SystemExit(f"未自动合并：{exc}")
+
+
+if __name__ == "__main__":
+    main()
