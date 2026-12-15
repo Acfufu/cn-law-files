@@ -104,10 +104,20 @@ class Collection(unittest.TestCase):
 
     def test_supplement(self):
         base = ["b"*32 + "\t原文\t2020-01-01\t甲\t法律"]
-        new = ["a"*32 + "\t新增\t地方法规"]
-        self.assertEqual(history.merge_rows(base, new), ["a"*32 + "\t新增\t\t\t地方法规", *base])
-        with self.assertRaises(ValueError):
-            history.merge_rows(base, ["b"*32 + "\t冲突\t法律"])
+        dated = ["a"*32 + "\t新增\t2024-05-01\t\t地方法规"]
+        blank = ["a"*32 + "\t新增\t\t\t地方法规"]
+        self.assertEqual(history.merge_rows(base, dated), [*dated, *base])
+        self.assertEqual(history.merge_rows(base, blank), [*blank, *base])
+        with self.assertRaisesRegex(ValueError, "增补记录应为五列"):
+            history.merge_rows(base, ["a"*32 + "\t新增\t地方法规"])
+        with self.assertRaisesRegex(ValueError, "增补记录格式无效"):
+            history.merge_rows(base, ["a"*32 + "\t \t2024-05-01\t\t法律"])
+        with self.assertRaisesRegex(ValueError, "增补记录字段含多余空白"):
+            history.merge_rows(base, ["a"*32 + "\t新增\t2024-05-01\t甲\t地方法规 "])
+        with self.assertRaisesRegex(ValueError, "增补记录日期格式无效"):
+            history.merge_rows(base, ["a"*32 + "\t新增\t20210728\t\t法律"])
+        with self.assertRaisesRegex(ValueError, "重复索引号"):
+            history.merge_rows(base, ["b"*32 + "\t冲突\t2021-02-01\t乙\t法律"])
 
     def test_secondary_links(self):
         from versions import banner
