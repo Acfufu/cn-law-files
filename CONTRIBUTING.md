@@ -10,15 +10,27 @@
 
 ### 自动选一项
 
-先检查本人是否有符合用户要求、尚未完成的社区 PR，有则沿用原分支续做。没有时，在最新上游 `main` 的干净工作区运行 `python3 scripts/community.py`。用户指定方向时改用下表对应命令。首次克隆可用 `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/lean-cn-law/cn-law-files.git`。脚本默认匿名读取公开看板、上游工作分支和开放 PR（含草稿），设置 `GITHUB_TOKEN` 可提高接口配额；优先补全官方原文，再查历史缺口、原件整理。官方原文按目标清单优先级选取，同级优先已有官网线索的版本，在同组随机选取。选中只代表当前可做，首次打开 PR 才记录认领。
+先检查本人是否有符合用户要求、尚未完成的社区 PR，有则沿用原分支续做。没有时，在最新上游 `main` 的干净工作区运行 `python3 scripts/community.py`。用户指定方向时改用下表对应命令。首次克隆可用 `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/lean-cn-law/cn-law-files.git`。脚本默认匿名读取公开看板、上游工作分支和开放 PR（含草稿），设置 `GITHUB_TOKEN` 可提高接口配额；先查历史缺口，再随机选择有余量的交叉核验、差异处理、原件转换或官方原文补全任务。官方原文按目标清单优先级选取，同级优先已有官网线索的版本，在同组随机选取。选中只代表当前可做，首次打开 PR 才记录认领。
 
 | 方向 | 指定方向的可选命令 | 本批成果 |
 | --- | --- | --- |
-| V 官方原文补全 | `python3 scripts/community.py --kind official` | 从已收录且获取方式不是“官方原文”的版本中选一份。按[补全流程](#补全官方原文)直接提取同版官网全文，保留版本编号和原出处。 |
+| V101 交叉核验 | `python3 scripts/community.py --kind verify` | 从已比对的记录选一项，核对同版及完整性并回填依据。 |
+| D 差异处理 | `python3 scripts/community.py --kind diff` | 领取历史索引、上游文本或原件异文中的一条疑点。 |
+| V001 等官方原文补全 | `python3 scripts/community.py --kind official` | 从已收录且获取方式不是“官方原文”的版本中选一份。按[补全流程](#补全官方原文)直接提取同版官网全文，保留版本编号和原出处。 |
 | L 历史补收 | `python3 scripts/community.py --kind history` | 按优先级查公开 `registry/` 中缺失的全文、修正案或决议。用版本编号核对日期和正式名称，查同版官方全文，按[版本规范](corpus/README.md)新增独立文件。 |
 | B 原件转换 | `python3 scripts/community.py --kind convert` | 只下载对应原件并核对 SHA-256。未拆目的书先整理目录及页码或定位，未匹配的路径填 `null`。已有目录则选一条缺口，先复用同版正文，再查官方全文。 |
 
 新建文献前用 `python3 scripts/versions.py "正式题名"` 检索异写和历史名称，按[编号规则](corpus/README.md#编号)核对结果，避免重复建档。校验提示官网线索关联冲突或文号重复时，检查本批涉及的版本，在 PR 中说明保留或合并的依据。
+
+### 交叉核验与差异处理
+
+V101 是 [lawtext 比对结果](history/lawtext比对.tsv)中的一致项。D001 来自[历史索引疑点](history/README.md)，D002 来自 lawtext 未定位、日期、排版或文字差异，D003 来自[原件文字差异](history/原件比对例外.tsv)。任务按记录拆分，可能涉及同一个版本，各池数量不能相加当作文献缺口。可以指定任务池，如 `python3 scripts/community.py D001`。
+
+1. 依照返回的路径、编号和[比对方法](history/交叉核对.md)定位同版资料。优先复用本地快照或原包。核对题名、制定机关、版本依据、首末条和附件，逐处查清异文。只有索引号时从来源清单查起。
+2. 确认错误时修正正文或映射。确属来源异文的保留原文，说明各自出处。未查清的疑点不结项。交叉核验结果单独记录，不据此把获取方式改为官方原文。
+3. 在脚本返回的「记录」路径新建 JSON。原样复制「任务号」和「核对对象」，另填「依据」（来源网址、固定提交或原件摘要）、「定位」（条款、档内路径等）和「结论」（核验范围、异文及处理结果）。五项均为非空字符串。提交记录后按下方流程发 PR，合入主干后该任务号退出候选。其他记录仍可领取。
+
+更新上游比对清单时用 `python3 scripts/crosscheck.py --tasks laws.tar.gz 新表.tsv`，对照固定快照和旧表，确认差异后更新 `history/lawtext比对.tsv`。自动跳过已有官方原文的版本。
 
 ### 批量核对馆藏
 
@@ -33,7 +45,7 @@
 
 ### 一个 PR 认领并交付
 
-1. 用当前 GitHub 账号创建或复用个人 Fork，核对父仓库，禁止覆盖同名无关仓库。分支用 `community/<任务号>`，标题以 `[任务号]` 开头，均自动代入脚本返回的完整任务号。V 卡片按类别分组，完整任务号含由版本编号生成的摘要，同类不同版本可以并行。
+1. 用当前 GitHub 账号创建或复用个人 Fork，核对父仓库，禁止覆盖同名无关仓库。分支用 `community/<任务号>`，标题以 `[任务号]` 开头，均自动代入脚本返回的完整任务号。V、D 卡片按类别分组，完整任务号含版本或核对对象的摘要，同池不同记录可以并行。
 2. 按[从 Fork 贡献](#从-fork-贡献)生成索引并校验。首次发布前，在干净的最新上游 `main` 工作区运行 `python3 scripts/community.py <任务号>` 复查，核对返回的版本编号，并查看其他开放 PR 的改动是否涉及同一文献或书目。不要在已补齐缺口的修改分支上复查。接口不可用时核对公开网页及 PR，不能确认空闲时说明原因。
 3. 只推送自己的分支，向 `lean-cn-law/cn-law-files:main` 提一个正式 PR，写明任务号、版本、范围、依据、缺口和校验结果，将链接交给用户。需跨时段续做时，有实质改动后可先发 Draft，完成后在同一 PR 转为正式。无需回填看板。发布需要 GitHub 登录和个人 Fork 写权限，缺少时先完成可做的本地工作。
 
@@ -133,7 +145,7 @@ git switch -c work/B001/02
 
 1. 核实来源和分发范围。原件放入 rawdata，按来源保留子目录，检查 Git LFS 指针。
 2. 使用未占用的新书号建立 collections/Bxxx/book.json，沿用已有字段。“来源路径”为 rawdata 下的相对路径，“摘要”为原件的 SHA-256。“类型”取待整理、待检查、附件或重复。相同摘要在“重复书号”填首份书号。书号分配后保持稳定。
-3. 暂存原件，执行 `python3 scripts/check.py --index`，提交更新后的 CATALOG.md。合并后由维护者运行 `python3 scripts/board.py sync` 补齐卡片。附件和重复项跳过。
+3. 暂存原件，执行 `python3 scripts/check.py --index`，提交更新后的 CATALOG.md。合并后由看板同步服务补齐卡片。附件和重复项跳过。
 4. 每批新增或更新版本时，按[版本规范](corpus/README.md)填写中文元数据，运行 `python3 scripts/check.py --index`，一并提交更改的索引、版本导航和书目。每批执行 `python3 scripts/check.py` 和 `git diff --cached --check`。推送和 PR 会触发 GitHub Actions。CI 校验 LFS 指针、书目映射、版本和正文格式，本地额外核对已下载原件。来源权威性、链接有效性、条文顺序与文字准确性可由社区持续核对。
 
 ### 历史清单与原件退出
@@ -171,3 +183,10 @@ git switch --track origin/work/L001/01
 [lawtext/laws 固定快照](https://github.com/lawtext/laws/tree/3a1e178ea06a202cb6f50acc904fba85228dd7a6/content)另提供 2,527 条中文索引。仅取宪法、法律、行政法规、监察法规、司法解释目录的 Markdown 文件头，核对文件名、id 和数据库详情链接。按 id 与上述两份索引比对，2,492 条已有记录的题名、公布日期和机关一致。将其余 35 条的 id、title、publication_date、author 和目录名按 id 排序，保存为 [lawtext 增补表](history/lawtext增补.tsv)，随上述命令重建清单。
 
 其中 33 条行政法规在原清单中有同名、同公布日、同机关的不同编号。保留两组索引线索，不覆盖已有链接。2 条司法解释已有馆藏，按题名、日期和原文核对关联。索引不导入上游效力标注，也不改变正文校对状态。
+
+
+### 看板自动同步
+
+社区领取统一使用 [Project #2](https://github.com/orgs/lean-cn-law/projects/2/views/3)。维护端在独立目录定时运行 `scripts/sync_projects.sh <专用状态目录>`，检查远端 main。有新提交时使用已安装的脚本和已授权的 gh 账号运行 `python3 scripts/board.py sync --all`，只更新变化的字段。失败时保留上次成功的提交号，下次重试。已认领任务的归属、处理中进度、手动阻塞、备注和 PR 链接保留。任务池进度按已合入主干的数据计算。
+
+定时服务运行在维护机，离线后在下一次联网运行时补同步。更新同步逻辑后需要重新部署可信的 scripts 目录。手工重算时在最新 main 上运行上述 board 命令。社区成员不需要看板写权限。
