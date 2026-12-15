@@ -183,7 +183,7 @@ def registry(docs, write=False):
         require(versions, f"缺少正文 {key}")
         title = meta["名称"]
         section = meta["类别"]
-        if section == "地方性法规" and len(folder.parts) > 3:
+        if section in ("地方性法规", "地方政府规章") and len(folder.parts) > 3:
             section += "·" + folder.parts[2]
         sections.setdefault(section, []).append((folder, title, meta["制定机关"], len(versions)))
         nav = [f"# {title}", "", f"`{key}` · {meta['制定机关']} · [文献元数据](metadata.yaml)", ""]
