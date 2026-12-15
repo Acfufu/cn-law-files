@@ -10,10 +10,11 @@
 
 ### 自动选一项
 
-先检查本人是否有符合用户要求、尚未完成的社区 PR，有则沿用原分支续做。没有时，在最新上游 `main` 的干净工作区运行 `python3 scripts/community.py`。用户指定方向时改用下表对应命令。首次克隆可用 `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/lean-cn-law/cn-law-files.git`。脚本默认匿名读取公开看板、上游工作分支和开放 PR（含草稿），设置 `GITHUB_TOKEN` 可提高接口配额；先查历史缺口，再随机选择有余量的交叉核验、差异处理、原件转换或官方原文补全任务。官方原文按目标清单优先级选取，同级优先已有官网线索的版本，在同组随机选取。选中只代表当前可做，首次打开 PR 才记录认领。
+先检查本人是否有符合用户要求、尚未完成的社区 PR，有则沿用原分支续做。没有时，在最新上游 `main` 的干净工作区运行 `python3 scripts/community.py`。用户指定方向时改用下表对应命令。首次克隆可用 `GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/lean-cn-law/cn-law-files.git`。脚本默认匿名读取公开看板、上游工作分支和开放 PR（含草稿），设置 `GITHUB_TOKEN` 可提高接口配额。默认从可领取且条目为空的待整理原件中随机选一本拆目。没有可拆目的原件时，先查历史缺口，再随机选择交叉核验、差异处理、已有书目的未关联条目或官方原文补全任务。官方原文按目标清单优先级选取，同级优先已有官网线索的版本，在同组随机选取。选中只代表当前可做，首次打开 PR 才记录认领。
 
 | 方向 | 指定方向的可选命令 | 本批成果 |
 | --- | --- | --- |
+| B 只拆目 | `python3 scripts/community.py --kind catalog` | 首批按原件顺序记录目录和页码或定位。没有可拆目的原件时停止。 |
 | V101 交叉核验 | `python3 scripts/community.py --kind verify` | 从已比对的记录选一项，核对同版及完整性并回填依据。 |
 | D 差异处理 | `python3 scripts/community.py --kind diff` | 领取历史索引、上游文本或原件异文中的一条疑点。 |
 | V001 等官方原文补全 | `python3 scripts/community.py --kind official` | 从已收录且获取方式不是“官方原文”的版本中选一份。按[补全流程](#补全官方原文)直接提取同版官网全文，保留版本编号和原出处。 |
