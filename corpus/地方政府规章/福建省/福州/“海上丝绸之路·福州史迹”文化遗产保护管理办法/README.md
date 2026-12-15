@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2017-04-01](versions/2017-04-01.md) | 上游标注日期 | “海上丝绸之路·福州史迹”文化遗产保护管理办法 | — | 待核验 | [官网线索](<https://www.fuzhou.gov.cn/zfxxgkzl/szfbmjxsqxxgk/szfbmxxgk/fzsrmzf/zc/gz/202112/t20211203_4261072.htm>) |
+| [2017-02-25](versions/2017-02-25.md) | 公布日期 | “海上丝绸之路·福州史迹”文化遗产保护管理办法 | — | 机器校验 | [官方原文](<https://www.fuzhou.gov.cn/zgfzzt/lswhmcgwh/zwgk/ztzl/zcfg/201710/t20171026_1804102.htm>) |

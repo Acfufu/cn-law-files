@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2019-04-01](versions/2019-04-01.md) | 上游标注日期 | 江门市地名管理办法 | — | 待核验 | [官网线索](<http://www.jiangmen.gov.cn/gkmlpt/content/1/1046/post_1046798.html>) |
+| [2019-04-16](versions/2019-04-16.md) | 公布日期 | 江门市地名管理办法 | — | 机器校验 | [官方原文](<https://www.jiangmen.gov.cn/bmpd/jmsrmzfsfb/zfxxgkml/gzwj/gz/content/post_1046798.html>) |

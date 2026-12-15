@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-12-15](versions/2023-12-15.md) | 上游标注日期 | 德宏州人民政府拟订法规草案和制定规章程序规定 | — | 待核验 | [官网线索](<https://www.dh.gov.cn/Web/_F5MG8OLM7F800A10B8C9E4DCB9E_0_5MAOVJ8OFBBD689FA4EA4BD8B6.htm>) |
+| [2023-12-14](versions/2023-12-14.md) | 公布日期 | 德宏州人民政府拟订法规草案和制定规章程序规定 | — | 机器校验 | [官方原文](<https://www.dh.gov.cn/Web/_F5MG8OLM7F800A10B8C9E4DCB9E_0_5MAOVJ8OFBBD689FA4EA4BD8B6.htm>) |
