@@ -1,7 +1,7 @@
 # 南宁市控制吸烟规定
 
-`CN-DFGZ-南宁市控制吸烟规定` · 南宁人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-南宁市控制吸烟规定` · 南宁市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2014-05-29](versions/2014-05-29.md) | 公布日期 | 南宁市控制吸烟规定 | 南宁市人民政府令第25号 | 机器校验 | [官方原文](<https://www.nanning.gov.cn/zwgk/fdzdgknr/zcwj/zfwj/zfgz/t5293883.html>) |
+| [2014-05-29](versions/2014-05-29.md) | 公布日期 | 南宁市控制吸烟规定 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201506/t20150624_140738.html>) |

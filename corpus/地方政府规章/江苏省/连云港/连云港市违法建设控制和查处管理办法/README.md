@@ -1,7 +1,7 @@
 # 连云港市违法建设控制和查处管理办法
 
-`CN-DFGZ-连云港市违法建设控制和查处管理办法` · 连云港人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-连云港市违法建设控制和查处管理办法` · 连云港市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-10-31](versions/2022-10-31.md) | 公布日期 | 连云港市违法建设控制和查处管理办法 | — | 机器校验 | [官方原文](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/ecd946a0-9efb-49a4-9993-b39e98b7e4f3.html>) |
+| [2022-10-31](versions/2022-10-31.md) | 上游标注日期 | 连云港市违法建设控制和查处管理办法 | — | 待核验 | [官网线索](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/ecd946a0-9efb-49a4-9993-b39e98b7e4f3.html>) |

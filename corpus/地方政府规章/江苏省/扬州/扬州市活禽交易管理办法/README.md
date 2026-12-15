@@ -1,7 +1,7 @@
 # 扬州市活禽交易管理办法
 
-`CN-DFGZ-扬州市活禽交易管理办法` · 扬州人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-扬州市活禽交易管理办法` · 扬州市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-10-18](versions/2023-10-18.md) | 公布日期 | 扬州市活禽交易管理办法 | — | 机器校验 | [官方原文](<http://www.yangzhou.gov.cn/yzszxxgk/yzfgzk/202311/40cd08d5d7854033a8eaa24e94da5376.shtml>) |
+| [2023-10-18](versions/2023-10-18.md) | 上游标注日期 | 扬州市活禽交易管理办法 | — | 待核验 | [官网线索](<http://www.yangzhou.gov.cn/yzszxxgk/yzfgzk/202311/40cd08d5d7854033a8eaa24e94da5376.shtml>) |

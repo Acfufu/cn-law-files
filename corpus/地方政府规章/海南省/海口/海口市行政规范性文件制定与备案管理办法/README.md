@@ -1,8 +1,8 @@
 # 海口市行政规范性文件制定与备案管理办法
 
-`CN-DFGZ-海口市行政规范性文件制定与备案管理办法` · 海口人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-海口市行政规范性文件制定与备案管理办法` · 海口市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2026-08-13](versions/2026-08-13.md) | 公布日期 | 海口市行政规范性文件制定与备案管理办法 | — | 机器校验 | [官方原文](<http://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/202610/t1549372.shtml>) |
-| [2020-04-02](versions/2020-04-02.md) | 公布日期 | 海口市行政规范性文件制定与备案管理办法 | — | 机器校验 | [官方原文](<http://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/202004/t410866.shtml>) |
+| [2026-08-13](versions/2026-08-13.md) | 落款日期 | 海口市行政规范性文件制定与备案管理办法 | — | 机器校验 | [官方原文](<http://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/202610/t1549372.shtml>) |
+| [2020-04-02](versions/2020-04-02.md) | 上游标注日期 | 海口市行政规范性文件制定与备案管理办法 | — | 待核验 | [官网线索](<http://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/202004/t410866.shtml>) |

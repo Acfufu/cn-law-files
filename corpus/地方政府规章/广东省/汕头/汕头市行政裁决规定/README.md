@@ -1,7 +1,7 @@
 # 汕头市行政裁决规定
 
-`CN-DFGZ-汕头市行政裁决规定` · 汕头人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-汕头市行政裁决规定` · 汕头市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-01-12](versions/2021-01-12.md) | 公布日期 | 汕头市行政裁决规定 | — | 机器校验 | [官方原文](<https://www.shantou.gov.cn/gkmlpt/content/1/1862/post_1862857.html>) |
+| [2021-01-12](versions/2021-01-12.md) | 上游标注日期 | 汕头市行政裁决规定 | — | 待核验 | [官网线索](<https://www.shantou.gov.cn/gkmlpt/content/1/1862/post_1862857.html>) |

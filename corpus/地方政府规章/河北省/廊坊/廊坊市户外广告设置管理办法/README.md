@@ -1,7 +1,7 @@
 # 廊坊市户外广告设置管理办法
 
-`CN-DFGZ-廊坊市户外广告设置管理办法` · 廊坊人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-廊坊市户外广告设置管理办法` · 廊坊市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2018-12-25](versions/2018-12-25.md) | 公布日期 | 廊坊市户外广告设置管理办法 | — | 机器校验 | [官方原文](<http://zfxxgk.lf.gov.cn/ZC/gzDetail?infoId=AC100113-FFFF-FFFF-D6B0-F310FFFFFF99>) |
+| [2018-12-25](versions/2018-12-25.md) | 网页发布日期 | 廊坊市户外广告设置管理办法 | — | 机器校验 | [官方原文](<http://zfxxgk.lf.gov.cn/ZC/gzDetail?infoId=AC100113-FFFF-FFFF-D6B0-F310FFFFFF99>) |

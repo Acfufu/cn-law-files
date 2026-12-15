@@ -1,7 +1,7 @@
 # 衡水市养犬管理条例实施细则
 
-`CN-DFGZ-衡水市养犬管理条例实施细则` · 衡水人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-衡水市养犬管理条例实施细则` · 衡水市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-03-10](versions/2022-03-10.md) | 公布日期 | 衡水市养犬管理条例实施细则 | — | 机器校验 | [官方原文](<http://xxgk.hengshui.gov.cn/hssxxgk/zfxxgk29/zc/gzk/2865403/index.html>) |
+| [2022-03-10](versions/2022-03-10.md) | 上游标注日期 | 衡水市养犬管理条例实施细则 | — | 待核验 | [官网线索](<http://xxgk.hengshui.gov.cn/hssxxgk/zfxxgk29/zc/gzk/2865403/index.html>) |

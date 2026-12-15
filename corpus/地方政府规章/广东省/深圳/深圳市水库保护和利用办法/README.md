@@ -1,7 +1,7 @@
 # 深圳市水库保护和利用办法
 
-`CN-DFGZ-深圳市水库保护和利用办法` · 深圳人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-深圳市水库保护和利用办法` · 深圳市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2026-03-22](versions/2026-03-22.md) | 公布日期 | 深圳市水库保护和利用办法 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_12732333.html>) |
+| [2026-03-22](versions/2026-03-22.md) | 上游标注日期 | 深圳市水库保护和利用办法 | — | 待核验 | [官网线索](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_12732333.html>) |

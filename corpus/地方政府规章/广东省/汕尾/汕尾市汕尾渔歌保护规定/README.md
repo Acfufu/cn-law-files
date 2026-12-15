@@ -1,7 +1,7 @@
 # 汕尾市汕尾渔歌保护规定
 
-`CN-DFGZ-汕尾市汕尾渔歌保护规定` · 汕尾人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-汕尾市汕尾渔歌保护规定` · 汕尾市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-02-15](versions/2022-02-15.md) | 公布日期 | 汕尾市汕尾渔歌保护规定 | — | 机器校验 | [官方原文](<https://www.shanwei.gov.cn/gkmlpt/content/0/801/post_801909.html>) |
+| [2022-02-15](versions/2022-02-15.md) | 落款日期 | 汕尾市汕尾渔歌保护规定 | — | 机器校验 | [官方原文](<https://www.shanwei.gov.cn/gkmlpt/content/0/801/post_801909.html>) |

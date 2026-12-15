@@ -1,7 +1,7 @@
 # 连云港市文物保护管理办法
 
-`CN-DFGZ-连云港市文物保护管理办法` · 连云港人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-连云港市文物保护管理办法` · 连云港市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2017-09-30](versions/2017-09-30.md) | 公布日期 | 连云港市文物保护管理办法 | — | 机器校验 | [官方原文](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/c193ce2e-7bd6-48e0-842a-aa4cb22e291a.html>) |
+| [2017-09-30](versions/2017-09-30.md) | 上游标注日期 | 连云港市文物保护管理办法 | — | 待核验 | [官网线索](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/c193ce2e-7bd6-48e0-842a-aa4cb22e291a.html>) |

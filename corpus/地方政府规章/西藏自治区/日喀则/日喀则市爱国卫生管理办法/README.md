@@ -1,7 +1,7 @@
 # 日喀则市爱国卫生管理办法
 
-`CN-DFGZ-日喀则市爱国卫生管理办法` · 日喀则人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-日喀则市爱国卫生管理办法` · 日喀则市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-12-26](versions/2023-12-26.md) | 公布日期 | 日喀则市爱国卫生管理办法 | — | 机器校验 | [官方原文](<http://www.rikaze.gov.cn/info-public-gzk-detail.thtml?cid=392432>) |
+| [2023-12-26](versions/2023-12-26.md) | 网页发布日期 | 日喀则市爱国卫生管理办法 | — | 机器校验 | [官方原文](<http://www.rikaze.gov.cn/info-public-gzk-detail.thtml?cid=392432>) |

@@ -1,7 +1,7 @@
 # 南通市政府规章制定办法
 
-`CN-DFGZ-南通市政府规章制定办法` · 南通人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-南通市政府规章制定办法` · 南通市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-02-18](versions/2021-02-18.md) | 公布日期 | 南通市政府规章制定办法 | — | 机器校验 | [官方原文](<http://www.nantong.gov.cn/ntsrmzf/zfgz2/content/61fb489a-c43f-4856-ad5e-568e9be10828.html>) |
+| [2021-02-18](versions/2021-02-18.md) | 上游标注日期 | 南通市政府规章制定办法 | — | 待核验 | [官网线索](<http://www.nantong.gov.cn/ntsrmzf/zfgz2/content/61fb489a-c43f-4856-ad5e-568e9be10828.html>) |

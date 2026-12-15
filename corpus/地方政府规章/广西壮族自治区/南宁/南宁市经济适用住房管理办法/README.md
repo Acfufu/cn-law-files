@@ -1,7 +1,7 @@
 # 南宁市经济适用住房管理办法
 
-`CN-DFGZ-南宁市经济适用住房管理办法` · 南宁人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-南宁市经济适用住房管理办法` · 南宁市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2015-10-28](versions/2015-10-28.md) | 公布日期 | 南宁市经济适用住房管理办法 | 南宁市人民政府令第43号 | 机器校验 | [官方原文](<https://www.nanning.gov.cn/zwgk/fdzdgknr/zcwj/zfwj/zfgz/t5295071.html>) |
+| [2015-12-07](versions/2015-12-07.md) | 网页发布日期 | 南宁市经济适用住房管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201512/t20151207_141156.html>) |

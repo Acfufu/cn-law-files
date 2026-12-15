@@ -1,8 +1,8 @@
 # 武汉市江滩管理办法
 
-`CN-DFGZ-武汉市江滩管理办法` · 武汉人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-武汉市江滩管理办法` · 武汉市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2026-11-03](versions/2026-11-03.md) | 公布日期 | 武汉市江滩管理办法 | — | 机器校验 | [官方原文](<https://www.wuhan.gov.cn/zwgk/xxgk/zfgz_new/202611/t20261113_2879400.shtml>) |
-| [2015-02-25](versions/2015-02-25.md) | 公布日期 | 武汉市江滩管理办法 | — | 机器校验 | [官方原文](<https://www.wuhan.gov.cn/zwgk/xxgk/zfgz_new/202112/t20211220_1876871.shtml>) |
+| [2026-11-03](versions/2026-11-03.md) | 上游标注日期 | 武汉市江滩管理办法 | — | 待核验 | [官网线索](<https://www.wuhan.gov.cn/zwgk/xxgk/zfgz_new/202611/t20261113_2879400.shtml>) |
+| [2015-07-08](versions/2015-07-08.md) | 网页发布日期 | 武汉市江滩管理办法 | — | 机器校验 | [官方原文](<https://www.wuhan.gov.cn/zwgk/xxgk/zfgz_new/202112/t20211220_1876871.shtml>) |

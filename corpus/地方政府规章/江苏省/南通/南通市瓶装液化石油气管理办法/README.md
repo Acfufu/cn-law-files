@@ -1,7 +1,7 @@
 # 南通市瓶装液化石油气管理办法
 
-`CN-DFGZ-南通市瓶装液化石油气管理办法` · 南通人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-南通市瓶装液化石油气管理办法` · 南通市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-12-28](versions/2021-12-28.md) | 公布日期 | 南通市瓶装液化石油气管理办法 | — | 机器校验 | [官方原文](<https://www.nantong.gov.cn/ntsrmzf/zfgz2/content/7ed1c4ba-ef6d-4911-b52e-79d0ccc98247.html>) |
+| [2021-12-28](versions/2021-12-28.md) | 上游标注日期 | 南通市瓶装液化石油气管理办法 | — | 待核验 | [官网线索](<https://www.nantong.gov.cn/ntsrmzf/zfgz2/content/7ed1c4ba-ef6d-4911-b52e-79d0ccc98247.html>) |

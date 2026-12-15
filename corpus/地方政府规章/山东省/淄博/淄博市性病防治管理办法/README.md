@@ -1,7 +1,7 @@
 # 淄博市性病防治管理办法
 
-`CN-DFGZ-淄博市性病防治管理办法` · 淄博人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-淄博市性病防治管理办法` · 淄博市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2004-06-14](versions/2004-06-14.md) | 公布日期 | 淄博市性病防治管理办法 | — | 机器校验 | [官方原文](<http://sfj.zibo.gov.cn/gongkai/channel_619c84631f04ad717dc005a2/doc_61b0639ae3d1e4e2b42fe9ac.html>) |
+| [2004-06-14](versions/2004-06-14.md) | 修订日期 | 淄博市性病防治管理办法 | — | 机器校验 | [官方原文](<http://sfj.zibo.gov.cn/gongkai/channel_619c84631f04ad717dc005a2/doc_61b0639ae3d1e4e2b42fe9ac.html>) |

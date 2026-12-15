@@ -1,7 +1,7 @@
 # 苏州市地下文物保护办法
 
-`CN-DFGZ-苏州市地下文物保护办法` · 苏州人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-苏州市地下文物保护办法` · 苏州市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-02-09](versions/2023-02-09.md) | 公布日期 | 苏州市地下文物保护办法 | — | 机器校验 | [官方原文](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202204/b280283e4f5f43c7aa074dcc4f4f1038.shtml>) |
+| [2023-02-09](versions/2023-02-09.md) | 上游标注日期 | 苏州市地下文物保护办法 | — | 待核验 | [官网线索](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202204/b280283e4f5f43c7aa074dcc4f4f1038.shtml>) |

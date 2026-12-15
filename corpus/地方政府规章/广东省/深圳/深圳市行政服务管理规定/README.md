@@ -1,7 +1,7 @@
 # 深圳市行政服务管理规定
 
-`CN-DFGZ-深圳市行政服务管理规定` · 深圳人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-深圳市行政服务管理规定` · 深圳市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2010-03-19](versions/2010-03-19.md) | 公布日期 | 深圳市行政服务管理规定 | 深圳市人民政府令第216号 | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_9453083.html>) |
+| [2010-03-19](versions/2010-03-19.md) | 通过日期 | 深圳市行政服务管理规定 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_9453083.html>) |

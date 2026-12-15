@@ -1,7 +1,7 @@
 # 南通市重大行政决策程序规定
 
-`CN-DFGZ-南通市重大行政决策程序规定` · 南通人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-南通市重大行政决策程序规定` · 南通市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-12-27](versions/2023-12-27.md) | 公布日期 | 南通市重大行政决策程序规定 | — | 机器校验 | [官方原文](<https://www.nantong.gov.cn/ntsrmzf/zfgz2/content/53d8e430-d1fc-4cf0-ae46-588be8b27e7d.html>) |
+| [2023-12-27](versions/2023-12-27.md) | 网页发布日期 | 南通市重大行政决策程序规定 | — | 机器校验 | [官方原文](<https://www.nantong.gov.cn/ntsrmzf/zfgz2/content/53d8e430-d1fc-4cf0-ae46-588be8b27e7d.html>) |

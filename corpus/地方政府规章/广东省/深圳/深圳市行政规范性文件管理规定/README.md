@@ -1,7 +1,7 @@
 # 深圳市行政规范性文件管理规定
 
-`CN-DFGZ-深圳市行政规范性文件管理规定` · 深圳人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-深圳市行政规范性文件管理规定` · 深圳市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2025-12-16](versions/2025-12-16.md) | 公布日期 | 深圳市行政规范性文件管理规定 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_12613486.html>) |
+| [2025-12-16](versions/2025-12-16.md) | 上游标注日期 | 深圳市行政规范性文件管理规定 | — | 待核验 | [官网线索](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_12613486.html>) |

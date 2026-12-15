@@ -1,7 +1,7 @@
 # 苏州市行政检查办法
 
-`CN-DFGZ-苏州市行政检查办法` · 苏州人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-苏州市行政检查办法` · 苏州市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2025-11-14](versions/2025-11-14.md) | 公布日期 | 苏州市行政检查办法 | — | 机器校验 | [官方原文](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202511/5de20be5aeb34430a07169933294e4bb.shtml>) |
+| [2025-11-14](versions/2025-11-14.md) | 网页发布日期 | 苏州市行政检查办法 | — | 机器校验 | [官方原文](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202511/5de20be5aeb34430a07169933294e4bb.shtml>) |

@@ -1,7 +1,7 @@
 # 衡水市政府专职消防队伍建设管理办法
 
-`CN-DFGZ-衡水市政府专职消防队伍建设管理办法` · 衡水人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-衡水市政府专职消防队伍建设管理办法` · 衡水市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2026-08-28](versions/2026-08-28.md) | 公布日期 | 衡水市政府专职消防队伍建设管理办法 | — | 机器校验 | [官方原文](<http://xxgk.hengshui.gov.cn/hssxxgk/zfxxgk29/zc/gzk/3192755/index.html>) |
+| [2026-08-28](versions/2026-08-28.md) | 上游标注日期 | 衡水市政府专职消防队伍建设管理办法 | — | 待核验 | [官网线索](<http://xxgk.hengshui.gov.cn/hssxxgk/zfxxgk29/zc/gzk/3192755/index.html>) |

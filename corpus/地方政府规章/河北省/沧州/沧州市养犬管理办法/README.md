@@ -1,7 +1,7 @@
 # 沧州市养犬管理办法
 
-`CN-DFGZ-沧州市养犬管理办法` · 沧州人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-沧州市养犬管理办法` · 沧州市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-12-06](versions/2023-12-06.md) | 公布日期 | 沧州市养犬管理办法 | — | 机器校验 | [官方原文](<https://www.cangzhou.gov.cn/cangzhou/guizhang/202312/2244074c499b4484af6d1362b495e60f.shtml>) |
+| [2023-12-06](versions/2023-12-06.md) | 上游标注日期 | 沧州市养犬管理办法 | — | 待核验 | [官网线索](<https://www.cangzhou.gov.cn/cangzhou/guizhang/202312/2244074c499b4484af6d1362b495e60f.shtml>) |

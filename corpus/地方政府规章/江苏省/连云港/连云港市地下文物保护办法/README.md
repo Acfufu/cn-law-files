@@ -1,7 +1,7 @@
 # 连云港市地下文物保护办法
 
-`CN-DFGZ-连云港市地下文物保护办法` · 连云港人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-连云港市地下文物保护办法` · 连云港市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2020-05-15](versions/2020-05-15.md) | 公布日期 | 连云港市地下文物保护办法 | — | 机器校验 | [官方原文](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/43ac4562-3507-4ec0-b543-517fe4811ee7.html>) |
+| [2020-05-15](versions/2020-05-15.md) | 网页发布日期 | 连云港市地下文物保护办法 | — | 机器校验 | [官方原文](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/43ac4562-3507-4ec0-b543-517fe4811ee7.html>) |

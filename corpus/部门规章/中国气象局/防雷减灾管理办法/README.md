@@ -6,4 +6,3 @@
 | --- | --- | --- | --- | --- | --- |
 | [2025-03-31](versions/2025-03-31.md) | 公布日期 | 防雷减灾管理办法 | — | 机器校验 | [官方原文](<https://www.gov.cn/gongbao/2025/issue_12186/202507/content_7034091.html>) |
 | [2013-05-31](versions/2013-05-31.md) | 公布日期 | 防雷减灾管理办法 | — | 机器校验 | [官方原文](<https://www.gov.cn/gongbao/content/2013/content_2463327.htm>) |
-| [2011-07-21](versions/2011-07-21.md) | 公布日期 | 防雷减灾管理办法 | — | 机器校验 | [官方原文](<https://www.gov.cn/zhengce/2011-07/21/content_5720086.htm>) |

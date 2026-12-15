@@ -1,7 +1,7 @@
 # 廊坊市消防车通道管理办法
 
-`CN-DFGZ-廊坊市消防车通道管理办法` · 廊坊人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-廊坊市消防车通道管理办法` · 廊坊市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2024-11-29](versions/2024-11-29.md) | 公布日期 | 廊坊市消防车通道管理办法 | — | 机器校验 | [官方原文](<https://zfxxgk.lf.gov.cn/ZC/gzDetail?infoId=A55E0BF5-A88F-4EBA-AF1E-C9A942F263B3>) |
+| [2024-11-29](versions/2024-11-29.md) | 上游标注日期 | 廊坊市消防车通道管理办法 | — | 待核验 | [官网线索](<https://zfxxgk.lf.gov.cn/ZC/gzDetail?infoId=A55E0BF5-A88F-4EBA-AF1E-C9A942F263B3>) |

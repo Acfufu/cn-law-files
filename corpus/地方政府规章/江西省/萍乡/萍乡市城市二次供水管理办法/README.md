@@ -1,7 +1,7 @@
 # 萍乡市城市二次供水管理办法
 
-`CN-DFGZ-萍乡市城市二次供水管理办法` · 萍乡人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-萍乡市城市二次供水管理办法` · 萍乡市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-11-01](versions/2021-11-01.md) | 公布日期 | 萍乡市城市二次供水管理办法 | — | 机器校验 | [官方原文](<http://www.pingxiang.gov.cn/art/2021/12/2/art_5255_2.html?lnohlnophdbaiecb>) |
+| [2021-11-01](versions/2021-11-01.md) | 上游标注日期 | 萍乡市城市二次供水管理办法 | — | 待核验 | [官网线索](<http://www.pingxiang.gov.cn/art/2021/12/2/art_5255_2.html?lnohlnophdbaiecb>) |
