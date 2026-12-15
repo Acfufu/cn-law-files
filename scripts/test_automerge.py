@@ -39,6 +39,14 @@ class Official(unittest.TestCase):
             with self.assertRaises(ValueError):
                 auto.eligible(changes, lambda _: "原说明", lambda _: "新说明")
 
+    def test_generated_dist_allowed(self):
+        with patch.object(auto, "download",
+                          return_value="<title>示例</title><p>第一条　正文</p>".encode()):
+            auto.eligible({self.path: "A", "dist/article_index.jsonl": "A",
+                           "dist/summary.json": "M",
+                           "dist/corpus/示例法/第001条.md": "A"},
+                          None, lambda _: self.text)
+
     @patch.object(auto, "run")
     def test_skip(self, run):
         for draft, base in [(True, "main"), (False, "work/B001/01")]:
