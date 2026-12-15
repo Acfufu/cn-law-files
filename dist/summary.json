@@ -13,19 +13,19 @@
     "docs": 33817,
     "versions": 43316,
     "by_method": {
-      "文本提取": 30760,
-      "官方原文": 11101,
+      "文本提取": 30755,
+      "官方原文": 11106,
       "规章库摘录": 792,
       "上游整理": 663
     },
     "by_verification": {
-      "待核验": 32215,
-      "机器校验": 11101
+      "待核验": 32210,
+      "机器校验": 11106
     }
   },
   "pool": {
     "docs": 10884,
-    "versions": 11101,
+    "versions": 11106,
     "by_category": {
       "宪法": {
         "docs": 4,
@@ -33,7 +33,7 @@
       },
       "法律": {
         "docs": 337,
-        "versions": 374
+        "versions": 379
       },
       "行政法规": {
         "docs": 198,
@@ -66,8 +66,8 @@
     },
     "layers": {
       "article": {
-        "versions": 10501,
-        "units": 375487
+        "versions": 10506,
+        "units": 375956
       },
       "enumerated": {
         "versions": 404,
@@ -78,7 +78,7 @@
         "units": 196
       }
     },
-    "units": 378460,
+    "units": 378929,
     "duplicate_labels": {
       "versions": 39,
       "extra_units": 2056
