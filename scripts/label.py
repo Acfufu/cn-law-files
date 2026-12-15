@@ -9,6 +9,8 @@ from board import REPO
 GOVERNANCE_PATHS = re.compile(r"^(\.github/|CONTRIBUTING\.md$|README\.md$|DASHBOARD\.md$|docs/)")
 OFFICIAL_PATHS = re.compile(r"^corpus/.+/versions/\d{4}-\d{2}-\d{2}\.md$")
 TOOL_TITLE = re.compile(r"^[a-z][a-z0-9_.]*:")
+# Generated artifacts kept in sync by check.py; never a review signal.
+GENERATED_PATHS = re.compile(r"^dist/")
 
 
 def run(*args):
@@ -25,7 +27,8 @@ def decide(title, files):
     if any(f.startswith(("scripts/", "docs/")) for f in files) or TOOL_TITLE.match(title):
         labels.append("工具脚本")
     outside = [f for f in files
-               if not (OFFICIAL_PATHS.match(f) or GOVERNANCE_PATHS.match(f))]
+               if not (OFFICIAL_PATHS.match(f) or GOVERNANCE_PATHS.match(f)
+                       or GENERATED_PATHS.match(f))]
     if outside:
         labels.append("需人工复核")
     return labels

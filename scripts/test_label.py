@@ -34,6 +34,14 @@ class Decide(unittest.TestCase):
         self.assertEqual(decide("上传原件", ["rawdata/x.zip"]),
                          ["需人工复核"])
 
+    def test_generated_dist_not_review_signal(self):
+        self.assertEqual(decide("补全 3 份官方原文（20261215 批）",
+                                ["corpus/法律/××法/versions/2015-12-03.md",
+                                 "dist/article_index.jsonl"]),
+                         ["官方原文"])
+        self.assertEqual(decide("重建条级索引", ["dist/summary.json"]),
+                         [])
+
     def test_additive_with_existing(self):
         self.assertEqual(decide("纠错：更正机关", ["corpus/法律/××法/versions/2015-12-03.md",
                                                    "registry/plan.tsv"]),
