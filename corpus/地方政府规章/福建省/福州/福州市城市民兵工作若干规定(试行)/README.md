@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2002-07-22](versions/2002-07-22.md) | 上游标注日期 | 福州市城市民兵工作若干规定(试行) | — | 待核验 | [官网线索](<https://www.fuzhou.gov.cn/zfxxgkzl/szfbmjxsqxxgk/szfbmxxgk/fzsrmzf/zc/gz/202112/t20211216_4271567.htm>) |
+| [2002-07-22](versions/2002-07-22.md) | 公布日期 | 福州市城市民兵工作若干规定(试行) | — | 机器校验 | [官方原文](<https://www.fuzhou.gov.cn/zfxxgkzl/szfbmjxsqxxgk/szfbmxxgk/fzsrmzf/zc/gz/202112/t20211216_4271567.htm>) |

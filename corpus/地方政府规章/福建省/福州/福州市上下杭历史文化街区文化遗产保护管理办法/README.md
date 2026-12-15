@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2013-11-26](versions/2013-11-26.md) | 上游标注日期 | 福州市上下杭历史文化街区文化遗产保护管理办法 | — | 待核验 | [官网线索](<https://www.fuzhou.gov.cn/zfxxgkzl/szfbmjxsqxxgk/szfbmxxgk/fzsrmzf/zc/gz/202112/t20211203_4261056.htm>) |
+| [2013-11-26](versions/2013-11-26.md) | 公布日期 | 福州市上下杭历史文化街区文化遗产保护管理办法 | — | 待核验 | [官网线索](<https://www.fuzhou.gov.cn/zfxxgkzl/szfbmjxsqxxgk/szfbmxxgk/fzsrmzf/zc/gz/202112/t20211203_4261056.htm>) |

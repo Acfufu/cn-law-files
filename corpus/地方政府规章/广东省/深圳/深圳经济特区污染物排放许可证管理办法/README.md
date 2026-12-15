@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-03-03](versions/2022-03-03.md) | 上游标注日期 | 深圳经济特区污染物排放许可证管理办法 | — | 待核验 | [官网线索](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_12529963.html>) |
+| [2022-03-03](versions/2022-03-03.md) | 修正日期 | 深圳经济特区污染物排放许可证管理办法 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_12529963.html>) |

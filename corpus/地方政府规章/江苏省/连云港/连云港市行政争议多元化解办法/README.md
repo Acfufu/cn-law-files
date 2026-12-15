@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2024-12-20](versions/2024-12-20.md) | 上游标注日期 | 连云港市行政争议多元化解办法 | — | 待核验 | [官网线索](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/96386c42-2fc0-4c87-98b6-1e8f5d441a6b.html>) |
+| [2024-12-20](versions/2024-12-20.md) | 公布日期 | 连云港市行政争议多元化解办法 | — | 待核验 | [官网线索](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/96386c42-2fc0-4c87-98b6-1e8f5d441a6b.html>) |

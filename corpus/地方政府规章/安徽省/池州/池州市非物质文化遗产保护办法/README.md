@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2018-02-16](versions/2018-02-16.md) | 上游标注日期 | 池州市非物质文化遗产保护办法 | — | 待核验 | [官网线索](<https://www.chizhou.gov.cn/RulesLibrary/show/741.html>) |
+| [2018-02-10](versions/2018-02-10.md) | 网页发布日期 | 池州市非物质文化遗产保护办法 | — | 机器校验 | [官方原文](<https://www.chizhou.gov.cn/RulesLibrary/show/741.html>) |

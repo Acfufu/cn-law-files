@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-11-20](versions/2023-11-20.md) | 上游标注日期 | 连云港市城市建筑垃圾管理办法 | — | 待核验 | [官网线索](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/fb107ceb-009a-49d0-b088-2f9024182802.html>) |
+| [2023-11-20](versions/2023-11-20.md) | 公布日期 | 连云港市城市建筑垃圾管理办法 | — | 待核验 | [官网线索](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/fb107ceb-009a-49d0-b088-2f9024182802.html>) |
