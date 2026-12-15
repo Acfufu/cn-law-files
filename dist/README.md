@@ -4,7 +4,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| `article_index.jsonl` | 官方原文池 871 版 / 38,797 个单元，每行一版；原文不随行存储，按 `source_file` + `line_start`–`line_end` 行号切取（1 起始、闭区间），`text_sha256` = `sha256("\n".join(lines[line_start-1:line_end]))` |
+| `article_index.jsonl` | 官方原文池 935 版 / 40,527 个单元，每行一版；原文不随行存储，按 `source_file` + `line_start`–`line_end` 行号切取（1 起始、闭区间），`text_sha256` = `sha256("\n".join(lines[line_start-1:line_end]))` |
 | `summary.json` | 池口径计数、分层与重复条号、主仓快照去重 |
 | `manifest.fragment.json` | 试点条目片段（主仓 manifest 字段） |
 | `id_map.json` | 试点 ASCII id ↔ 文献编号 |
