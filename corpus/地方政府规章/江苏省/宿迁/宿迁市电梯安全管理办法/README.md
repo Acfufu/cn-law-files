@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-04-29](versions/2022-04-29.md) | 上游标注日期 | 宿迁市电梯安全管理办法 | — | 待核验 | [官网线索](<http://www.suqian.gov.cn/cnsq/guizhang/202209/798fdf5d86b0443d8fe4b9d95fb61032.shtml>) |
+| [2022-04-29](versions/2022-04-29.md) | 公布日期 | 宿迁市电梯安全管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202308/t20230811_484319.html>) |

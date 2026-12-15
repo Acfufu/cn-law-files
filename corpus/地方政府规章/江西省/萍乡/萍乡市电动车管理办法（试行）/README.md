@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2020-07-01](versions/2020-07-01.md) | 上游标注日期 | 萍乡市电动车管理办法（试行） | — | 待核验 | [官网线索](<http://www.pingxiang.gov.cn/art/2021/12/2/art_5255_3.html?hlfkngdjecjecjec?fknophdjeknglnop?hdbiecjmglnglfkn>) |
+| [2020-05-26](versions/2020-05-26.md) | 公布日期 | 萍乡市电动车管理办法（试行） | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202009/t20200922_143172.html>) |

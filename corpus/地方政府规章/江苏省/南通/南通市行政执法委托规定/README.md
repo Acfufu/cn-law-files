@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-11-02](versions/2022-11-02.md) | 上游标注日期 | 南通市行政执法委托规定 | — | 待核验 | [官网线索](<https://www.nantong.gov.cn/ntsrmzf/zfgz2/content/75d53845-e17c-4289-aae5-b09f686f937d.html>) |
+| [2022-11-02](versions/2022-11-02.md) | 公布日期 | 南通市行政执法委托规定 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202311/t20231115_489563.html>) |

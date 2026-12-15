@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-12-31](versions/2021-12-31.md) | 上游标注日期 | 宿迁市城市排水管理办法 | — | 待核验 | [官网线索](<http://www.suqian.gov.cn/cnsq/guizhang/202209/fec70ff44c3c4bc090935fe7c36f7bfa.shtml>) |
+| [2021-12-31](versions/2021-12-31.md) | 公布日期 | 宿迁市城市排水管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202305/t20230531_479892.html>) |

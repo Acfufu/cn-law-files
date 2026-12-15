@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2024-12-13](versions/2024-12-13.md) | 上游标注日期 | 衡水市消防安全责任制实施办法 | — | 待核验 | [官网线索](<http://xxgk.hengshui.gov.cn/hssxxgk/zfxxgk29/zc/gzk/3087843/index.html>) |
+| [2024-12-13](versions/2024-12-13.md) | 公布日期 | 衡水市消防安全责任制实施办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202511/t20251110_527787.html>) |

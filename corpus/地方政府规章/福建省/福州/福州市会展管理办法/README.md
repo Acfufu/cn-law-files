@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2024-09-09](versions/2024-09-09.md) | 公布日期 | 福州市会展管理办法 | — | 待核验 | [官网线索](<https://www.fuzhou.gov.cn/zfxxgkzl/szfbmjxsqxxgk/szfbmxxgk/fzsrmzf/zc/gz/202410/t20241012_4906956.htm>) |
+| [2024-09-18](versions/2024-09-18.md) | 公布日期 | 福州市会展管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202505/t20250507_518623.html>) |

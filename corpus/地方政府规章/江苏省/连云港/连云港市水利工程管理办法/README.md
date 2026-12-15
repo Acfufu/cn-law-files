@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2019-07-23](versions/2019-07-23.md) | 上游标注日期 | 连云港市水利工程管理办法 | — | 待核验 | [官网线索](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/40d28b0b-f50e-4d58-8bbf-4f0b7fe6cb28.html>) |
+| [2019-07-16](versions/2019-07-16.md) | 公布日期 | 连云港市水利工程管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202009/t20200924_142889.html>) |

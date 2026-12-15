@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2018-12-28](versions/2018-12-28.md) | 上游标注日期 | 南通市市区地名管理规定 | — | 待核验 | [官网线索](<http://www.nantong.gov.cn/ntsrmzf/zfgz2/content/8a4d3287-bf57-4bd5-8454-f9553ab4cee7.html>) |
+| [2018-12-28](versions/2018-12-28.md) | 公布日期 | 南通市市区地名管理规定 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201906/t20190617_142708.html>) |

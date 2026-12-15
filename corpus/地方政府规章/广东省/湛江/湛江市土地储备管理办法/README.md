@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-10-26](versions/2022-10-26.md) | 上游标注日期 | 湛江市土地储备管理办法 | — | 待核验 | [官网线索](<https://www.zhanjiang.gov.cn/gkmlpt/content/1/1684/post_1684336.html>) |
+| [2022-10-16](versions/2022-10-16.md) | 公布日期 | 湛江市土地储备管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202311/t20231115_489597.html>) |
