@@ -155,3 +155,43 @@ class Official(unittest.TestCase):
                 with self.assertRaises(ValueError) as caught:
                     auto.npc_text("ab12")
             self.assertIsInstance(caught.exception.__cause__, (zlib.error, auto.BadZipFile))
+
+    def tampered(self, **fields):
+        """One deflated entry whose header fields are rewritten in both records."""
+        import struct
+        import zipfile
+        body = ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                '<w:p><w:t>abc</w:t></w:p></w:document>')
+        data = auto.BytesIO()
+        with auto.ZipFile(data, "w", zipfile.ZIP_DEFLATED) as z:
+            z.writestr("word/document.xml", body)
+        raw = bytearray(data.getvalue())
+        head = auto.ZipFile(auto.BytesIO(bytes(raw))).getinfo("word/document.xml").header_offset
+        cent = bytes(raw).rfind(b"PK\x01\x02")
+        for base, layout in ((head, {"comp": 8, "flag": 6, "extract": 4}),
+                             (cent, {"comp": 10, "flag": 8, "extract": 6})):
+            for name, offset in layout.items():
+                if name in fields:
+                    struct.pack_into("<H", raw, base + offset, fields[name])
+        return bytes(raw)
+
+    def assertUnsupported(self, blob, cause):
+        with patch.object(auto, "download", side_effect=[
+                b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}', blob]):
+            with self.assertRaises(ValueError) as caught:
+                auto.npc_text("ab12")
+        self.assertIn("zip 形态无法读取", str(caught.exception))
+        self.assertIsInstance(caught.exception.__cause__, cause)
+
+    def test_docx_aes_entry(self):
+        self.assertUnsupported(self.tampered(comp=99), NotImplementedError)
+
+    def test_docx_encrypted_entry(self):
+        self.assertUnsupported(self.tampered(flag=1), RuntimeError)
+
+    def test_docx_strong_encryption(self):
+        self.assertUnsupported(self.tampered(flag=0x40), NotImplementedError)
+
+    def test_docx_unknown_version(self):
+        self.assertUnsupported(self.tampered(extract=99), NotImplementedError)
+
