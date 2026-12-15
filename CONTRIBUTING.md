@@ -222,6 +222,11 @@ git switch --track origin/work/L001/01
 
 ### 看板自动同步
 
-社区领取统一使用 [Project #2](https://github.com/orgs/lean-cn-law/projects/2/views/3)。维护端在独立目录定时运行 `scripts/sync_projects.sh <专用状态目录>`，检查远端 main。有新提交时使用已安装的脚本和已授权的 gh 账号运行 `python3 scripts/board.py sync --all`，只更新变化的字段。失败时保留上次成功的提交号，下次重试。已认领任务的归属、处理中进度、手动阻塞、备注和 PR 链接保留。任务池进度按已合入主干的数据计算。
+社区领取统一使用 [Project #2](https://github.com/orgs/lean-cn-law/projects/2/views/3)。维护端在独立目录定时运行 `scripts/sync_projects.sh <专用状态目录>`，通过两条路径同步看板：
+
+- **主干更新路径**：远端 `main` 出现新提交时，运行 `python3 scripts/board.py sync --all --pulls-state <状态文件>`，重算所有任务池及书目进度，并结合全量 PR 记录回填卡片。
+- **轻量 PR 路径**：`main` 未变但开放或近期关闭的 PR 列表发生变动时，运行 `python3 scripts/board.py sync --pulls --if-changed <状态文件>`，仅读取 GitHub PR 接口与看板快照，不扫描正文目录。
+
+PR 回填仅严格匹配分支名或标题中的任务号，不按改动文件反推：`B`/`L` 卡片在有开放 PR（含草稿）时自动填入「关联 PR」和「处理中」（Fork/社区 PR 写入临时认领人标记，合入后若仍有缺口或未合入关闭则自动释放；上游 `work/` 分支 PR 与人工认领保持长期归属，人工标记「有阻塞」不被覆盖）；`V`/`D` 池卡动态展示当前开放 PR 链接及 `· 在途 N 个` 计数。调试或验收时可加 `--dry-run` 只打印拟执行变更。
 
 定时服务运行在维护机，离线后在下一次联网运行时补同步。更新同步逻辑后需要重新部署可信的 scripts 目录。手工重算时在最新 main 上运行上述 board 命令。社区成员不需要看板写权限。
