@@ -101,6 +101,10 @@ def main():
         index.append(f"- [{key} {b['书名']}](collections/{key}/book.json) · {raw.parent.name} · {label} · [{caption}]({url})")
     require(raws and raws - archived == {p for p in Path("rawdata").rglob("*") if p.is_file()}, "原件与目录不符")
     linked.update(p for p, m in docs.items() if m["获取方式"] == "上游整理")
+    # Directly sourced official texts from government portals do not require a rawdata book mapping.
+    linked.update(p for p, m in docs.items() if m["获取方式"] == "官方原文"
+                  and ((urlsplit(m["来源"]).hostname or "").endswith(".gov.cn")
+                       or urlsplit(m["来源"]).hostname == "news.12371.cn"))
     # A directly sourced replacement may retain the upstream catalogue as its only mapping.
     linked.update(p for p, m in docs.items() if m["获取方式"] == "官方原文"
                   and m.get("原来源") == m.get("上游链接") and m.get("上游版本") and m.get("上游编号")
