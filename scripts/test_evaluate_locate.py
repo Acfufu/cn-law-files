@@ -80,9 +80,9 @@ class Fixture(unittest.TestCase):
         self.assertEqual(overall["title_only"], 1)
         self.assertEqual(overall["number_latest"], 3)
         self.assertEqual(overall["number_missing"], 1)
-        self.assertEqual(overall["numbered"], 5)
+        self.assertEqual(overall["number_queries"], 4)
         self.assertEqual(overall["title_resolve_rate"], 0.8333)
-        self.assertEqual(overall["number_latest_rate"], 0.6)
+        self.assertEqual(overall["number_latest_rate"], 0.75)
         self.assertEqual(overall["number_any_version"], 3)
         self.assertEqual(overall["short_title_miss"], 1)
         self.assertEqual(overall["quoted_unresolved"], 1)
@@ -93,7 +93,17 @@ class Fixture(unittest.TestCase):
         self.assertEqual((group["rows"], group["title_pool"], group["title_unresolved"]), (5, 4, 1))
         self.assertEqual((group["number_latest"], group["number_missing"], group["title_only"]),
                          (2, 1, 1))
-        self.assertEqual(group["number_latest_rate"], 0.5)
+        self.assertEqual(group["number_queries"], 3)
+        self.assertEqual(group["number_latest_rate"], 0.6667)
+
+    def test_title_only_rows_excluded_from_number_denominator(self):
+        gold = [{"group": "t", "title": "测试法"}]
+        with patch.object(versions, "lookup", lambda name, category=None: []):
+            groups, _, _ = evaluate_locate.evaluate(gold, self.pool)
+        report = evaluate_locate.summarize(groups, [], 1.0, self.gold_path, len(gold))
+        self.assertEqual(report["overall"]["title_only"], 1)
+        self.assertEqual(report["overall"]["number_queries"], 0)
+        self.assertIsNone(report["overall"]["number_latest_rate"])
 
     def test_sub_article_number_lookup(self):
         with patch.object(versions, "lookup", lambda name, category=None: []):

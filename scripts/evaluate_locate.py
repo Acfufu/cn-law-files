@@ -143,13 +143,13 @@ def with_rates(counts):
         return counts.get(key, 0)
 
     rows = n("rows")
-    numbered = n("title_only") + n("number_latest") + n("number_missing")
+    numbered = n("number_latest") + n("number_missing") + n("number_unparsable")
     resolved = n("title_pool") + n("title_lookup_in_pool")
     short = n("short_title_ok") + n("short_title_miss")
     return {
         "title_resolved": resolved,
         "title_resolve_rate": round(resolved / rows, 4) if rows else None,
-        "numbered": numbered,
+        "number_queries": numbered,
         "number_latest_rate": round(n("number_latest") / numbered, 4) if numbered else None,
         "number_any_version_rate": round(n("number_any_version") / numbered, 4) if numbered else None,
         "short_title_rate": round(n("short_title_ok") / short, 4) if short else None,
