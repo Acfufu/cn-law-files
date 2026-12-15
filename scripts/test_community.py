@@ -61,6 +61,25 @@ class Community(unittest.TestCase):
             selected = community.tasks(["B001", "B002", "B003", "B004"], {"B001"}, root)
             self.assertEqual([x["书号"] for x in selected], ["B003", "B004"])
 
+    def test_catalog_first(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for key, kind, entries in [("B001", "待整理", [{"路径": None}]), ("B002", "待检查", []),
+                                       ("B003", "待整理", []), ("B004", "待整理", [])]:
+                (root / key).mkdir()
+                (root / key / "book.json").write_text(json.dumps(
+                    {"类型": kind, "书名": key, "原件": "p", "条目": entries}))
+            keys = ["B001", "B002", "B003", "B004", "V001", "L001", "D001"]
+            from functools import partial
+            with patch.object(community, "tasks", partial(community.tasks, root=root)), \
+                    patch.object(community, "versions", side_effect=AssertionError("不应扫描正文")), \
+                    patch.object(community.random, "shuffle"):
+                for kind in (None, "convert", "catalog"):
+                    self.assertEqual(community.choose(keys, {"B003"}, kind=kind)["任务号"], "B004")
+                self.assertIsNone(community.choose(keys, {"B003", "B004"}, kind="catalog"))
+                self.assertEqual(community.choose(keys, set(), "B001")["任务号"], "B001")
+                self.assertEqual(community.choose(keys, {"B003", "B004"}, kind="convert")["任务号"], "B001")
+
     def test_history_skips_recorded_and_reports_shared_link(self):
         law = {"文献编号": "CN-FL-示例法", "名称": "示例法", "优先级": "P0", "目录依据": "index",
                "已知版本": [{"日期": day, "依据": "source"} for day in ("2000-01-01", "2010-01-01")],
@@ -101,7 +120,7 @@ class Community(unittest.TestCase):
                 row("2021", 获取方式="官方原文", 校对状态="待校对")]
         plan = {"L001": {"优先级": "P0", "文献编号": "法", "已知版本": [{"日期": "2020"}], "独立文件": []}}
         with patch.object(community, "versions", return_value=rows), patch.object(community, "catalog", return_value=plan):
-            selected = community.choose(["V001", "B001"], set())
+            selected = community.choose(["V001"], set())
             self.assertEqual(selected["版本编号"], "法@2020")
             self.assertEqual(selected["类型"], "官方原文补全")
             self.assertEqual(community.choose(["V001"], {selected["任务号"]})["版本编号"], "法@2000")

@@ -47,13 +47,15 @@ def available():
             yield key
 
 
-def tasks(keys, busy, root=Path("collections")):
+def tasks(keys, busy, root=Path("collections"), *, catalog_only=False):
     for key in keys:
         book = root / key / "book.json"
         if key in busy or not book.is_file():
             continue
         data = json.loads(book.read_text())
         entries = data["条目"]
+        if catalog_only and entries:
+            continue
         gaps = sum(not e["路径"] for e in entries)
         if data["类型"] != "待整理" or (entries and not gaps):
             continue
@@ -94,15 +96,21 @@ def source_task(keys, busy, requested=None):
 
 def choose(keys, busy, requested=None, kind=None):
     kinds = {"official": "V", "history": "L", "convert": "B", "verify": "check", "diff": "D"}
-    # Keep historical gaps first, then rotate so a large pool cannot starve the rest.
+    if requested:
+        keys = [k for k in keys if k == requested.split("-", 1)[0]]
+    random.shuffle(keys)
+    if kind in (None, "convert", "catalog"):
+        books = (key for key in keys if key.startswith("B"))
+        book = next(tasks(books, busy, catalog_only=True), None)
+        if book or kind == "catalog":
+            return book
+
+    # After cataloguing, check historical gaps and rotate through other pools.
     order = ["L", "V", "B"]
     if any(key in reviews.POOLS for key in keys):
         order = ["L", *random.sample(["D", "check", "V", "B"], 4)]
     if kind:
         order = [kinds[kind]]
-    if requested:
-        keys = [k for k in keys if k == requested.split("-", 1)[0]]
-    random.shuffle(keys)
 
     def group(key):
         return "check" if key == "V101" else key[0]
@@ -130,7 +138,7 @@ def choose(keys, busy, requested=None, kind=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", nargs="?", help="指定看板卡片或复查完整任务号")
-    parser.add_argument("--kind", choices=("official", "history", "verify", "diff", "convert"))
+    parser.add_argument("--kind", choices=("official", "history", "verify", "diff", "convert", "catalog"))
     args = parser.parse_args()
     if args.task and not re.fullmatch(r"[BL]\d{3,}|[VD]\d{3,}(?:-[a-f0-9]{16})?", args.task):
         parser.error("任务号格式无效")
