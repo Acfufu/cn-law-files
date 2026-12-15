@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2017-12-30](versions/2017-12-30.md) | 落款日期 | 南宁市公共租赁住房保障办法 | — | 待核验 | [官网线索](<https://www.nanning.gov.cn/zwgk/fdzdgknr/zcwj/zfwj/zfgz/t5015002.html>) |
+| [2017-12-30](versions/2017-12-30.md) | 落款日期 | 南宁市公共租赁住房保障办法 | — | 机器校验 | [官方原文](<https://www.nanning.gov.cn/zwgk/fdzdgknr/zcwj/zfwj/zfgz/t5015002.html>) |

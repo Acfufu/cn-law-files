@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2002-08-23](versions/2002-08-23.md) | 上游标注日期 | 苏州市观前地区管理暂行办法 | — | 待核验 | [官网线索](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/9662f97d109b44c18ebd5c7b7b676b7d.shtml>) |
+| [2002-08-23](versions/2002-08-23.md) | 公布日期 | 苏州市观前地区管理暂行办法 | — | 机器校验 | [官方原文](<https://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/9662f97d109b44c18ebd5c7b7b676b7d.shtml>) |

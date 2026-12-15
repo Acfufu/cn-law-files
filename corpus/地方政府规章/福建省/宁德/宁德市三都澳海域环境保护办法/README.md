@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2018-10-25](versions/2018-10-25.md) | 上游标注日期 | 宁德市三都澳海域环境保护办法 | — | 待核验 | [官网线索](<https://www.ningde.gov.cn/zfxxgkzl/zfxxgkml/fggzhgf/gzk/202112/t20211201_1560462.htm>) |
+| [2018-10-25](versions/2018-10-25.md) | 公布日期 | 宁德市三都澳海域环境保护办法 | — | 机器校验 | [官方原文](<https://www.ningde.gov.cn/zfxxgkzl/zfxxgkml/fggzhgf/gzk/202112/t20211201_1560462.htm>) |

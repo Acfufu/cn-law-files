@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-02-01](versions/2021-02-01.md) | 上游标注日期 | 湛江市地下水管理办法 | — | 待核验 | [官网线索](<https://www.zhanjiang.gov.cn/gkmlpt/content/1/1414/post_1414079.html>) |
+| [2021-02-01](versions/2021-02-01.md) | 公布日期 | 湛江市地下水管理办法 | — | 机器校验 | [官方原文](<https://www.zhanjiang.gov.cn/gkmlpt/content/1/1414/post_1414079.html>) |

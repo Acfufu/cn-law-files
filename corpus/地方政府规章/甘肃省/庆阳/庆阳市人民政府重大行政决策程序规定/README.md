@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2019-12-30](versions/2019-12-30.md) | 上游标注日期 | 庆阳市人民政府重大行政决策程序规定 | — | 待核验 | [官网线索](<https://www.zgqingyang.gov.cn/gk/zfxxgk/zc/gz/content_201131>) |
+| [2019-12-30](versions/2019-12-30.md) | 公布日期 | 庆阳市人民政府重大行政决策程序规定 | — | 机器校验 | [官方原文](<https://www.zgqingyang.gov.cn/gk/zfxxgk/zc/gz/content_201131>) |

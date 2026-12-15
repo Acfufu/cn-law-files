@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-02-09](versions/2023-02-09.md) | 上游标注日期 | 苏州市燃气管理办法 | — | 待核验 | [官网线索](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/96afca5e2cdf47d4b1e08246db791e6c.shtml>) |
+| [2020-04-21](versions/2020-04-21.md) | 修正日期 | 苏州市燃气管理办法 | — | 机器校验 | [官方原文](<https://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/96afca5e2cdf47d4b1e08246db791e6c.shtml>) |

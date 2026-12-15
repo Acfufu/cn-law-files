@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-12-01](versions/2023-12-01.md) | 上游标注日期 | 拉萨市出租汽车管理办法 | — | 待核验 | [官网线索](<http://www.lasa.gov.cn/lasa/fggz/202401/1e3aebfc5dfa4d98a1dc24e803eaabc8.shtml>) |
+| [2023-12-01](versions/2023-12-01.md) | 公布日期 | 拉萨市出租汽车管理办法 | — | 机器校验 | [官方原文](<https://www.lasa.gov.cn/lasa/fggz/202401/1e3aebfc5dfa4d98a1dc24e803eaabc8.shtml>) |

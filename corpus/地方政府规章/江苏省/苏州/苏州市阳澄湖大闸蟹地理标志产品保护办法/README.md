@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2018-05-30](versions/2018-05-30.md) | 上游标注日期 | 苏州市阳澄湖大闸蟹地理标志产品保护办法 | — | 待核验 | [官网线索](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/a89dafc06db64b2e9f07f3a3fbf22d2b.shtml>) |
+| [2018-05-30](versions/2018-05-30.md) | 修正日期 | 苏州市阳澄湖大闸蟹地理标志产品保护办法 | — | 机器校验 | [官方原文](<https://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/a89dafc06db64b2e9f07f3a3fbf22d2b.shtml>) |

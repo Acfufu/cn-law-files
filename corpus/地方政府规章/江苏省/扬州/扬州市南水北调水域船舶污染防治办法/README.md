@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2020-12-19](versions/2020-12-19.md) | 上游标注日期 | 扬州市南水北调水域船舶污染防治办法 | — | 待核验 | [官网线索](<http://www.yangzhou.gov.cn/yzszxxgk/yzfgzk/202101/3ec85c5bc6dc4c39a0cd230962da4da4.shtml>) |
+| [2020-12-29](versions/2020-12-29.md) | 网页发布日期 | 扬州市南水北调水域船舶污染防治办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202103/t20210312_374083.html>) |

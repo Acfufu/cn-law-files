@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-03-28](versions/2023-03-28.md) | 上游标注日期 | 深圳市市级储备粮管理办法 | — | 待核验 | [官网线索](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_10584557.html>) |
+| [2023-04-12](versions/2023-04-12.md) | 网页发布日期 | 深圳市市级储备粮管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202306/t20230607_480232.html>) |

@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2009-04-09](versions/2009-04-09.md) | 上游标注日期 | 苏州市货运出租汽车运输管理办法 | — | 待核验 | [官网线索](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/58a4f70aff0c4b3ea486ca9e671c9a2b.shtml>) |
+| [2009-04-09](versions/2009-04-09.md) | 公布日期 | 苏州市货运出租汽车运输管理办法 | — | 机器校验 | [官方原文](<https://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/58a4f70aff0c4b3ea486ca9e671c9a2b.shtml>) |

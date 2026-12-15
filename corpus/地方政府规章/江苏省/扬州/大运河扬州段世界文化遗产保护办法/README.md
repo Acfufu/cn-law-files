@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2016-12-03](versions/2016-12-03.md) | 上游标注日期 | 大运河扬州段世界文化遗产保护办法 | — | 待核验 | [官网线索](<http://www.yangzhou.gov.cn/yzszxxgk/yzfgzk/201801/561fbc8fc62f4a6f8af4736e6234dc62.shtml>) |
+| [2017-01-22](versions/2017-01-22.md) | 网页发布日期 | 大运河扬州段世界文化遗产保护办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201701/t20170122_141613.html>) |

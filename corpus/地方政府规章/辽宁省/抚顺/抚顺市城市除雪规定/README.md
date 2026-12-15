@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-11-03](versions/2021-11-03.md) | 上游标注日期 | 抚顺市城市除雪规定 | — | 待核验 | [官网线索](<https://www.fushun.gov.cn/govxxgk/fushun/2021-11-29/ffd41752-eae3-43e4-bd70-b2bc284ae29d.html>) |
+| [2021-11-03](versions/2021-11-03.md) | 修正日期 | 抚顺市城市除雪规定 | — | 机器校验 | [官方原文](<https://www.fushun.gov.cn/govxxgk/fushun/2021-11-29/ffd41752-eae3-43e4-bd70-b2bc284ae29d.html>) |

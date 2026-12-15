@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2016-01-31](versions/2016-01-31.md) | 上游标注日期 | 池州市人民政府规章制定程序规定 | — | 待核验 | [官网线索](<https://www.chizhou.gov.cn/RulesLibrary/show/4961.html>) |
+| [2024-12-30](versions/2024-12-30.md) | 修正日期 | 池州市人民政府规章制定程序规定 | — | 机器校验 | [官方原文](<https://www.chizhou.gov.cn/OpennessContent/show/816580.html>) |

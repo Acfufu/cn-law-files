@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-08-02](versions/2021-08-02.md) | 落款日期 | 深圳市最低生活保障办法 | — | 待核验 | [官网线索](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_9453880.html>) |
+| [2021-08-02](versions/2021-08-02.md) | 落款日期 | 深圳市最低生活保障办法 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_9453880.html>) |

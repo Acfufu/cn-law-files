@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2008-10-13](versions/2008-10-13.md) | 上游标注日期 | 海口市政务服务监督管理暂行办法 | — | 待核验 | [官网线索](<http://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/200810/t410846.shtml>) |
+| [2008-10-13](versions/2008-10-13.md) | 公布日期 | 海口市政务服务监督管理暂行办法 | — | 机器校验 | [官方原文](<https://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/200810/t410846.shtml>) |

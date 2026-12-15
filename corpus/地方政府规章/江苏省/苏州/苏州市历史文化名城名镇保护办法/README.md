@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2003-04-10](versions/2003-04-10.md) | 上游标注日期 | 苏州市历史文化名城名镇保护办法 | — | 待核验 | [官网线索](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/ace139f53a6947cc9c03a065d8eaba94.shtml>) |
+| [2003-04-10](versions/2003-04-10.md) | 公布日期 | 苏州市历史文化名城名镇保护办法 | — | 机器校验 | [官方原文](<https://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/ace139f53a6947cc9c03a065d8eaba94.shtml>) |

@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2020-12-28](versions/2020-12-28.md) | 上游标注日期 | 滨州市城市建筑垃圾处置管理办法 | — | 待核验 | [官网线索](<http://www.binzhou.gov.cn/zfxxgk/news/html/?N4cf1c059ae98ff97972d7faee551f637.html>) |
+| [2020-12-28](versions/2020-12-28.md) | 公布日期 | 滨州市城市建筑垃圾处置管理办法 | — | 机器校验 | [官方原文](<http://www.binzhou.gov.cn/zfxxgk/news/html/?N4cf1c059ae98ff97972d7faee551f637.html>) |

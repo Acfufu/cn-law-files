@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-01-12](versions/2021-01-12.md) | 上游标注日期 | 白银市文明行为促进办法 | — | 待核验 | [官网线索](<https://www.baiyin.gov.cn/zc/zfgz/art/2022/art_c30a2dc5b7be42ef96440d22091deca5.html>) |
+| [2021-01-31](versions/2021-01-31.md) | 网页发布日期 | 白银市文明行为促进办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202104/t20210427_358293.html>) |

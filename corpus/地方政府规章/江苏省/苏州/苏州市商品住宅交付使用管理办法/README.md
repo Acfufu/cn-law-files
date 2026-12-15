@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2006-09-30](versions/2006-09-30.md) | 上游标注日期 | 苏州市商品住宅交付使用管理办法 | — | 待核验 | [官网线索](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/a9f1a6e5f74e4d129b8081776dce52fd.shtml>) |
+| [2006-09-30](versions/2006-09-30.md) | 公布日期 | 苏州市商品住宅交付使用管理办法 | — | 机器校验 | [官方原文](<https://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/a9f1a6e5f74e4d129b8081776dce52fd.shtml>) |

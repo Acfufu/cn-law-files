@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-01-13](versions/2022-01-13.md) | 上游标注日期 | 镇江市养犬管理规定 | — | 待核验 | [官网线索](<http://www.zhenjiang.gov.cn/zhenjiang/szfgz/202202/40731a6d401a443dbb262b51d859f52a.shtml>) |
+| [2022-01-13](versions/2022-01-13.md) | 公布日期 | 镇江市养犬管理规定 | — | 机器校验 | [官方原文](<http://www.zhenjiang.gov.cn/zhenjiang/szfgz/202202/40731a6d401a443dbb262b51d859f52a.shtml>) |

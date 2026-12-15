@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2019-10-04](versions/2019-10-04.md) | 上游标注日期 | 海口国际投资促进局设立和运行规定 | — | 待核验 | [官网线索](<http://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/201910/t410865.shtml>) |
+| [2019-10-04](versions/2019-10-04.md) | 公布日期 | 海口国际投资促进局设立和运行规定 | — | 机器校验 | [官方原文](<https://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/201910/t410865.shtml>) |

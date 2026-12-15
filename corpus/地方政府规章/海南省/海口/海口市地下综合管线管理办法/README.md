@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-01-12](versions/2021-01-12.md) | 上游标注日期 | 海口市地下综合管线管理办法 | — | 待核验 | [官网线索](<http://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/202101/t410869.shtml>) |
+| [2021-01-12](versions/2021-01-12.md) | 修正日期 | 海口市地下综合管线管理办法 | — | 机器校验 | [官方原文](<https://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/202101/t410869.shtml>) |

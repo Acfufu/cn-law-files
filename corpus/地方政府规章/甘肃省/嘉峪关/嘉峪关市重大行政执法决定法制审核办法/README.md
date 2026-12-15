@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2017-11-22](versions/2017-11-22.md) | 上游标注日期 | 嘉峪关市重大行政执法决定法制审核办法 | — | 待核验 | [官网线索](<http://www.jyg.gov.cn/zfxxgk/zc/xwdt/gzk/art/2025/art_6c3f749a14ae4ea59c9ba3866dfac52d.html>) |
+| [2017-11-22](versions/2017-11-22.md) | 公布日期 | 嘉峪关市重大行政执法决定法制审核办法 | — | 机器校验 | [官方原文](<https://www.jyg.gov.cn/zfxxgk/zc/xwdt/gzk/art/2025/art_6c3f749a14ae4ea59c9ba3866dfac52d.html>) |

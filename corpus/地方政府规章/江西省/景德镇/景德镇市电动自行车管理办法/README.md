@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2019-01-04](versions/2019-01-04.md) | 上游标注日期 | 景德镇市电动自行车管理办法 | — | 待核验 | [官网线索](<https://www.jdz.gov.cn/zwgk/fdzdgknr/zcwj/gzk/t784724.shtml>) |
+| [2019-01-04](versions/2019-01-04.md) | 公布日期 | 景德镇市电动自行车管理办法 | — | 机器校验 | [官方原文](<https://www.jdz.gov.cn/zwgk/fdzdgknr/zcwj/gzk/t784724.shtml>) |

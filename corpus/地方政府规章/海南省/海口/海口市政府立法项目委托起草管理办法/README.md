@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-12-31](versions/2021-12-31.md) | 上游标注日期 | 海口市政府立法项目委托起草管理办法 | — | 待核验 | [官网线索](<http://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/202201/t415814.shtml>) |
+| [2021-12-31](versions/2021-12-31.md) | 公布日期 | 海口市政府立法项目委托起草管理办法 | — | 机器校验 | [官方原文](<https://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/202201/t415814.shtml>) |

@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2020-12-25](versions/2020-12-25.md) | 上游标注日期 | 镇江市消火栓管理办法 | — | 待核验 | [官网线索](<http://www.zhenjiang.gov.cn/zhenjiang/szfgz/202111/2662754b405c4c0588f8ab2f0a37a470.shtml>) |
+| [2020-12-25](versions/2020-12-25.md) | 公布日期 | 镇江市消火栓管理办法 | — | 机器校验 | [官方原文](<http://www.zhenjiang.gov.cn/zhenjiang/szfgz/202111/2662754b405c4c0588f8ab2f0a37a470.shtml>) |

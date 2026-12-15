@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-02-09](versions/2023-02-09.md) | 上游标注日期 | 苏州市地方政府储备粮管理办法 | — | 待核验 | [官网线索](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202209/0d0917aa7a674e3faeab7d16a6e6d4e0.shtml>) |
+| [2022-09-03](versions/2022-09-03.md) | 公布日期 | 苏州市地方政府储备粮管理办法 | — | 机器校验 | [官方原文](<https://www.suzhou.gov.cn/szsrmzf/szfgzk/202209/0d0917aa7a674e3faeab7d16a6e6d4e0.shtml>) |

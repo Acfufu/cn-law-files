@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2017-09-07](versions/2017-09-07.md) | 上游标注日期 | 营口市地名管理办法 | — | 待核验 | [官网线索](<http://www.yingkou.gov.cn/govxxgk/ykszf/2021-12-08/da6d3a7f-b2f1-427a-b7bb-a367fb6f268f.html>) |
+| [2017-09-07](versions/2017-09-07.md) | 公布日期 | 营口市地名管理办法 | — | 机器校验 | [官方原文](<https://www.yingkou.gov.cn/govxxgk/ykszf/2021-12-08/da6d3a7f-b2f1-427a-b7bb-a367fb6f268f.html>) |

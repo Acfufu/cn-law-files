@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2013-06-04](versions/2013-06-04.md) | 上游标注日期 | 苏州市医疗纠纷预防与处理办法 | — | 待核验 | [官网线索](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/c39d30a78ce74a05b3e8dbdef9bd3f58.shtml>) |
+| [2013-06-04](versions/2013-06-04.md) | 修正日期 | 苏州市医疗纠纷预防与处理办法 | — | 机器校验 | [官方原文](<https://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/c39d30a78ce74a05b3e8dbdef9bd3f58.shtml>) |

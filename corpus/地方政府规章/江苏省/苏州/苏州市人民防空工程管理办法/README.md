@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2008-07-04](versions/2008-07-04.md) | 上游标注日期 | 苏州市人民防空工程管理办法 | — | 待核验 | [官网线索](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/f8e7d1ed1f9c4add933e3a9f15040d5c.shtml>) |
+| [2008-07-04](versions/2008-07-04.md) | 公布日期 | 苏州市人民防空工程管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/200809/t20080926_137786.html>) |

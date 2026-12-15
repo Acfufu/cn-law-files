@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2018-05-30](versions/2018-05-30.md) | 上游标注日期 | 苏州市餐饮业环境污染防治管理办法 | — | 待核验 | [官网线索](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/656bc2e86cb64eb1a7013c31fee8ee0b.shtml>) |
+| [2018-05-30](versions/2018-05-30.md) | 修正日期 | 苏州市餐饮业环境污染防治管理办法 | — | 机器校验 | [官方原文](<https://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/656bc2e86cb64eb1a7013c31fee8ee0b.shtml>) |

@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2020-02-27](versions/2020-02-27.md) | 上游标注日期 | 嘉峪关市城市绿化管理办法 | — | 待核验 | [官网线索](<http://www.jyg.gov.cn/zfxxgk/zc/xwdt/gzk/art/2025/art_1050a7a59b3145e0967f84dbc6105b5c.html>) |
+| [2020-02-27](versions/2020-02-27.md) | 公布日期 | 嘉峪关市城市绿化管理办法 | — | 机器校验 | [官方原文](<https://www.jyg.gov.cn/zfxxgk/zc/xwdt/gzk/art/2025/art_1050a7a59b3145e0967f84dbc6105b5c.html>) |

@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2026-10-14](versions/2026-10-14.md) | 上游标注日期 | 海口市停车场建设和管理办法 | — | 待核验 | [官网线索](<http://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/202611/t1556255.shtml>) |
+| [2026-10-14](versions/2026-10-14.md) | 公布日期 | 海口市停车场建设和管理办法 | — | 机器校验 | [官方原文](<https://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/202611/t1556255.shtml>) |

@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2018-02-06](versions/2018-02-06.md) | 上游标注日期 | 连云港市公共消防设施管理办法 | — | 待核验 | [官网线索](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/f1c2a3e6-f77b-4ea2-9b1c-e42743a4c6c6.html>) |
+| [2018-02-06](versions/2018-02-06.md) | 公布日期 | 连云港市公共消防设施管理办法 | — | 机器校验 | [官方原文](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/f1c2a3e6-f77b-4ea2-9b1c-e42743a4c6c6.html>) |

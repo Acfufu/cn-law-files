@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-07-06](versions/2022-07-06.md) | 上游标注日期 | 秦皇岛市休闲船艇管理规定 | — | 待核验 | [官网线索](<https://www.qhd.gov.cn/index/zwgk/article_detail?id=125145>) |
+| [2022-07-06](versions/2022-07-06.md) | 公布日期 | 秦皇岛市休闲船艇管理规定 | — | 机器校验 | [官方原文](<https://www.qhd.gov.cn/index/zwgk/article_detail?id=125145>) |

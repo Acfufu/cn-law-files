@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2025-09-24](versions/2025-09-24.md) | 上游标注日期 | 深圳市石油天然气管道保护办法 | — | 待核验 | [官网线索](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_12491611.html>) |
+| [2025-09-24](versions/2025-09-24.md) | 公布日期 | 深圳市石油天然气管道保护办法 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_12491611.html>) |

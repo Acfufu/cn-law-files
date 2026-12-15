@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2009-09-01](versions/2009-09-01.md) | 上游标注日期 | 汕头市档案管理办法 | — | 待核验 | [官网线索](<https://www.shantou.gov.cn/gkmlpt/content/0/793/post_793927.html>) |
+| [2009-09-01](versions/2009-09-01.md) | 公布日期 | 汕头市档案管理办法 | — | 机器校验 | [官方原文](<https://www.shantou.gov.cn/gkmlpt/content/0/793/post_793927.html>) |

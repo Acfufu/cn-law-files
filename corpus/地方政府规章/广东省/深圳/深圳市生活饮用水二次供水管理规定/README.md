@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2024-06-05](versions/2024-06-05.md) | 上游标注日期 | 深圳市生活饮用水二次供水管理规定 | — | 待核验 | [官网线索](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_11404283.html>) |
+| [2024-06-05](versions/2024-06-05.md) | 公布日期 | 深圳市生活饮用水二次供水管理规定 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_11404283.html>) |

@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2016-12-30](versions/2016-12-30.md) | 上游标注日期 | 南通市老洪港应急水库水源地管理办法 | — | 待核验 | [官网线索](<https://www.nantong.gov.cn/ntsrmzf/zfgz2/content/8511897b-e337-4dbc-826f-7b5bdff4e97f.html>) |
+| [2016-12-30](versions/2016-12-30.md) | 公布日期 | 南通市老洪港应急水库水源地管理办法 | — | 机器校验 | [官方原文](<https://www.nantong.gov.cn/ntsrmzf/zfgz2/content/8511897b-e337-4dbc-826f-7b5bdff4e97f.html>) |

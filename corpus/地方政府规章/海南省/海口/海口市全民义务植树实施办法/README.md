@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2014-12-13](versions/2014-12-13.md) | 上游标注日期 | 海口市全民义务植树实施办法 | — | 待核验 | [官网线索](<http://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/201412/t410857.shtml>) |
+| [2014-12-13](versions/2014-12-13.md) | 公布日期 | 海口市全民义务植树实施办法 | — | 机器校验 | [官方原文](<https://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/201412/t410857.shtml>) |

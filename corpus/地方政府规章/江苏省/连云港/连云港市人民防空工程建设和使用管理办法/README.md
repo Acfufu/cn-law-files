@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-02-25](versions/2021-02-25.md) | 上游标注日期 | 连云港市人民防空工程建设和使用管理办法 | — | 待核验 | [官网线索](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/e3f9ea39-0fbf-46fa-8d0b-49785e8ee152.html>) |
+| [2021-02-25](versions/2021-02-25.md) | 公布日期 | 连云港市人民防空工程建设和使用管理办法 | — | 机器校验 | [官方原文](<http://www.lyg.gov.cn/zglygzfmhwz/zflx/content/e3f9ea39-0fbf-46fa-8d0b-49785e8ee152.html>) |
