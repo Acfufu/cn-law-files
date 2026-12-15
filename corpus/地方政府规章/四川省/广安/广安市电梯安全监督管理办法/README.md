@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2020-02-25](versions/2020-02-25.md) | 公布日期 | 广安市电梯安全监督管理办法 | — | 待核验 | [官网线索](<https://www.guang-an.gov.cn/gasrmzfw/c104242/pc/content/content_1717470160232591360.html>) |
+| [2020-02-25](versions/2020-02-25.md) | 公布日期 | 广安市电梯安全监督管理办法 | — | 机器校验 | [官方原文](<https://www.guang-an.gov.cn/gasrmzfw/c104242/pc/content/content_1717470160232591360.html>) |
