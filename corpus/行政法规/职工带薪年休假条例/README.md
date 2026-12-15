@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2007-12-14](versions/2007-12-14.md) | 文件名日期 | 职工带薪年休假条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816f3e98bd016f420b9b460371>) |
+| [2007-12-14](versions/2007-12-14.md) | 公布日期 | 职工带薪年休假条例 | — | 机器校验 | [官方原文](<https://www.gov.cn/gongbao/content/2008/content_859865.htm>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8080816f3e98bd016f420b9b460371>) |

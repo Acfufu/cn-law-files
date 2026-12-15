@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-10-26](versions/2021-10-26.md) | 文件名日期 | 证券期货行政执法当事人承诺制度实施办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817dc68a44017dda7d114d1fcb>) |
+| [2021-10-26](versions/2021-10-26.md) | 公布日期 | 证券期货行政执法当事人承诺制度实施办法 | — | 机器校验 | [官方原文](<https://www.gov.cn/gongbao/content/2021/content_5661976.htm>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8081817dc68a44017dda7d114d1fcb>) |

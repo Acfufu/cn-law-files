@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2026-07-22](versions/2026-07-22.md) | 文件名日期 | 国务院关于出境入境管理的规定 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019fd114c3ea1aa9>) |
+| [2026-07-22](versions/2026-07-22.md) | 公布日期 | 国务院关于出境入境管理的规定 | — | 机器校验 | [官方原文](<https://www.gov.cn/gongbao/2026/issue_12906/202608/content_7077791.html>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8081819fad3f6e019fd114c3ea1aa9>) |

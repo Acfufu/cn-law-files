@@ -95,7 +95,12 @@ def source_task(keys, busy, requested=None):
 
 
 def choose(keys, busy, requested=None, kind=None):
-    kinds = {"official": "V", "history": "L", "convert": "B", "verify": "check", "diff": "D"}
+    kinds = {"official": "V", "history": "L", "convert": "B", "verify": "check", "diff": "D", "gap": "gap"}
+    books_free = {k for k in keys if k.startswith("B")} - busy
+    if any(k.startswith(tuple(reviews.GAPS)) for k in busy):
+        occupied = {ref["书号"] for pool, key, item in reviews.gap_candidates()
+                    if reviews.ident(pool, key) in busy for ref in item["引用"]}
+        keys = [k for k in keys if k not in occupied]
     if requested:
         keys = [k for k in keys if k == requested.split("-", 1)[0]]
     random.shuffle(keys)
@@ -108,19 +113,22 @@ def choose(keys, busy, requested=None, kind=None):
     # After cataloguing, check historical gaps and rotate through other pools.
     order = ["L", "V", "B"]
     if any(key in reviews.POOLS for key in keys):
-        order = ["L", *random.sample(["D", "check", "V", "B"], 4)]
+        order = ["L", *random.sample(["D", "check", "gap", "V", "B"], 5)]
     if kind:
         order = [kinds[kind]]
 
     def group(key):
+        if key in reviews.GAPS:
+            return "gap"
         return "check" if key == "V101" else key[0]
 
     for prefix in order:
         free = [k for k in keys if group(k) == prefix and k not in busy]
         if not free:
             continue
-        if prefix in ("check", "D"):
+        if prefix in ("check", "D", "gap"):
             options = [item for item in reviews.pending(free) if item["任务号"] not in busy
+                       and all(r["书号"] in books_free for r in item.get("引用", []))
                        and (not requested or "-" not in requested or requested == item["任务号"])]
             task = random.choice(options) if options else None
         elif prefix == "B":
@@ -138,7 +146,7 @@ def choose(keys, busy, requested=None, kind=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", nargs="?", help="指定看板卡片或复查完整任务号")
-    parser.add_argument("--kind", choices=("official", "history", "verify", "diff", "convert", "catalog"))
+    parser.add_argument("--kind", choices=("official", "history", "verify", "diff", "gap", "convert", "catalog"))
     args = parser.parse_args()
     if args.task and not re.fullmatch(r"[BL]\d{3,}|[VD]\d{3,}(?:-[a-f0-9]{16})?", args.task):
         parser.error("任务号格式无效")
