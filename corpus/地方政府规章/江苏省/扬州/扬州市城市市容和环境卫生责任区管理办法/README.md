@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2016-09-14](versions/2016-09-14.md) | 上游标注日期 | 扬州市城市市容和环境卫生责任区管理办法 | — | 待核验 | [官网线索](<http://www.yangzhou.gov.cn/yzszxxgk/yzfgzk/201611/260217ebae4e4b1db5bfc0b484e79fc3.shtml>) |
+| [2016-10-15](versions/2016-10-15.md) | 公布日期 | 扬州市城市市容和环境卫生责任区管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201611/t20161118_141508.html>) |
