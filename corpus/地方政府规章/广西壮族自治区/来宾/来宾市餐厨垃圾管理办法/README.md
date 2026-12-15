@@ -1,7 +1,7 @@
 # 来宾市餐厨垃圾管理办法
 
-`CN-DFGZ-来宾市餐厨垃圾管理办法` · 来宾人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-来宾市餐厨垃圾管理办法` · 来宾市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-01-09](versions/2023-01-09.md) | 公布日期 | 来宾市餐厨垃圾管理办法 | — | 机器校验 | [官方原文](<http://www.laibin.gov.cn/xxgk/fdzdgknr/zc/zcwj/fggz/t15808886.shtml>) |
+| [2023-01-19](versions/2023-01-19.md) | 公布日期 | 来宾市餐厨垃圾管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202307/t20230710_482293.html>) |

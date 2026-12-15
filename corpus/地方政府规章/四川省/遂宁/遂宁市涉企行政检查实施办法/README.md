@@ -1,7 +1,7 @@
 # 遂宁市涉企行政检查实施办法
 
-`CN-DFGZ-遂宁市涉企行政检查实施办法` · 遂宁人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-遂宁市涉企行政检查实施办法` · 遂宁市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2026-10-20](versions/2026-10-20.md) | 公布日期 | 遂宁市涉企行政检查实施办法 | — | 机器校验 | [官方原文](<https://www.suining.gov.cn/zfxxgk/guizhang/29569ba6e4b0cca91c7969ab37d0bec5.html>) |
+| [2026-10-20](versions/2026-10-20.md) | 上游标注日期 | 遂宁市涉企行政检查实施办法 | — | 待核验 | [官网线索](<https://www.suining.gov.cn/zfxxgk/guizhang/29569ba6e4b0cca91c7969ab37d0bec5.html>) |

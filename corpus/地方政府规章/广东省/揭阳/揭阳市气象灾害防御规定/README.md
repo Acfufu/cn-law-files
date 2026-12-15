@@ -1,7 +1,7 @@
 # 揭阳市气象灾害防御规定
 
-`CN-DFGZ-揭阳市气象灾害防御规定` · 揭阳人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-揭阳市气象灾害防御规定` · 揭阳市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-01-09](versions/2023-01-09.md) | 公布日期 | 揭阳市气象灾害防御规定 | — | 机器校验 | [官方原文](<http://www.jieyang.gov.cn/gkmlpt/content/0/736/post_736040.html>) |
+| [2022-12-21](versions/2022-12-21.md) | 公布日期 | 揭阳市气象灾害防御规定 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202308/t20230803_484000.html>) |

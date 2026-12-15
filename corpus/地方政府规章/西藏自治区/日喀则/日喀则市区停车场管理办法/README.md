@@ -1,7 +1,7 @@
 # 日喀则市区停车场管理办法
 
-`CN-DFGZ-日喀则市区停车场管理办法` · 日喀则人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-日喀则市区停车场管理办法` · 日喀则市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-03-23](versions/2022-03-23.md) | 公布日期 | 日喀则市区停车场管理办法 | — | 机器校验 | [官方原文](<http://www.rikaze.gov.cn/info-public-gzk-detail.thtml?cid=390911>) |
+| [2022-03-23](versions/2022-03-23.md) | 上游标注日期 | 日喀则市区停车场管理办法 | — | 待核验 | [官网线索](<http://www.rikaze.gov.cn/info-public-gzk-detail.thtml?cid=390911>) |

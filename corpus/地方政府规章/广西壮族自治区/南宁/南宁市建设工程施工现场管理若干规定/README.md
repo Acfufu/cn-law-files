@@ -1,7 +1,7 @@
 # 南宁市建设工程施工现场管理若干规定
 
-`CN-DFGZ-南宁市建设工程施工现场管理若干规定` · 南宁人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-南宁市建设工程施工现场管理若干规定` · 南宁市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2018-10-16](versions/2018-10-16.md) | 公布日期 | 南宁市建设工程施工现场管理若干规定 | — | 机器校验 | [官方原文](<https://www.nanning.gov.cn/zwgk/fdzdgknr/zcwj/zfwj/zfgz/t5015001.html>) |
+| [2018-10-16](versions/2018-10-16.md) | 落款日期 | 南宁市建设工程施工现场管理若干规定 | — | 机器校验 | [官方原文](<https://www.nanning.gov.cn/zwgk/fdzdgknr/zcwj/zfwj/zfgz/t5015001.html>) |

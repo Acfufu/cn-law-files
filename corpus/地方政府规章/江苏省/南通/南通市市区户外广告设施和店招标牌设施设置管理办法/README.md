@@ -1,8 +1,8 @@
 # 南通市市区户外广告设施和店招标牌设施设置管理办法
 
-`CN-DFGZ-南通市市区户外广告设施和店招标牌设施设置管理办法` · 南通人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-南通市市区户外广告设施和店招标牌设施设置管理办法` · 南通市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2026-11-27](versions/2026-11-27.md) | 公布日期 | 南通市市区户外广告设施和店招标牌设施设置管理办法 | — | 机器校验 | [官方原文](<https://www.nantong.gov.cn/ntsrmzf/zfgz2/content/d0440bf6-52b0-403e-875d-51441cee626e.html>) |
-| [2018-11-16](versions/2018-11-16.md) | 公布日期 | 南通市市区户外广告设施和店招标牌设施设置管理办法 | — | 机器校验 | [官方原文](<https://www.nantong.gov.cn/ntsrmzf/zfgz2/content/6a7c1d26-f8bd-404c-99c7-e3cd0ea04cbf.html>) |
+| [2026-11-27](versions/2026-11-27.md) | 上游标注日期 | 南通市市区户外广告设施和店招标牌设施设置管理办法 | — | 待核验 | [官网线索](<https://www.nantong.gov.cn/ntsrmzf/zfgz2/content/d0440bf6-52b0-403e-875d-51441cee626e.html>) |
+| [2018-11-16](versions/2018-11-16.md) | 公布日期 | 南通市市区户外广告设施和店招标牌设施设置管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201903/t20190319_142592.html>) |

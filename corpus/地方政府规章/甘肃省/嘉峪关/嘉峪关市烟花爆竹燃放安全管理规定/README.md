@@ -1,7 +1,7 @@
 # 嘉峪关市烟花爆竹燃放安全管理规定
 
-`CN-DFGZ-嘉峪关市烟花爆竹燃放安全管理规定` · 嘉峪关人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-嘉峪关市烟花爆竹燃放安全管理规定` · 嘉峪关市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2019-01-22](versions/2019-01-22.md) | 公布日期 | 嘉峪关市烟花爆竹燃放安全管理规定 | — | 机器校验 | [官方原文](<http://www.jyg.gov.cn/zfxxgk/zc/xwdt/gzk/art/2025/art_04b7e697f7dd4073ba5023cc1e1dd86f.html>) |
+| [2019-01-22](versions/2019-01-22.md) | 公布日期 | 嘉峪关市烟花爆竹燃放安全管理规定 | — | 机器校验 | [官方原文](<https://www.jyg.gov.cn/zfxxgk/zc/xwdt/gzk/art/2025/art_04b7e697f7dd4073ba5023cc1e1dd86f.html>) |

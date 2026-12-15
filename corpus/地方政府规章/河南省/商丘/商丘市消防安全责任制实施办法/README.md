@@ -1,7 +1,7 @@
 # 商丘市消防安全责任制实施办法
 
-`CN-DFGZ-商丘市消防安全责任制实施办法` · 商丘人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-商丘市消防安全责任制实施办法` · 商丘市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-12-08](versions/2022-12-08.md) | 公布日期 | 商丘市消防安全责任制实施办法 | — | 机器校验 | [官方原文](<https://www.shangqiu.gov.cn/zwgk/zc47szfbgs/zfgz/content_55459>) |
+| [2022-12-08](versions/2022-12-08.md) | 网页发布日期 | 商丘市消防安全责任制实施办法 | — | 机器校验 | [官方原文](<https://www.shangqiu.gov.cn/zwgk/zc47szfbgs/zfgz/content_55459>) |

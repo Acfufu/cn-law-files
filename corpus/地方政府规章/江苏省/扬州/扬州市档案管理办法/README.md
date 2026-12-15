@@ -1,7 +1,7 @@
 # 扬州市档案管理办法
 
-`CN-DFGZ-扬州市档案管理办法` · 扬州人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-扬州市档案管理办法` · 扬州市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2020-12-19](versions/2020-12-19.md) | 公布日期 | 扬州市档案管理办法 | — | 机器校验 | [官方原文](<http://www.yangzhou.gov.cn/yzszxxgk/yzfgzk/202101/d6c02a5a84794003a82bd1d0f74605fc.shtml>) |
+| [2020-12-29](versions/2020-12-29.md) | 网页发布日期 | 扬州市档案管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202103/t20210312_374082.html>) |

@@ -1,7 +1,7 @@
 # 攀枝花市物业管理办法
 
-`CN-DFGZ-攀枝花市物业管理办法` · 攀枝花人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-攀枝花市物业管理办法` · 攀枝花市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2024-11-26](versions/2024-11-26.md) | 公布日期 | 攀枝花市物业管理办法 | — | 机器校验 | [官方原文](<http://www.panzhihua.gov.cn/zfxxgk1/zc/szfgz/10190735.shtml>) |
+| [2024-11-26](versions/2024-11-26.md) | 公布日期 | 攀枝花市物业管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202510/t20251027_526923.html>) |

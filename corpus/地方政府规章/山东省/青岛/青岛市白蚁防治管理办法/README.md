@@ -1,7 +1,7 @@
 # 青岛市白蚁防治管理办法
 
-`CN-DFGZ-青岛市白蚁防治管理办法` · 青岛人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-青岛市白蚁防治管理办法` · 青岛市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [1995-05-06](versions/1995-05-06.md) | 公布日期 | 青岛市白蚁防治管理办法 | — | 机器校验 | [官方原文](<http://www.qingdao.gov.cn/zwgk/zdgk/fgwj/fggz/xxyxgz/202112/t20211214_4028178.shtml>) |
+| [2018-02-07](versions/2018-02-07.md) | 修订日期 | 青岛市白蚁防治管理办法 | — | 机器校验 | [官方原文](<http://www.qingdao.gov.cn/zwgk/zdgk/fgwj/fggz/xxyxgz/202112/t20211214_4028178.shtml>) |

@@ -1,7 +1,7 @@
 # 鹤壁市人民政府拟定地方性法规草案和制定规章程序规定
 
-`CN-DFGZ-鹤壁市人民政府拟定地方性法规草案和制定规章程序规定` · 鹤壁人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-鹤壁市人民政府拟定地方性法规草案和制定规章程序规定` · 鹤壁市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2016-12-01](versions/2016-12-01.md) | 公布日期 | 鹤壁市人民政府拟定地方性法规草案和制定规章程序规定 | — | 机器校验 | [官方原文](<https://www.hebi.gov.cn/zwgk/zfxxgk/fdzdgknr/fgzc/fggz/art/2022/art_6c4fc52a26f345a59e9530020fc2c3fe.html>) |
+| [2017-01-18](versions/2017-01-18.md) | 网页发布日期 | 鹤壁市人民政府拟定地方性法规草案和制定规章程序规定 | — | 机器校验 | [官方原文](<https://www.hebi.gov.cn/zwgk/zfxxgk/fdzdgknr/fgzc/fggz/art/2022/art_6c4fc52a26f345a59e9530020fc2c3fe.html>) |

@@ -1,7 +1,7 @@
 # 深圳市公共租赁住房管理办法
 
-`CN-DFGZ-深圳市公共租赁住房管理办法` · 深圳人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-深圳市公共租赁住房管理办法` · 深圳市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-05-04](versions/2023-05-04.md) | 公布日期 | 深圳市公共租赁住房管理办法 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_10693755.html>) |
+| [2023-06-07](versions/2023-06-07.md) | 公布日期 | 深圳市公共租赁住房管理办法 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_10693755.html>) |

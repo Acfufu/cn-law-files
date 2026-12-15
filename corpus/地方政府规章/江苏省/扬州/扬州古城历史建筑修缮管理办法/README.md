@@ -1,7 +1,7 @@
 # 扬州古城历史建筑修缮管理办法
 
-`CN-DFGZ-扬州古城历史建筑修缮管理办法` · 扬州人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-扬州古城历史建筑修缮管理办法` · 扬州市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2017-09-14](versions/2017-09-14.md) | 公布日期 | 扬州古城历史建筑修缮管理办法 | — | 机器校验 | [官方原文](<http://www.yangzhou.gov.cn/yzszxxgk/yzfgzk/201801/c34eb7463c634ccea3de29f28d840f55.shtml>) |
+| [2017-10-27](versions/2017-10-27.md) | 公布日期 | 扬州古城历史建筑修缮管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201712/t20171201_142054.html>) |

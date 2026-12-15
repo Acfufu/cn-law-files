@@ -1,7 +1,7 @@
 # 淄博市节约用水办法
 
-`CN-DFGZ-淄博市节约用水办法` · 淄博人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-淄博市节约用水办法` · 淄博市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2019-12-02](versions/2019-12-02.md) | 公布日期 | 淄博市节约用水办法 | — | 机器校验 | [官方原文](<http://sfj.zibo.gov.cn/gongkai/channel_619c84631f04ad717dc005a2/doc_61ae0d1fe3d1e4e2b42fe902.html>) |
+| [2019-12-02](versions/2019-12-02.md) | 修正日期 | 淄博市节约用水办法 | — | 机器校验 | [官方原文](<http://sfj.zibo.gov.cn/gongkai/channel_619c84631f04ad717dc005a2/doc_61ae0d1fe3d1e4e2b42fe902.html>) |

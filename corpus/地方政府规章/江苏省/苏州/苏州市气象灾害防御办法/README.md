@@ -1,7 +1,7 @@
 # 苏州市气象灾害防御办法
 
-`CN-DFGZ-苏州市气象灾害防御办法` · 苏州人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-苏州市气象灾害防御办法` · 苏州市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2013-12-31](versions/2013-12-31.md) | 公布日期 | 苏州市气象灾害防御办法 | — | 机器校验 | [官方原文](<http://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/848540ba1fda41a28fd35819827eaf07.shtml>) |
+| [2013-12-31](versions/2013-12-31.md) | 公布日期 | 苏州市气象灾害防御办法 | — | 机器校验 | [官方原文](<https://www.suzhou.gov.cn/szsrmzf/szfgzk/202111/848540ba1fda41a28fd35819827eaf07.shtml>) |

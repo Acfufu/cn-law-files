@@ -1,7 +1,7 @@
 # 海口市预拌混凝土管理办法
 
-`CN-DFGZ-海口市预拌混凝土管理办法` · 海口人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-海口市预拌混凝土管理办法` · 海口市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2018-11-07](versions/2018-11-07.md) | 公布日期 | 海口市预拌混凝土管理办法 | — | 机器校验 | [官方原文](<http://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/201811/t410863.shtml>) |
+| [2018-11-07](versions/2018-11-07.md) | 公布日期 | 海口市预拌混凝土管理办法 | — | 机器校验 | [官方原文](<https://www.haikou.gov.cn/xxgk/szfbjxxgk/zcfg/szfwj/201811/t410863.shtml>) |

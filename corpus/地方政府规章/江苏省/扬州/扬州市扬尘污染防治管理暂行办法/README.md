@@ -1,7 +1,7 @@
 # 扬州市扬尘污染防治管理暂行办法
 
-`CN-DFGZ-扬州市扬尘污染防治管理暂行办法` · 扬州人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-扬州市扬尘污染防治管理暂行办法` · 扬州市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2017-09-14](versions/2017-09-14.md) | 公布日期 | 扬州市扬尘污染防治管理暂行办法 | — | 机器校验 | [官方原文](<http://www.yangzhou.gov.cn/yzszxxgk/yzfgzk/201801/9ec09bc945ef4d02b7b079affd1f4bae.shtml>) |
+| [2017-11-01](versions/2017-11-01.md) | 公布日期 | 扬州市扬尘污染防治管理暂行办法 | — | 机器校验 | [官方原文](<https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=63386>) |

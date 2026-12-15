@@ -1,7 +1,7 @@
 # 深圳市防洪防风规定
 
-`CN-DFGZ-深圳市防洪防风规定` · 深圳人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-深圳市防洪防风规定` · 深圳市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2001-06-29](versions/2001-06-29.md) | 公布日期 | 深圳市防洪防风规定 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_9453405.html>) |
+| [2001-06-29](versions/2001-06-29.md) | 修正日期 | 深圳市防洪防风规定 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_9453405.html>) |

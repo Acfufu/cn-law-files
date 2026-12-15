@@ -1,7 +1,7 @@
 # 开封市城市生活垃圾分类管理办法
 
-`CN-DFGZ-开封市城市生活垃圾分类管理办法` · 开封人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-开封市城市生活垃圾分类管理办法` · 开封市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-12-07](versions/2023-12-07.md) | 公布日期 | 开封市城市生活垃圾分类管理办法 | — | 机器校验 | [官方原文](<https://www.kaifeng.gov.cn/sitegroup/root/html/ff808081735ef43e01736f94b2673baa/0b59261ef15f4a11a39dcb0d1d08fc3a.html>) |
+| [2023-12-26](versions/2023-12-26.md) | 落款日期 | 开封市城市生活垃圾分类管理办法 | — | 待核验 | [官网线索](<https://www.kaifeng.gov.cn/sitegroup/root/html/ff808081735ef43e01736f94b2673baa/0b59261ef15f4a11a39dcb0d1d08fc3a.html>) |

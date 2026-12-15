@@ -1,7 +1,7 @@
 # 梅州市气象灾害防御规定
 
-`CN-DFGZ-梅州市气象灾害防御规定` · 梅州人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-梅州市气象灾害防御规定` · 梅州市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-01-25](versions/2023-01-25.md) | 公布日期 | 梅州市气象灾害防御规定 | — | 机器校验 | [官方原文](<https://www.meizhou.gov.cn/gkmlpt/content/2/2442/post_2442379.html>) |
+| [2023-01-16](versions/2023-01-16.md) | 网页发布日期 | 梅州市气象灾害防御规定 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202307/t20230714_482648.html>) |

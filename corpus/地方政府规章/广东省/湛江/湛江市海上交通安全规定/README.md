@@ -1,7 +1,7 @@
 # 湛江市海上交通安全规定
 
-`CN-DFGZ-湛江市海上交通安全规定` · 湛江人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-湛江市海上交通安全规定` · 湛江市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2025-01-20](versions/2025-01-20.md) | 公布日期 | 湛江市海上交通安全规定 | — | 机器校验 | [官方原文](<https://www.zhanjiang.gov.cn/gkmlpt/content/2/2002/post_2002351.html>) |
+| [2024-12-24](versions/2024-12-24.md) | 网页发布日期 | 湛江市海上交通安全规定 | — | 机器校验 | [官方原文](<https://www.zhanjiang.gov.cn/gkmlpt/content/2/2002/post_2002351.html>) |

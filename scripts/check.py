@@ -1,6 +1,7 @@
 """Validate the working tree against staged LFS pointers. Run from repository root."""
 from audit import digest as file_digest
 from retire import validate
+from hashlib import sha256
 import json
 import re
 import subprocess
@@ -12,7 +13,7 @@ from progress import build
 from reviews import evidence, proofs
 from versions import read_version, registry, require
 
-METHODS = {"官方原文", "文本提取", "OCR", "人工录入", "上游整理"}
+METHODS = {"官方原文", "文本提取", "OCR", "人工录入", "上游整理", "规章库摘录"}
 STATES = {"待校对", "机器校验", "人工校对", "复核完成", "待核验"}
 
 
@@ -20,8 +21,42 @@ def books():
     return [json.loads(p.read_text()) for p in sorted(Path("collections").glob("*/book.json"))]
 
 
-def document(path):
+def check_excerpt(m, path):
+    url = urlsplit(m["来源"])
+    require(m["校对状态"] == "待核验" and m.get("待核说明", "").strip()
+            and m.get("获取日期") and m.get("官网链接") == m["来源"]
+            and url.scheme in ("https", "http") and (url.hostname or "").endswith(".gov.cn"),
+            f"{path} 规章库摘录须保留官网线索、获取日期和待核原因")
+
+
+def check_regulation(m, body, seen):
+    """Compare substantive text, ignoring titles, preambles and Markdown headings."""
+    if m["类别"] not in ("部门规章", "地方政府规章") or m["获取方式"] not in ("官方原文", "规章库摘录"):
+        return
+    text = body.strip().partition("\n")[2]
+    text = re.sub(r"^#{1,6} ", "", text, flags=re.M)
+    text = re.sub(r"\s+", "", text)
+    vid = m["版本编号"]
+    require(not re.search(r"【关闭窗口】|StartFragment|EndFragment|用来校验该浏览器是否支持HTML5|�", text),
+            f"{vid} 含网页残片或损坏字符")
+    if m["获取方式"] == "官方原文":
+        require(not re.search(r"\?{2,}|\d\?郾?\d|€\?|[一-龥]\?[一-龥]", text),
+                f"{vid} 疑似转码损坏，请查同版原文")
+    require(not (len(text) < 300 and "第一条" not in text and
+                 re.search(r"点击下载|附件下载|\.(?:docx?|pdf|zip)$", text, re.I)),
+            f"{vid} 疑似只有下载提示")
+    _, marker, articles = text.partition("第一条")
+    if marker and len(articles) >= 300 and "第二条" in articles:
+        digest = sha256(articles.encode()).digest()
+        previous = seen.setdefault(digest, m)
+        require(previous["文献编号"] == m["文献编号"],
+                f"不同文献条文相同，请核对题文 {previous['版本编号']} / {vid}")
+
+
+def document(path, seen=None):
     m, body = read_version(path)
+    if seen is not None:
+        check_regulation(m, body, seen)
     require(m["获取方式"] in METHODS and m["校对状态"] in STATES, path)
     url = urlsplit(m["来源"])
     if m["日期依据"] in ("文件名日期", "上游标注日期"):
@@ -30,6 +65,8 @@ def document(path):
         require(m["来源"] == m.get("上游链接") and url.hostname == "github.com"
                 and m.get("上游版本") and m.get("上游编号") and m.get("获取日期"), path)
         require(m.get("官网链接") or m["校对状态"] == "待核验", path)
+    elif m["获取方式"] == "规章库摘录":
+        check_excerpt(m, path)
     elif m["获取方式"] == "官方原文":
         require(m.get("获取日期"), path)
         require(url.scheme in ("https", "http") and url.hostname, path)
@@ -51,11 +88,11 @@ def document(path):
 def main():
     list(evidence())
     proofs()
-    docs = {}
+    docs, seen_texts = {}, {}
     for path in sorted(Path("corpus").rglob("*.md")):
         if path.name == "README.md" or path == Path("corpus/INDEX.md"):
             continue
-        docs[str(path)] = document(path)
+        docs[str(path)] = document(path, seen_texts)
     count = registry(docs, "--index" in sys.argv)
     index = ["# 馆藏目录", "", "按书号在社区任务看板选择原件转换任务。附件及重复副本仅供追溯。", ""]
     seen, raws, linked = {}, set(), set()
@@ -100,7 +137,7 @@ def main():
             url = f"https://github.com/lean-cn-law/cn-law-files/blob/{b['退出记录']['退出前提交']}/{url}"
         index.append(f"- [{key} {b['书名']}](collections/{key}/book.json) · {raw.parent.name} · {label} · [{caption}]({url})")
     require(raws and raws - archived == {p for p in Path("rawdata").rglob("*") if p.is_file()}, "原件与目录不符")
-    linked.update(p for p, m in docs.items() if m["获取方式"] == "上游整理")
+    linked.update(p for p, m in docs.items() if m["获取方式"] in ("上游整理", "规章库摘录"))
     # Directly sourced official texts from government portals do not require a rawdata book mapping.
     linked.update(p for p, m in docs.items() if m["获取方式"] == "官方原文"
                   and ((urlsplit(m["来源"]).hostname or "").endswith(".gov.cn")

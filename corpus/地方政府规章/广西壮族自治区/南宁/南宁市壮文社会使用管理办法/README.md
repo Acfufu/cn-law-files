@@ -1,7 +1,7 @@
 # 南宁市壮文社会使用管理办法
 
-`CN-DFGZ-南宁市壮文社会使用管理办法` · 南宁人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-南宁市壮文社会使用管理办法` · 南宁市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2013-05-15](versions/2013-05-15.md) | 公布日期 | 南宁市壮文社会使用管理办法 | 南宁市人民政府令第14号 | 机器校验 | [官方原文](<https://www.nanning.gov.cn/zwgk/fdzdgknr/zcwj/zfwj/zfgz/t5292669.html>) |
+| [2013-05-15](versions/2013-05-15.md) | 公布日期 | 南宁市壮文社会使用管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/201308/t20130819_140277.html>) |

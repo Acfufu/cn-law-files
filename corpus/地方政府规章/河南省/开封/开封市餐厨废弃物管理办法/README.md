@@ -1,7 +1,7 @@
 # 开封市餐厨废弃物管理办法
 
-`CN-DFGZ-开封市餐厨废弃物管理办法` · 开封人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-开封市餐厨废弃物管理办法` · 开封市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-04-07](versions/2022-04-07.md) | 公布日期 | 开封市餐厨废弃物管理办法 | — | 机器校验 | [官方原文](<https://www.kaifeng.gov.cn/sitegroup/root/html/ff808081735ef43e01736f94b2673baa/c444acb61430498aa30d6b5737086f56.html>) |
+| [2022-04-07](versions/2022-04-07.md) | 落款日期 | 开封市餐厨废弃物管理办法 | — | 机器校验 | [官方原文](<https://www.kaifeng.gov.cn/sitegroup/root/html/ff808081735ef43e01736f94b2673baa/c444acb61430498aa30d6b5737086f56.html>) |

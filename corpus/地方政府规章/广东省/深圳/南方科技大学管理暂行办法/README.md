@@ -1,7 +1,7 @@
 # 南方科技大学管理暂行办法
 
-`CN-DFGZ-南方科技大学管理暂行办法` · 深圳人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-南方科技大学管理暂行办法` · 深圳市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2011-05-20](versions/2011-05-20.md) | 公布日期 | 南方科技大学管理暂行办法 | 深圳市人民政府令第231号 | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_9453051.html>) |
+| [2011-05-24](versions/2011-05-24.md) | 通过日期 | 南方科技大学管理暂行办法 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_9453051.html>) |

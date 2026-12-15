@@ -1,7 +1,7 @@
 # 肇庆市停车场管理办法
 
-`CN-DFGZ-肇庆市停车场管理办法` · 肇庆人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-肇庆市停车场管理办法` · 肇庆市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-02-03](versions/2023-02-03.md) | 公布日期 | 肇庆市停车场管理办法 | — | 机器校验 | [官方原文](<http://www.zhaoqing.gov.cn/gkmlpt/content/2/2808/post_2808120.html>) |
+| [2023-02-02](versions/2023-02-02.md) | 网页发布日期 | 肇庆市停车场管理办法 | — | 机器校验 | [官方原文](<https://www.moj.gov.cn/pub/sfbgw/flfggz/flfggzdfzwgz/202306/t20230626_481328.html>) |

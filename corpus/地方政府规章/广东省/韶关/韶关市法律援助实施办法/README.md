@@ -1,7 +1,7 @@
 # 韶关市法律援助实施办法
 
-`CN-DFGZ-韶关市法律援助实施办法` · 韶关人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-韶关市法律援助实施办法` · 韶关市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2024-12-04](versions/2024-12-04.md) | 公布日期 | 韶关市法律援助实施办法 | — | 机器校验 | [官方原文](<https://www.sg.gov.cn/zw/zcfg/zfgz/content/post_2709855.html>) |
+| [2025-01-04](versions/2025-01-04.md) | 公布日期 | 韶关市法律援助实施办法 | — | 机器校验 | [官方原文](<https://www.sg.gov.cn/zw/zcfg/zfgz/content/post_2709855.html>) |

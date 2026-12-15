@@ -1,7 +1,7 @@
 # 深圳市保安服务管理办法
 
-`CN-DFGZ-深圳市保安服务管理办法` · 深圳人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-深圳市保安服务管理办法` · 深圳市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2008-03-20](versions/2008-03-20.md) | 公布日期 | 深圳市保安服务管理办法 | 深圳市人民政府令第184号 | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_9453147.html>) |
+| [2008-03-20](versions/2008-03-20.md) | 通过日期 | 深圳市保安服务管理办法 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_9453147.html>) |

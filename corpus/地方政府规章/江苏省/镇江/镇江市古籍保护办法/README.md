@@ -1,7 +1,7 @@
 # 镇江市古籍保护办法
 
-`CN-DFGZ-镇江市古籍保护办法` · 镇江人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-镇江市古籍保护办法` · 镇江市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2017-05-12](versions/2017-05-12.md) | 公布日期 | 镇江市古籍保护办法 | — | 机器校验 | [官方原文](<http://www.zhenjiang.gov.cn/zhenjiang/szfgz/202111/1ca7832ffe5b4925ac132f170227036b.shtml>) |
+| [2017-06-08](versions/2017-06-08.md) | 网页发布日期 | 镇江市古籍保护办法 | — | 机器校验 | [官方原文](<http://www.zhenjiang.gov.cn/zhenjiang/szfgz/202111/1ca7832ffe5b4925ac132f170227036b.shtml>) |

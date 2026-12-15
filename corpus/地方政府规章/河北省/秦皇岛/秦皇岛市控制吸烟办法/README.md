@@ -1,7 +1,7 @@
 # 秦皇岛市控制吸烟办法
 
-`CN-DFGZ-秦皇岛市控制吸烟办法` · 秦皇岛人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-秦皇岛市控制吸烟办法` · 秦皇岛市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-02-07](versions/2021-02-07.md) | 公布日期 | 秦皇岛市控制吸烟办法 | — | 机器校验 | [官方原文](<https://www.qhd.gov.cn/index/zwgk/article_detail?id=121630>) |
+| [2021-02-07](versions/2021-02-07.md) | 上游标注日期 | 秦皇岛市控制吸烟办法 | — | 待核验 | [官网线索](<https://www.qhd.gov.cn/index/zwgk/article_detail?id=121630>) |

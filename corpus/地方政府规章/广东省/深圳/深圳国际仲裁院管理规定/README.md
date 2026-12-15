@@ -1,7 +1,7 @@
 # 深圳国际仲裁院管理规定
 
-`CN-DFGZ-深圳国际仲裁院管理规定` · 深圳人民政府 · [文献元数据](metadata.yaml)
+`CN-DFGZ-深圳国际仲裁院管理规定` · 深圳市人民政府 · [文献元数据](metadata.yaml)
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2019-04-23](versions/2019-04-23.md) | 公布日期 | 深圳国际仲裁院管理规定 | 深圳市人民政府令第322号 | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_9452772.html>) |
+| [2019-04-23](versions/2019-04-23.md) | 修订日期 | 深圳国际仲裁院管理规定 | — | 机器校验 | [官方原文](<http://www.sz.gov.cn/szsrmzfxxgk/zc/gz/content/post_9452772.html>) |
