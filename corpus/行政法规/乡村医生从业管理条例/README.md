@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2003-08-05](versions/2003-08-05.md) | 文件名日期 | 乡村医生从业管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f40e3cfa70969>) |
+| [2003-08-05](versions/2003-08-05.md) | 公布日期 | 乡村医生从业管理条例 | — | 机器校验 | [官方原文](<https://www.gov.cn/gongbao/content/2003/content_62342.htm>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f40e3cfa70969>) |

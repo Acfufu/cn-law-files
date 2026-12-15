@@ -75,6 +75,9 @@ def npc_text(identifier):
                          f"需另行处理：{exc}") from exc
     except ET.ParseError as exc:
         raise ValueError(f"word/document.xml 不是合法 XML，需另行处理：{exc}") from exc
+    except RuntimeError as exc:
+        raise ValueError(f"来源文件的 zip 形态无法读取（加密条目、AES／强加密或不支持的版本号），"
+                         f"需另行处理：{exc}") from exc
     ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
     complex_tags = {"tbl", "drawing", "object", "pict", "footnoteReference", "endnoteReference",
                     "altChunk", "numPr", "del", "ins", "sym", "fldSimple", "instrText", "oMath"}

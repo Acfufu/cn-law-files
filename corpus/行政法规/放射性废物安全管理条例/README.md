@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2011-12-20](versions/2011-12-20.md) | 文件名日期 | 放射性废物安全管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f41099ee712ca>) |
+| [2011-12-20](versions/2011-12-20.md) | 公布日期 | 放射性废物安全管理条例 | — | 机器校验 | [官方原文](<https://www.gov.cn/gongbao/content/2012/content_2034722.htm>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f41099ee712ca>) |

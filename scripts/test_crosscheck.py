@@ -27,3 +27,16 @@ class Crosscheck(unittest.TestCase):
         self.assertEqual(evidence(headers, 123, digest), "待查")
         headers["Md5sum"] = digest.hex()
         self.assertEqual(evidence(headers, 123, digest), "摘要一致")
+
+class FullMatch(unittest.TestCase):
+    def test_required_evidence(self):
+        from crosscheck import comparable
+        meta = {"名称": "条例", "版本": "2001-01-01", "制定机关": "国务院"}
+        def check(text, day=meta["版本"]):
+            return comparable(meta, "# 条例\n\n" + text, "条例", day, text)
+        body = "条例正文。" * 20
+        self.assertTrue(check(body))
+        self.assertFalse(check(body, ""))
+        self.assertFalse(check(body + "（略）"))
+        self.assertFalse(check(body + "附件。"))
+        self.assertFalse(check("残缺。"))

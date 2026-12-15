@@ -66,7 +66,23 @@ def compare(meta, local, title, day, remote):
     return "文本待查"
 
 
-def scan(archive):
+VERIFIED = Path("history/lawtext一致凭据.tsv")
+MATCHES = {"文字一致", "仅题头或括号差异"}
+
+
+def comparable(meta, local, title, day, remote):
+    """Only close a text comparison when a full dated version matches."""
+    if not day or meta["版本"] != day or not meta.get("制定机关") or meta["制定机关"].startswith("待"):
+        return False
+    if compare(meta, local, title, day, remote) not in MATCHES:
+        return False
+    if re.search(r"待核|省略|节录|节选|附录|（略）|\(略\)|附：|另附|�|[\ue000-\uf8ff]", local + remote):
+        return False
+    text = normalized(re.sub(r"\n<!-- 定位：[^\n]* -->\s*\Z", "", local))
+    return len(text) > len(compact(meta["名称"])) + 60 and text.endswith(("。", "）", ")"))
+
+
+def scan(archive, *, verified=False):
     paths = defaultdict(set)
     for path, meta in versions():
         for field in ("来源", "官网链接", "数据库链接"):
@@ -75,12 +91,17 @@ def scan(archive):
                 paths[key].add(path)
     for key, title, day, body in records(archive):
         if len(paths[key]) != 1:
-            yield key, "编号待定位", "", title
+            if not verified:
+                yield key, "编号待定位", "", title
             continue
         path, = paths[key]
         meta, local = read_version(path)
         state = "已有官方原文" if is_official(meta) else compare(meta, local, title, day, body)
-        yield key, state, meta["版本编号"], str(path)
+        if verified:
+            if state in MATCHES and comparable(meta, local, title, day, body):
+                yield key, state, meta["版本编号"], sha256(path.read_bytes()).hexdigest()
+        else:
+            yield key, state, meta["版本编号"], str(path)
 
 
 if __name__ == "__main__":
@@ -88,9 +109,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--tasks", action="store_true", help="只输出任务池所需的三列数据")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verified", action="store_true", help="生成同日同题全文一致凭据")
+    mode.add_argument("--tasks", action="store_true", help="只输出任务池所需的三列数据")
     args = parser.parse_args()
-    rows = sorted(scan(args.archive))
+    rows = sorted(scan(args.archive, verified=args.verified))
     with args.output.open("x") as out:
         if args.tasks:
             print("索引号", "结果", "版本编号", sep="\t", file=out)
@@ -98,7 +121,7 @@ if __name__ == "__main__":
                 if state != "已有官方原文":
                     print(key, state, vid or "-", sep="\t", file=out)
         else:
-            print("索引号", "结果", "版本编号", "路径或未定位题名", sep="\t", file=out)
+            print("索引号", "结果", "版本编号", "馆藏文件摘要" if args.verified else "路径或未定位题名", sep="\t", file=out)
             for row in rows:
                 print(*row, sep="\t", file=out)
     print(Counter(row[1] for row in rows))

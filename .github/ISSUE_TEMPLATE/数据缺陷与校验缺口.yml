@@ -1,0 +1,37 @@
+name: 数据缺陷与校验缺口
+description: 报告重复文献、校验脚本漏洞、书目映射错误等影响数据质量的系统性问题
+labels: ["数据缺陷"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        用于报告成批或系统性的数据质量问题（重复文档、查重绕过、映射断裂、脚本校验缺口等）。单条文字纠错请用「纠错反馈」模板；多版本官方来源核验等协作事项在[社区任务看板](https://github.com/orgs/lean-cn-law/projects/2/views/3)或协作帖中认领。
+  - type: textarea
+    id: phenomenon
+    attributes:
+      label: 现象
+      description: 问题描述，附涉及脚本、字段或文献清单；引用代码行请写明脚本与行号
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 影响
+      description: 对语料、编号、下游引用或校验流程的实际与潜在影响，附已发生的实例
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: 建议
+      description: 修复思路、需要改动的脚本或数据范围、注意事项（如先合数据后收紧校验的顺序依赖）
+    validations:
+      required: false
+  - type: checkboxes
+    id: acceptance
+    attributes:
+      label: 验收
+      description: "修复完成后应满足的条件，可勾选达成项"
+      options:
+        - label: "python3 scripts/check.py 通过"
+        - label: "python3 -m unittest discover -s scripts 全部通过"
