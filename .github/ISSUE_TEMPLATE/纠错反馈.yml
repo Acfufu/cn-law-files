@@ -1,0 +1,48 @@
+name: 纠错反馈
+description: 报告已收录版本的文字偏差、错链、元数据错误或来源问题
+labels: ["版本纠错"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈纠错。填写前请先检索[已有 issue](https://github.com/lean-cn-law/cn-law-files/issues?q=is%3Aissue) 和[开放 PR](https://github.com/lean-cn-law/cn-law-files/pulls)，避免重复。纠错随时可提，无需认领任务。只纠正收录偏差，保留原始文件中的表述；实际修法请新增版本，不在此报告。
+  - type: input
+    id: version
+    attributes:
+      label: 版本编号或路径
+      description: 形如 `广州市统计管理条例@2015-12-03`，或直接粘贴 `corpus/` 下的正文路径
+    validations:
+      required: true
+  - type: textarea
+    id: location
+    attributes:
+      label: 原文位置
+      description: 条号、段落、表格或附件名，如「第 12 条第 2 款」「附表 1 第 3 行」
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 改动前后文字
+      description: |
+        现文：
+        > ……
+
+        应为：
+        > ……
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 同版来源
+      description: 支持所报改动的同版官方全文链接（国家法律法规数据库、制定机关官网等），附获取日期。查不到同版时写明查过的来源，版本将保留待核验。
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已确认该版本与所引来源为同一版本（题注日期、制定机关相符）
+        - label: 本次只纠正收录偏差，不涉及实际修法内容

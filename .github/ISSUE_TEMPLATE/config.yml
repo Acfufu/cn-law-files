@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 社区协作与任务认领
+    url: https://github.com/orgs/lean-cn-law/projects/2/views/3
+    about: 按文献组织的收录、校对与核验任务，请到看板认领或在协作帖留言
+  - name: 共建操作指南
+    url: https://github.com/lean-cn-law/cn-law-files/blob/main/CONTRIBUTING.md
+    about: 自助选题、Fork 贡献与 PR 流程，开始前请先阅读
