@@ -17,6 +17,10 @@ class Decide(unittest.TestCase):
     def test_tool_title_prefix(self):
         self.assertEqual(decide("automerge:拒绝加密 zip", ["scripts/automerge.py"]),
                          ["工具脚本", "需人工复核"])
+        self.assertEqual(decide("label.py: PR 按路径与标题自动打标", []),
+                         ["工具脚本"])
+        self.assertEqual(decide("board.py: sync 卡片", []),
+                         ["工具脚本"])
         self.assertEqual(decide("数据批次直述标题", ["scripts/check.py"]),
                          ["工具脚本", "需人工复核"])
 
