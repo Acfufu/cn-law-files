@@ -25,6 +25,14 @@ class RegulationImport(unittest.TestCase):
                 check_regulation(self.meta, "# 甲\n\n" + text, {})
         check_regulation(self.meta, "# 甲\n\n第一条 本办法自公布之日起施行。", {})
 
+    def test_corrupted_official_text(self):
+        official = dict(self.meta, 获取方式="官方原文", 校对状态="机器校验")
+        for text in ("每亩０?郾６元", "照片4€?寸", "操作?嗽本", "职责：??（一）"):
+            with self.assertRaises(ValueError):
+                check_regulation(official, "# 甲\n\n第一条 " + text, {})
+        check_regulation(official, "# 甲\n\n第一条 https://example.gov.cn/?a=1", {})
+        check_regulation(self.meta, "# 甲\n\n第一条 ０?郾６元", {})
+
     def test_repeated_articles_across_titles(self):
         seen = {}
         text = "为了" + "规范相关工作。" * 50 + "\n第二条 自发布之日起施行。"

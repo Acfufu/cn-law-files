@@ -39,6 +39,9 @@ def check_regulation(m, body, seen):
     vid = m["版本编号"]
     require(not re.search(r"【关闭窗口】|StartFragment|EndFragment|用来校验该浏览器是否支持HTML5|�", text),
             f"{vid} 含网页残片或损坏字符")
+    if m["获取方式"] == "官方原文":
+        require(not re.search(r"\?{2,}|\d\?郾?\d|€\?|[一-龥]\?[一-龥]", text),
+                f"{vid} 疑似转码损坏，请查同版原文")
     require(not (len(text) < 300 and "第一条" not in text and
                  re.search(r"点击下载|附件下载|\.(?:docx?|pdf|zip)$", text, re.I)),
             f"{vid} 疑似只有下载提示")
