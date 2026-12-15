@@ -88,10 +88,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--tasks", action="store_true", help="只输出任务池所需的三列数据")
     args = parser.parse_args()
     rows = sorted(scan(args.archive))
     with args.output.open("x") as out:
-        print("索引号", "结果", "版本编号", "路径或未定位题名", sep="\t", file=out)
-        for row in rows:
-            print(*row, sep="\t", file=out)
+        if args.tasks:
+            print("索引号", "结果", "版本编号", sep="\t", file=out)
+            for key, state, vid, _ in rows:
+                if state != "已有官方原文":
+                    print(key, state, vid or "-", sep="\t", file=out)
+        else:
+            print("索引号", "结果", "版本编号", "路径或未定位题名", sep="\t", file=out)
+            for row in rows:
+                print(*row, sep="\t", file=out)
     print(Counter(row[1] for row in rows))

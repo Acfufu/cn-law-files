@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import quote, urlsplit
 
 from progress import build
+from reviews import evidence
 from versions import read_version, registry, require
 
 METHODS = {"官方原文", "文本提取", "OCR", "人工录入", "上游整理"}
@@ -48,6 +49,7 @@ def document(path):
 
 
 def main():
+    list(evidence())
     docs = {}
     for path in sorted(Path("corpus").rglob("*.md")):
         if path.name == "README.md" or path == Path("corpus/INDEX.md"):

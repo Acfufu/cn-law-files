@@ -67,7 +67,7 @@ def snapshot():
         states.update(kinds)
         for item in project["items"]["nodes"]:
             title = (item["content"] or {}).get("title", "")
-            match = re.match(r"^([BLV][0-9]+) ", title)
+            match = re.match(r"^([BLVD][0-9]+) ", title)
             if match:
                 key = match[1]
                 if key in items:
@@ -130,11 +130,16 @@ def sync(books):
     base = published_base() if any(k.startswith("L") for k in books) else None
     lines = []
     for key, b in books.items():
-        if key.startswith("V"):
+        if "任务类型" in b:
+            title = f"{key} {b['任务类型']} · {b['类别']}"
+            body = (f"运行 `python3 scripts/community.py {key}` 获取一条记录。{b['任务']}"
+                    f"用完整任务号提交 Fork PR。\n\n[社区指南]({BASE}CONTRIBUTING.md#交叉核验与差异处理)")
+        elif key.startswith("V"):
             title = f"{key} 补全官方原文 · {b['类别']}"
             body = (f"运行 `python3 scripts/community.py {key}` 获取一份尚缺官方原文的版本。"
                     "直接采用同版官网全文，检查版本、首末条和附件，保留来源。无法确定同版时保留原稿。"
                     f"不同版本可并行，用完整任务号提交 Fork PR。\n\n[社区指南]({BASE}CONTRIBUTING.md#社区自助流程)")
+        if "剩余" in b:
             if key in items:
                 draft = items[key]["draft"]
                 if draft["title"] != title or draft["body"] != body:
@@ -165,31 +170,66 @@ def sync(books):
     lines = []
     for key, b in books.items():
         row = items[key]
-        kind = KINDS[key[0]]
+        kind = b.get("任务类型") or KINDS[key[0]]
         if row.get("任务类型") != kind:
             lines.append(change(row, fields, states, "任务类型", kind))
-        if key.startswith("V") and row.get("进度") != b["进度"]:
-            lines.append(change(row, fields, states, "进度", b["进度"]))
-        if key.startswith("V") and not row.get("认领人"):
-            status = "待领取" if b["剩余"] else "已完成"
-            if row.get("Status") != status:
-                lines.append(change(row, fields, states, "Status", status))
-            continue
-        if not row.get("认领人") and (not row.get("Status") or
-                (b.get("类型") == "待检查" and row.get("Status") == "待领取")):
-            state = "有阻塞" if b.get("类型") == "待检查" else "待领取"
-            lines.append(change(row, fields, states, "Status", state))
+        lines.extend(progress_changes(row, b, fields, states))
     batch(lines)
+
+
+def progress_changes(row, data, fields, states):
+    """Preserve claims, manual blocks, notes and work-in-progress figures."""
+    active = row.get("Status") == "处理中"
+    if data.get("进度") and row.get("进度") != data["进度"] and not active:
+        yield change(row, fields, states, "进度", data["进度"])
+    if row.get("认领人") or row.get("Status") not in (None, "待领取", "已完成"):
+        return
+    if data.get("类型") == "待检查":
+        status = "有阻塞"
+    elif "剩余" in data:
+        status = "待领取" if data["剩余"] else "已完成"
+    elif "进度" in data:
+        status = "已完成" if complete(data["进度"]) else "待领取"
+    elif not row.get("Status"):
+        status = "待领取"
+    else:
+        return
+    if row.get("Status") != status:
+        yield change(row, fields, states, "Status", status)
+
+
+def all_tasks():
+    from collections import Counter
+    from opportunities import versions
+    from reviews import review_pools
+    books = inventory()
+    laws = inventory(True)
+    methods = {}
+    actual = set()
+    pending = Counter()
+    for path, meta in versions():
+        methods[str(path)] = meta["获取方式"]
+        actual.add(meta["版本编号"])
+        if meta["获取方式"] != "官方原文":
+            pending[meta["类别"]] += 1
+    for book in books.values():
+        entries = book["条目"]
+        linked = [methods[e["路径"]] for e in entries if e["路径"]]
+        book["进度"] = (f"{len(linked)}/{len(entries)} · 官方 {linked.count('官方原文')} · OCR {linked.count('OCR')}"
+                      if entries else "待检查" if book["类型"] == "待检查" else "待拆目")
+    for key, value in law_progress(laws, actual).items():
+        laws[key]["进度"] = value
+    return {**books, **laws, **official_pools(pending), **review_pools()}
 
 
 def pr_tasks(pulls):
     """Include drafts and fork stacks. Verification claims cover just one version."""
     busy = set()
     for pr in pulls:
-        match = re.match(r"^(?:work|community)/([BL][0-9]{3,}|V[0-9]{3,}-[0-9a-f]{16})(?:/|$)", pr["head"]["ref"])
+        match = re.match(r"^(?:work|community)/([BL][0-9]{3,}|[VD][0-9]{3,}-[0-9a-f]{16})(?:/|$)", pr["head"]["ref"])
         if match:
             busy.add(match[1])
-        title = re.match(r"^\[?([BL][0-9]{3,}|V[0-9]{3,}-[0-9a-f]{16})(?=[\s/\]]|$)", pr["title"])
+        title = re.match(r"^\[?([BL][0-9]{3,}|[VD][0-9]{3,}-[0-9a-f]{16})(?=[\s/\]]|$)", pr["title"])
         if title:
             busy.add(title[1])
     return busy
@@ -220,19 +260,21 @@ def claim(key, login, fields, states, items):
     print(key, login, branch)
 
 
-def official_pools():
+def official_pools(pending=None):
     from collections import Counter
     from opportunities import POOLS, versions
     from versions import is_official
-    pending = Counter(m["类别"] for _, m in versions() if not is_official(m))
+    if pending is None:
+        pending = Counter(m["类别"] for _, m in versions() if not is_official(m))
     return {key: {"类别": name, "剩余": pending[name], "进度": f"待补官方原文 {pending[name]} 版"}
             for key, name in POOLS.items() if pending[name] or (Path("corpus") / name).is_dir()}
 
 
-def law_progress(books):
+def law_progress(books, actual=None):
     from progress import counts
     from versions import ROOT, read_version
-    actual = {read_version(p)[0]["版本编号"] for p in ROOT.rglob("versions/*.md")}
+    if actual is None:
+        actual = {read_version(p)[0]["版本编号"] for p in ROOT.rglob("versions/*.md")}
     result = {}
     for key, task in books.items():
         _, (n, total), (a, amendments) = counts([task], actual)
@@ -253,12 +295,25 @@ def main():
     parser.add_argument("--prs")
     parser.add_argument("--note")
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--all", action="store_true", help="同步原件、历史、原文、交叉核验与差异处理")
     mode.add_argument("--laws", action="store_true", help="历史补收任务")
-    mode.add_argument("--official", "--verify", action="store_true", help="同步或查看官方原文补全任务")
+    mode.add_argument("--reviews", "--verify", action="store_true", help="同步或查看交叉核验和差异处理")
+    mode.add_argument("--official", action="store_true", help="同步或查看官方原文补全任务")
     args = parser.parse_args()
-    if args.official and args.action not in ("list", "sync"):
+    if args.all:
+        if args.action != "sync":
+            parser.error("--all 仅供 sync 使用")
+        sync(all_tasks())
+        return
+    if args.reviews:
+        from reviews import review_pools
+        if args.action not in ("list", "sync"):
+            parser.error("按记录领取，请用 community.py --kind verify 或 diff")
+        books = review_pools()
+    elif args.official and args.action not in ("list", "sync"):
         parser.error("官方原文按版本领取，请用 community.py --kind official")
-    books = official_pools() if args.official else inventory(args.laws)
+    else:
+        books = official_pools() if args.official else inventory(args.laws)
     if args.action == "sync":
         sync(books)
         if args.laws:

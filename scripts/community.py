@@ -1,4 +1,4 @@
-"""Find one public official source, history or conversion task without Projects credentials."""
+"""Find an available community task without Projects credentials."""
 import argparse
 import json
 import os
@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 from board import REPO, pr_tasks
 from opportunities import POOLS, history, official_task, versions
 from progress import catalog, targets
+import reviews
 
 PROJECT = "orgs/lean-cn-law/projectsV2/2"
 
@@ -38,7 +39,7 @@ def available():
     for card in pages(f"{PROJECT}/items?fields={ids}&per_page=100"):
         title = (card.get("content") or {}).get("title", "")
         key = title.split(" ", 1)[0]
-        if card.get("archived_at") or not re.fullmatch(r"[BLV][0-9]{3,}", key):
+        if card.get("archived_at") or not re.fullmatch(r"[BLVD][0-9]{3,}", key):
             continue
         values = {f["name"]: f["value"] or {} for f in card["fields"]}
         if (values.get("Status", {}).get("name", {}).get("raw") == "待领取"
@@ -92,16 +93,29 @@ def source_task(keys, busy, requested=None):
 
 
 def choose(keys, busy, requested=None, kind=None):
-    kinds = {"official": "V", "history": "L", "convert": "B", "verify": "V"}
-    order = [kinds[kind]] if kind else ["V", "L", "B"]
+    kinds = {"official": "V", "history": "L", "convert": "B", "verify": "check", "diff": "D"}
+    # Keep historical gaps first, then rotate so a large pool cannot starve the rest.
+    order = ["L", "V", "B"]
+    if any(key in reviews.POOLS for key in keys):
+        order = ["L", *random.sample(["D", "check", "V", "B"], 4)]
+    if kind:
+        order = [kinds[kind]]
     if requested:
         keys = [k for k in keys if k == requested.split("-", 1)[0]]
     random.shuffle(keys)
+
+    def group(key):
+        return "check" if key == "V101" else key[0]
+
     for prefix in order:
-        free = [k for k in keys if k.startswith(prefix) and k not in busy]
+        free = [k for k in keys if group(k) == prefix and k not in busy]
         if not free:
             continue
-        if prefix == "B":
+        if prefix in ("check", "D"):
+            options = [item for item in reviews.pending(free) if item["任务号"] not in busy
+                       and (not requested or "-" not in requested or requested == item["任务号"])]
+            task = random.choice(options) if options else None
+        elif prefix == "B":
             task = next(tasks(free, busy), None)
         elif prefix == "L":
             actual = {m["版本编号"] for _, m in versions()}
@@ -116,9 +130,9 @@ def choose(keys, busy, requested=None, kind=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", nargs="?", help="指定看板卡片或复查完整任务号")
-    parser.add_argument("--kind", choices=("official", "history", "verify", "convert"))
+    parser.add_argument("--kind", choices=("official", "history", "verify", "diff", "convert"))
     args = parser.parse_args()
-    if args.task and not re.fullmatch(r"[BL]\d{3,}|V\d{3,}(?:-[a-f0-9]{16})?", args.task):
+    if args.task and not re.fullmatch(r"[BL]\d{3,}|[VD]\d{3,}(?:-[a-f0-9]{16})?", args.task):
         parser.error("任务号格式无效")
     try:
         keys = list(available())
