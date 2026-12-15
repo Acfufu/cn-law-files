@@ -95,6 +95,15 @@ class Fixture(unittest.TestCase):
             self.assertEqual(locate.locate_article(self.rows, "不存在的法规"),
                              {"status": "not_found", "query": "不存在的法规"})
 
+    def test_resolve_lookup_false_never_scans_corpus(self):
+        def explode(name, category=None):
+            raise AssertionError("lookup=False 不应扫描全库 metadata")
+
+        with patch.object(versions, "lookup", explode):
+            self.assertEqual(locate.resolve("不存在的法规", self.rows, lookup=False), [])
+            self.assertEqual([pair[0] for pair in locate.resolve("示例规定", self.rows, lookup=False)],
+                             ["CN-FL-B", "CN-SFJS-A"])
+
     def test_lookup_fallback_finds_pool_doc(self):
         with patch.object(versions, "lookup",
                           lambda name, category=None: [("CN-SFJS-A", "最高人民法院", Path("m.yaml"))]):
@@ -137,6 +146,16 @@ class Fixture(unittest.TestCase):
         self.assertEqual(locate.parse_number("第十七条之一"), (17, 1))
         with self.assertRaises(ValueError):
             locate.parse_number("第三条第二款")
+
+    def test_unit_by_number_and_body(self):
+        row = self.rows[0]
+        self.assertEqual(locate.unit_by_number(row, 3)["label"], "第三条")
+        self.assertIsNone(locate.unit_by_number(self.rows[2], 3))
+        row["units"].append({"kind": "article", "label": "第三条之二", "number": 3, "sub": 2,
+                             "line_start": 5, "line_end": 5, "chars": 9, "text_sha256": "x"})
+        self.assertEqual(locate.unit_by_number(row, 3)["label"], "第三条")
+        self.assertEqual(locate.unit_by_number(row, 3, 2)["label"], "第三条之二")
+        self.assertEqual(locate.unit_body(row, locate.unit_by_number(row, 1)), "第一条 甲。")
 
 
 if __name__ == "__main__":

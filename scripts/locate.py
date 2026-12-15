@@ -84,15 +84,18 @@ def search(db, keyword, limit=20):
     return results
 
 
-def resolve(name, rows=None):
-    """题名消歧：先用池内现名/历史版本名与文号精确匹配；未命中再走 versions.lookup 全库规则。"""
+def resolve(name, rows=None, lookup=True):
+    """题名消歧：先用池内现名/历史版本名与文号精确匹配；未命中再走 versions.lookup 全库规则。
+
+    `lookup=False` 只查池内，用于评测时避免重复扫描全库 metadata。
+    """
     if rows is None:
         rows = load_rows()
     target = versions.title_key(name)
     candidates = {(row["doc_id"], row["authority"]) for row in rows
                   if versions.title_key(row["title"]) == target
                   or (row["document_number"] and row["document_number"] == name)}
-    if candidates:
+    if candidates or not lookup:
         return sorted(candidates)
     candidates = {(doc_id, authority) for doc_id, authority, _ in versions.lookup(name)}
     return sorted(candidates)
@@ -109,6 +112,18 @@ def parse_number(value):
     number = cn_number(match.group(1))
     sub = cn_number(match.group(2)) if match.group(2) else None
     return number, sub
+
+
+def unit_by_number(row, number, sub=None):
+    for unit in row["units"]:
+        if unit.get("number") == number and (sub is None or unit.get("sub") == sub):
+            return unit
+    return None
+
+
+def unit_body(row, unit):
+    lines = Path(row["source_file"]).read_text().split("\n")
+    return "\n".join(lines[unit["line_start"] - 1:unit["line_end"]])
 
 
 def doc_versions(rows, doc_id):
@@ -148,20 +163,16 @@ def locate_article(rows, name, number=None, doc=None, version=None):
                 "version_id": row["version_id"], "provenance": provenance(row),
                 "units": units}
     wanted_number, wanted_sub = parse_number(number)
-    match = next((unit for unit in row["units"]
-                  if unit.get("number") == wanted_number
-                  and (wanted_sub is None or unit.get("sub") == wanted_sub)), None)
+    match = unit_by_number(row, wanted_number, wanted_sub)
     if match is None:
         others = [other["version_id"] for other in doc_versions(rows, doc_id)
                   if any(unit.get("number") == wanted_number for unit in other["units"])]
         return {"status": "not_found", "query": name, "number": number,
                 "version_id": row["version_id"], "other_versions_with_number": others}
-    lines = Path(row["source_file"]).read_text().split("\n")
-    body = "\n".join(lines[match["line_start"] - 1:match["line_end"]])
     return {"status": "ok", "query": name, "doc_id": doc_id, "authority": authority,
             "version_id": row["version_id"], "provenance": provenance(row),
             "label": match["label"], "line_start": match["line_start"], "line_end": match["line_end"],
-            "chars": match["chars"], "text_sha256": match["text_sha256"], "body": body}
+            "chars": match["chars"], "text_sha256": match["text_sha256"], "body": unit_body(row, match)}
 
 
 def provenance(row):
