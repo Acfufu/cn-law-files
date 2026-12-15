@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2026-08-19](versions/2026-08-19.md) | 上游标注日期 | 庆阳市城市生活垃圾分类管理办法 | — | 待核验 | [官网线索](<https://www.zgqingyang.gov.cn/gk/zfxxgk/zc/gz/content_60227>) |
+| [2026-08-19](versions/2026-08-19.md) | 修正日期 | 庆阳市城市生活垃圾分类管理办法 | — | 机器校验 | [官方原文](<https://www.zgqingyang.gov.cn/gk/zfxxgk/zc/gz/content_60227>) |
