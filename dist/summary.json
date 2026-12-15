@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "artifact": "dist/article_index.jsonl",
+  "pool_gate": {
+    "method": "官方原文",
+    "verification": [
+      "机器校验",
+      "人工校对",
+      "复核完成"
+    ]
+  },
+  "corpus": {
+    "docs": 23034,
+    "versions": 32373,
+    "by_method": {
+      "文本提取": 31004,
+      "官方原文": 871,
+      "上游整理": 498
+    },
+    "by_verification": {
+      "待核验": 31502,
+      "机器校验": 871
+    }
+  },
+  "pool": {
+    "docs": 815,
+    "versions": 871,
+    "by_category": {
+      "宪法": {
+        "docs": 4,
+        "versions": 13
+      },
+      "法律": {
+        "docs": 305,
+        "versions": 339
+      },
+      "行政法规": {
+        "docs": 1,
+        "versions": 1
+      },
+      "监察法规": {
+        "docs": 2,
+        "versions": 3
+      },
+      "地方性法规": {
+        "docs": 4,
+        "versions": 4
+      },
+      "司法解释": {
+        "docs": 356,
+        "versions": 368
+      },
+      "部门规章": {
+        "docs": 6,
+        "versions": 6
+      },
+      "规范性文件": {
+        "docs": 137,
+        "versions": 137
+      }
+    },
+    "layers": {
+      "article": {
+        "versions": 633,
+        "units": 37515
+      },
+      "enumerated": {
+        "versions": 179,
+        "units": 1223
+      },
+      "unnumbered": {
+        "versions": 59,
+        "units": 59
+      }
+    },
+    "units": 38797,
+    "duplicate_labels": {
+      "versions": 11,
+      "extra_units": 1951
+    }
+  },
+  "main_overlap": {
+    "snapshot": "dist/main_manifest.snapshot.json",
+    "snapshot_sha256": "a2a77c74af428d427c5b4ab6efd63640b3736e860b6acbaef7d8846ee231ce65",
+    "corpora": 132,
+    "exact_title": {
+      "docs": 38,
+      "versions": 47
+    },
+    "normalized_title": {
+      "docs": 39,
+      "versions": 48
+    },
+    "unmatched_docs": {
+      "exact": 777,
+      "normalized": 776
+    }
+  }
+}
