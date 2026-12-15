@@ -16,7 +16,8 @@
 | --- | --- | --- |
 | B 只拆目 | `python3 scripts/community.py --kind catalog` | 首批按原件顺序记录目录和页码或定位。没有可拆目的原件时停止。 |
 | V101 交叉核验 | `python3 scripts/community.py --kind verify` | 从已比对的记录选一项，核对同版及完整性并回填依据。 |
-| D 差异处理 | `python3 scripts/community.py --kind diff` | 领取历史索引、上游文本或原件异文中的一条疑点。 |
+| D004–D006 目录缺口 | `python3 scripts/community.py --kind gap` | 按篇核对和补收，回填同版书目。 |
+| D001–D003 差异处理 | `python3 scripts/community.py --kind diff` | 领取历史索引、上游文本或原件异文中的一条疑点。 |
 | V001 等官方原文补全 | `python3 scripts/community.py --kind official` | 从已收录且获取方式不是“官方原文”的版本中选一份。按[补全流程](#补全官方原文)直接提取同版官网全文，保留版本编号和原出处。 |
 | L 历史补收 | `python3 scripts/community.py --kind history` | 按优先级查公开 `registry/` 中缺失的全文、修正案或决议。用版本编号核对日期和正式名称，查同版官方全文，按[版本规范](corpus/README.md)新增独立文件。 |
 | B 原件转换 | `python3 scripts/community.py --kind convert` | 只下载对应原件并核对 SHA-256。未拆目的书先整理目录及页码或定位，未匹配的路径填 `null`。已有目录则选一条缺口，先复用同版正文，再查官方全文。 |
@@ -25,13 +26,17 @@
 
 ### 交叉核验与差异处理
 
-V101 是 [lawtext 比对结果](history/lawtext比对.tsv)中的一致项。D001 来自[历史索引疑点](history/README.md)，D002 来自 lawtext 未定位、日期、排版或文字差异，D003 来自[原件文字差异](history/原件比对例外.tsv)。任务按记录拆分，可能涉及同一个版本，各池数量不能相加当作文献缺口。可以指定任务池，如 `python3 scripts/community.py D001`。
+D004 查同名或疑似异写，D005 查未命中同名的正文，D006 查日期不完整的条目。按题名和完整日期合并引用，日期不全时按原件定位分派。核对每处引用的机关、文号和版本后再关联，必要时保留原题名。更新对应 `book.json` 和目录即可，**不用另填核对记录**。合入后按实际缺口更新任务。整书被占用时暂停派发涉及该书的单篇任务，已有单篇 PR 时也跳过对应整书。看板显示总缺口，实际可领取数受在途任务影响。
+
+以下核对记录流程适用于 V101 和 D001–D003。
+
+V101 是 [lawtext 比对结果](history/lawtext比对.tsv)中尚无有效凭据的一致项。D001 来自[历史索引疑点](history/README.md)，D002 来自 lawtext 未定位、日期、排版或文字差异，D003 来自[原件文字差异](history/原件比对例外.tsv)。任务按记录拆分，可能涉及同一个版本，各池数量不能相加当作文献缺口。可以指定任务池，如 `python3 scripts/community.py D001`。
 
 1. 依照返回的路径、编号和[比对方法](history/交叉核对.md)定位同版资料。优先复用本地快照或原包。核对题名、制定机关、版本依据、首末条和附件，逐处查清异文。只有索引号时从来源清单查起。
 2. 确认错误时修正正文或映射。确属来源异文的保留原文，说明各自出处。未查清的疑点不结项。交叉核验结果单独记录，不据此把获取方式改为官方原文。
 3. 在脚本返回的「记录」路径新建 JSON。原样复制「任务号」和「核对对象」，另填「依据」（来源网址、固定提交或原件摘要）、「定位」（条款、档内路径等）和「结论」（核验范围、异文及处理结果）。五项均为非空字符串。提交记录后按下方流程发 PR，合入主干后该任务号退出候选。其他记录仍可领取。
 
-更新上游比对清单时用 `python3 scripts/crosscheck.py --tasks laws.tar.gz 新表.tsv`，对照固定快照和旧表，确认差异后更新 `history/lawtext比对.tsv`。自动跳过已有官方原文的版本。
+更新上游比对清单时用 `python3 scripts/crosscheck.py --tasks laws.tar.gz 新表.tsv`，对照固定快照和旧表，确认差异后更新 `history/lawtext比对.tsv`。自动跳过已有官方原文的版本。用同一快照加 `--verified` 代替 `--tasks`，复算 [lawtext 一致凭据](history/lawtext一致凭据.tsv)。馆藏文件摘要改变时自动重新开放核对。
 
 ### 批量核对馆藏
 

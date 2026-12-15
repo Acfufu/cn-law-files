@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2008-09-18](versions/2008-09-18.md) | 文件名日期 | 中华人民共和国劳动合同法实施条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f40927caf049c>) |
+| [2008-09-18](versions/2008-09-18.md) | 公布日期 | 中华人民共和国劳动合同法实施条例 | — | 机器校验 | [官方原文](<https://www.gov.cn/gongbao/content/2008/content_1107604.htm>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f40927caf049c>) |
