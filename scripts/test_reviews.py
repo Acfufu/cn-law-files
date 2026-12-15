@@ -90,3 +90,29 @@ class ReviewTasks(unittest.TestCase):
                 self.assertEqual(list(reviews.candidates(["V101"])), [])
                 path.write_bytes(b"changed")
                 self.assertEqual(len(list(reviews.candidates(["V101"]))), 1)
+
+    def test_confirmed_edition_stays_open_until_linked(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            catalog, hints = root / "catalog", root / "hints"
+            catalog.write_text("header\nid\t2000-01-01\t公布日期\t甲\t机器校验\tpath\n")
+            hints.write_text("header\n")
+            folder = root / "B001"
+            folder.mkdir()
+            proof = dict(题名="甲", 日期="2001-01-01", 来源="https://www.gov.cn/example", 说明="第2号令")
+            entry = dict(名称="甲", 版本="2001-01-01", 路径=None, 定位="页", 缺版依据=proof)
+
+            def pools():
+                (folder / "book.json").write_text(json.dumps(dict(书号="B001", 类型="待整理", 条目=[entry])))
+                return [p for p, _, _ in reviews.gap_candidates(root, catalog, hints)]
+
+            self.assertEqual(pools(), ["D005"])
+            for field in proof:
+                original = proof[field]
+                proof[field] = ""
+                self.assertEqual(pools(), ["D004"])
+                proof[field] = original
+            catalog.write_text(catalog.read_text() + "id\t2001-01-01\t公布日期\t甲\t机器校验\tnew\n")
+            self.assertEqual(pools(), ["D004"])
+            entry["路径"] = "new"
+            self.assertEqual(pools(), [])

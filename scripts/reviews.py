@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 import hashlib
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 import re
 
 from history import FLK
@@ -70,8 +71,19 @@ def gap_candidates(root=Path("collections"), catalog=Path("history/馆藏版本.
             ref = {"书号": data["书号"], "书目": str(path), "定位": entry["定位"]}
             if entry.get("表列来源"):
                 ref["表列来源"] = entry["表列来源"]
+            proof = entry.get("缺版依据")
+            if (isinstance(proof, dict) and proof.get("题名") == title and proof.get("日期") == day
+                    and isinstance(proof.get("说明"), str) and proof["说明"].strip()
+                    and isinstance(proof.get("来源"), str)):
+                source = urlsplit(proof["来源"])
+                if source.scheme in ("https", "http") and (source.hostname or "").endswith(".gov.cn"):
+                    ref["缺版依据"] = proof
             item["引用"].append(ref)
     for (pool, key), item in groups.items():
+        # A confirmed missing edition still needs a text. Recheck once that date appears.
+        if (pool == "D004" and item.get("同名日期") and item["版本"] not in item["同名日期"]
+                and not item.get("异写线索") and all("缺版依据" in ref for ref in item["引用"])):
+            pool = "D005"
         yield pool, key, item
 
 
