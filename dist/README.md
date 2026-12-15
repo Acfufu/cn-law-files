@@ -4,8 +4,9 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| `article_index.jsonl` | 官方原文池 11106 版 / 378,929 个单元，每行一版；原文不随行存储，按 `source_file` + `line_start`–`line_end` 行号切取（1 起始、闭区间），`text_sha256` = `sha256("\n".join(lines[line_start-1:line_end]))` |
-| `summary.json` | 池口径计数、分层与重复条号、主仓快照去重 |
+| `article_index.jsonl` | 详表层 1419 版 / 54,302 个单元，每行一版；原文不随行存储，按 `source_file` + `line_start`–`line_end` 行号切取（1 起始、闭区间），`text_sha256` = `sha256("\n".join(lines[line_start-1:line_end]))` |
+| `version_lock.jsonl` | 池内全部 11,106 版逐版一行（`source_sha256`/`bytes`/`lines`/`layer`/`unit_count`/`tier`），不含条级地址 |
+| `summary.json` | 池口径计数、分层与重复条号、类别分级、主仓快照去重 |
 | `manifest.fragment.json` | 试点条目片段（主仓 manifest 字段） |
 | `id_map.json` | 试点 ASCII id ↔ 文献编号 |
 | `integrity.json` | 源文件摘要、生成物摘要、主仓快照 SHA |
@@ -13,5 +14,6 @@
 | `main_manifest.snapshot.json` | 主仓 `corpus/manifest.json` 快照（commit `00617423680fa278882e2138b1cf29118e70a9a8`，2026-12-15 取） |
 
 池门槛：`获取方式 == 官方原文` 且 `校对状态 ∈ 机器校验、人工校对、复核完成`。
+类别分级：仅 宪法、法律、行政法规、监察法规、司法解释、规范性文件、地方性法规 进 `article_index.jsonl` 详表，其余类别只进 `version_lock.jsonl`（`--tier full` 可对照全量体积，不落盘）。
 
 分层：行首 `第X条`（含 `### 第X条`、`之X`）→ `enumerated`（行首 `一、`）→ `unnumbered`（整篇一个单元，自来源行之后起）。正文折行以 `第X条` 开头的伪标题会切成新单元，重复 label 计数见 `summary.json`。

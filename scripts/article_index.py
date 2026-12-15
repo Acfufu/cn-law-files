@@ -15,6 +15,8 @@ SNAPSHOT_SHA256 = "a2a77c74af428d427c5b4ab6efd63640b3736e860b6acbaef7d8846ee231c
 SNAPSHOT_DATE = "2026-12-15"
 POOL_METHOD = "官方原文"
 POOL_VERIFIED = ("机器校验", "人工校对", "复核完成")
+# 池内类别分级：未列出的类别只进版本级 lock，避免批量导入的规章把条级地址一次性带进生成物
+TIER_DETAIL = ("宪法", "法律", "行政法规", "监察法规", "司法解释", "规范性文件", "地方性法规")
 PILOT_VERSION = "CN-SFJS-最高人民法院关于适用行政诉讼起诉期限若干问题的解释@2026-04-30"
 PILOT_ID = "admin_litigation_filing_period_interp"
 PILOT_ENTRY = {
@@ -110,14 +112,21 @@ def in_pool(meta):
     return meta["获取方式"] == POOL_METHOD and meta["校对状态"] in POOL_VERIFIED
 
 
-def rows(docs):
-    result = []
+def rows(docs, full=False):
+    return build_rows(docs, full)[0]
+
+
+def build_rows(docs, full=False):
+    """返回 (详表行, lock 行)：详表行带条级单元，lock 行覆盖池内全部版本。"""
+    index_rows, lock_rows = [], []
     for path, meta in docs.items():
         if not in_pool(meta):
             continue
         raw = Path(path).read_bytes()
-        layer, units = slice_units(raw.decode("utf-8"))
-        result.append({
+        text = raw.decode("utf-8")
+        layer, units = slice_units(text)
+        tier = "detail" if full or meta["类别"] in TIER_DETAIL else "lock"
+        common = {
             "doc_id": meta["文献编号"],
             "version_id": meta["版本编号"],
             "title": meta["名称"],
@@ -131,41 +140,57 @@ def rows(docs):
             "source_file": path,
             "source_sha256": sha256(raw),
             "layer": layer,
-            "units": units,
-        })
-    return sorted(result, key=lambda row: row["version_id"])
+        }
+        if tier == "detail":
+            index_rows.append({**common, "units": units})
+        lock_rows.append({**common, "bytes": len(raw),
+                          "lines": len(text.splitlines()),
+                          "unit_count": len(units), "tier": tier})
+    key = lambda row: row["version_id"]
+    return sorted(index_rows, key=key), sorted(lock_rows, key=key)
 
 
-def summarize(docs, pool_rows, snapshot):
+def summarize(docs, index_rows, lock_rows, snapshot):
     by_method = Counter(meta["获取方式"] for meta in docs.values())
     by_verification = Counter(meta["校对状态"] for meta in docs.values())
     categories = {}
-    for row in pool_rows:
+    for row in lock_rows:
         entry = categories.setdefault(row["category"], {"docs": set(), "versions": 0})
         entry["docs"].add(row["doc_id"])
         entry["versions"] += 1
     layers = {layer: {"versions": 0, "units": 0} for layer in LAYERS}
     duplicates = {"versions": 0, "extra_units": 0}
-    for row in pool_rows:
+    for row in lock_rows:
         layers[row["layer"]]["versions"] += 1
-        layers[row["layer"]]["units"] += len(row["units"])
+        layers[row["layer"]]["units"] += row["unit_count"]
+    for row in index_rows:
         labels = Counter(unit.get("label") for unit in row["units"])
         extra = sum(count - 1 for count in labels.values() if count > 1)
         if extra:
             duplicates["versions"] += 1
             duplicates["extra_units"] += extra
-    pool_docs = len({row["doc_id"] for row in pool_rows})
+    pool_docs = len({row["doc_id"] for row in lock_rows})
     titles = [corpus["title_zh"] for corpus in snapshot["corpora"]]
     exact = set(titles)
     normalized = {title_key(title) for title in titles}
-    hit_exact = [row for row in pool_rows if row["title"] in exact]
-    hit_normalized = [row for row in pool_rows if title_key(row["title"]) in normalized]
+    hit_exact = [row for row in lock_rows if row["title"] in exact]
+    hit_normalized = [row for row in lock_rows if title_key(row["title"]) in normalized]
     exact_docs = len({row["doc_id"] for row in hit_exact})
     normalized_docs = len({row["doc_id"] for row in hit_normalized})
+    tier_stats = {}
+    for tier in ("detail", "lock"):
+        subset = [row for row in lock_rows if row["tier"] == tier]
+        tier_stats[tier] = {
+            "docs": len({row["doc_id"] for row in subset}),
+            "versions": len(subset),
+            "units": sum(row["unit_count"] for row in subset),
+            "categories": sorted({row["category"] for row in subset}),
+        }
     return {
         "schema_version": 1,
         "artifact": "dist/article_index.jsonl",
-        "pool_gate": {"method": POOL_METHOD, "verification": list(POOL_VERIFIED)},
+        "pool_gate": {"method": POOL_METHOD, "verification": list(POOL_VERIFIED),
+                      "detail_categories": list(TIER_DETAIL)},
         "corpus": {
             "docs": len({meta["文献编号"] for meta in docs.values()}),
             "versions": len(docs),
@@ -174,13 +199,14 @@ def summarize(docs, pool_rows, snapshot):
         },
         "pool": {
             "docs": pool_docs,
-            "versions": len(pool_rows),
+            "versions": len(lock_rows),
             "by_category": {name: {"docs": len(categories[name]["docs"]), "versions": categories[name]["versions"]}
                             for name in CODES if name in categories},
             "layers": layers,
-            "units": sum(len(row["units"]) for row in pool_rows),
+            "units": sum(row["unit_count"] for row in lock_rows),
             "duplicate_labels": duplicates,
         },
+        "tiers": tier_stats,
         "main_overlap": {
             "snapshot": SNAPSHOT.as_posix(),
             "snapshot_sha256": SNAPSHOT_SHA256,
@@ -262,10 +288,13 @@ def readme(summary):
         "",
         "| 文件 | 内容 |",
         "| --- | --- |",
-        f"| `article_index.jsonl` | 官方原文池 {pool['versions']} 版 / {pool['units']:,} 个单元，每行一版；"
+        f"| `article_index.jsonl` | 详表层 {summary['tiers']['detail']['versions']} 版 / "
+        f"{summary['tiers']['detail']['units']:,} 个单元，每行一版；"
         "原文不随行存储，按 `source_file` + `line_start`–`line_end` 行号切取（1 起始、闭区间），"
         "`text_sha256` = `sha256(\"\\n\".join(lines[line_start-1:line_end]))` |",
-        "| `summary.json` | 池口径计数、分层与重复条号、主仓快照去重 |",
+        f"| `version_lock.jsonl` | 池内全部 {pool['versions']:,} 版逐版一行（`source_sha256`/`bytes`/`lines`/"
+        "`layer`/`unit_count`/`tier`），不含条级地址 |",
+        "| `summary.json` | 池口径计数、分层与重复条号、类别分级、主仓快照去重 |",
         "| `manifest.fragment.json` | 试点条目片段（主仓 manifest 字段） |",
         "| `id_map.json` | 试点 ASCII id ↔ 文献编号 |",
         "| `integrity.json` | 源文件摘要、生成物摘要、主仓快照 SHA |",
@@ -274,6 +303,8 @@ def readme(summary):
         + SNAPSHOT_DATE + " 取） |",
         "",
         f"池门槛：`获取方式 == {POOL_METHOD}` 且 `校对状态 ∈ {'、'.join(POOL_VERIFIED)}`。",
+        f"类别分级：仅 {'、'.join(TIER_DETAIL)} 进 `article_index.jsonl` 详表，其余类别只进 "
+        f"`version_lock.jsonl`（`--tier full` 可对照全量体积，不落盘）。",
         "",
         "分层：行首 `第X条`（含 `### 第X条`、`之X`）→ `enumerated`（行首 `一、`）→ `unnumbered`（整篇一个单元，"
         "自来源行之后起）。正文折行以 `第X条` 开头的伪标题会切成新单元，重复 label 计数见 `summary.json`。",
@@ -282,14 +313,14 @@ def readme(summary):
     return "\n".join(lines)
 
 
-def artifacts(docs):
+def artifacts(docs, full=False):
     snapshot_bytes = SNAPSHOT.read_bytes()
     require(sha256(snapshot_bytes) == SNAPSHOT_SHA256, f"{SNAPSHOT} 摘要与脚本常量不符，刷新快照时一并更新")
     snapshot = json.loads(snapshot_bytes)
-    pool_rows = rows(docs)
-    summary = summarize(docs, pool_rows, snapshot)
-    pilot = next((row for row in pool_rows if row["version_id"] == PILOT_VERSION), None)
-    require(pilot is not None, f"试点版本不在池内：{PILOT_VERSION}")
+    index_rows, lock_rows = build_rows(docs, full)
+    summary = summarize(docs, index_rows, lock_rows, snapshot)
+    pilot = next((row for row in index_rows if row["version_id"] == PILOT_VERSION), None)
+    require(pilot is not None, f"试点版本不在详表层（池门槛或类别分级排除）：{PILOT_VERSION}")
     titles = {corpus["title_zh"] for corpus in snapshot["corpora"]}
     require(pilot["title"] not in titles and title_key(pilot["title"]) not in {title_key(t) for t in titles},
             "试点题名已在主仓 manifest")
@@ -297,7 +328,9 @@ def artifacts(docs):
     entry = manifest_entry(pilot, files)
     outputs = {
         "dist/article_index.jsonl": "".join(
-            json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n" for row in pool_rows),
+            json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n" for row in index_rows),
+        "dist/version_lock.jsonl": "".join(
+            json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n" for row in lock_rows),
         "dist/summary.json": pretty(summary),
         "dist/manifest.fragment.json": pretty({"schema_version": snapshot["schema_version"], "corpora": [entry]}),
         "dist/id_map.json": pretty({
@@ -350,8 +383,10 @@ def artifacts(docs):
     return outputs
 
 
-def sync(docs, write=False):
-    outputs = artifacts(docs)
+def sync(docs, write=False, full=False):
+    outputs = artifacts(docs, full)
+    if full:
+        return outputs
     expected = set(outputs) | {SNAPSHOT.as_posix()}
     for name, text in outputs.items():
         path = Path(name)
@@ -378,8 +413,14 @@ def load():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="只校验 dist/ 与重建结果逐字节一致")
+    parser.add_argument("--tier", choices=("detail", "full"), default="detail",
+                        help="detail=按类别分级（默认）；full=全部类别进详表，仅报告不落盘")
     args = parser.parse_args()
-    sync(load(), write=not args.check)
+    outputs = sync(load(), write=not args.check, full=args.tier == "full")
+    if outputs:
+        for name, text in sorted(outputs.items(), key=lambda pair: -len(pair[1].encode())):
+            print(f"{len(text.encode()):>12,}  {name}")
+        print(f"{sum(len(t.encode()) for t in outputs.values()):>12,}  合计 / {len(outputs)} 文件")
 
 
 if __name__ == "__main__":
