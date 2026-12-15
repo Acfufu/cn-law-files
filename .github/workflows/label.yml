@@ -1,15 +1,17 @@
 name: PR 自动打标
 on:
-  pull_request_target:
-    types: [opened, edited, synchronize, reopened, ready_for_review]
+  workflow_run:
+    workflows: [资料校验]
+    types: [completed]
 permissions:
   contents: read
+  issues: write
   pull-requests: write
 jobs:
   label:
     # Only run trusted main code; PR contents are fetched read-only via gh api.
-    if: github.event.pull_request.state == 'open' && github.event.pull_request.base.ref == 'main'
-    concurrency: label-${{ github.event.pull_request.number }}
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled'
+    concurrency: label-${{ github.event.workflow_run.head_sha }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -19,5 +21,10 @@ jobs:
           persist-credentials: false
       - env:
           GH_TOKEN: ${{ github.token }}
-          PR: ${{ github.event.pull_request.number }}
-        run: python3 scripts/label.py "$PR"
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          prs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" --jq '.[] | select(.head.sha == env.SHA) | .number')
+          for pr in $prs; do
+            python3 scripts/label.py "$pr"
+          done
