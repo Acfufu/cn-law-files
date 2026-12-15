@@ -10,33 +10,34 @@
     ]
   },
   "corpus": {
-    "docs": 23034,
-    "versions": 32373,
+    "docs": 33817,
+    "versions": 43316,
     "by_method": {
-      "文本提取": 30954,
-      "官方原文": 935,
-      "上游整理": 484
+      "文本提取": 30760,
+      "官方原文": 11101,
+      "规章库摘录": 792,
+      "上游整理": 663
     },
     "by_verification": {
-      "待核验": 31438,
-      "机器校验": 935
+      "待核验": 32215,
+      "机器校验": 11101
     }
   },
   "pool": {
-    "docs": 870,
-    "versions": 935,
+    "docs": 10884,
+    "versions": 11101,
     "by_category": {
       "宪法": {
         "docs": 4,
         "versions": 13
       },
       "法律": {
-        "docs": 331,
-        "versions": 366
+        "docs": 337,
+        "versions": 374
       },
       "行政法规": {
-        "docs": 1,
-        "versions": 1
+        "docs": 198,
+        "versions": 206
       },
       "监察法规": {
         "docs": 2,
@@ -47,36 +48,40 @@
         "versions": 41
       },
       "司法解释": {
-        "docs": 356,
-        "versions": 368
+        "docs": 367,
+        "versions": 379
       },
       "部门规章": {
-        "docs": 6,
-        "versions": 6
+        "docs": 2351,
+        "versions": 2454
+      },
+      "地方政府规章": {
+        "docs": 7196,
+        "versions": 7233
       },
       "规范性文件": {
-        "docs": 137,
-        "versions": 137
+        "docs": 396,
+        "versions": 398
       }
     },
     "layers": {
       "article": {
-        "versions": 667,
-        "units": 39080
+        "versions": 10501,
+        "units": 375487
       },
       "enumerated": {
-        "versions": 196,
-        "units": 1375
+        "versions": 404,
+        "units": 2777
       },
       "unnumbered": {
-        "versions": 72,
-        "units": 72
+        "versions": 196,
+        "units": 196
       }
     },
-    "units": 40527,
+    "units": 378460,
     "duplicate_labels": {
-      "versions": 12,
-      "extra_units": 1952
+      "versions": 39,
+      "extra_units": 2056
     }
   },
   "main_overlap": {
@@ -84,16 +89,16 @@
     "snapshot_sha256": "a2a77c74af428d427c5b4ab6efd63640b3736e860b6acbaef7d8846ee231ce65",
     "corpora": 132,
     "exact_title": {
-      "docs": 38,
-      "versions": 47
+      "docs": 56,
+      "versions": 67
     },
     "normalized_title": {
-      "docs": 39,
-      "versions": 48
+      "docs": 58,
+      "versions": 69
     },
     "unmatched_docs": {
-      "exact": 832,
-      "normalized": 831
+      "exact": 10828,
+      "normalized": 10826
     }
   }
 }
