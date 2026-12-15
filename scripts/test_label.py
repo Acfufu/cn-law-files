@@ -1,5 +1,8 @@
+import json
 import unittest
+from unittest.mock import patch
 
+import label
 from label import decide
 
 
@@ -46,6 +49,57 @@ class Decide(unittest.TestCase):
         self.assertEqual(decide("纠错：更正机关", ["corpus/法律/××法/versions/2015-12-03.md",
                                                    "registry/plan.tsv"]),
                          ["官方原文", "需人工复核"])
+
+
+class Main(unittest.TestCase):
+    def test_uses_filename_field_and_posts_missing_labels(self):
+        calls = []
+
+        def fake_run(*args, input_text=None):
+            calls.append((args, input_text))
+            if args[:3] == ("gh", "api", f"repos/{label.REPO}/pulls/85"):
+                return json.dumps({
+                    "title": "补全 5 部法律（20261215 批）",
+                    "labels": [{"name": "官方原文"}],
+                })
+            if args[:3] == ("gh", "api", "--paginate"):
+                return "corpus/法律/××法/versions/2015-12-03.md\nhistory/馆藏版本.tsv"
+            return "[]"
+
+        with patch.object(label, "run", side_effect=fake_run), \
+             patch("sys.argv", ["label.py", "85"]):
+            label.main()
+
+        self.assertEqual(calls[1][0], (
+            "gh", "api", "--paginate",
+            f"repos/{label.REPO}/pulls/85/files?per_page=100",
+            "--jq", ".[].filename",
+        ))
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(calls[2][0], (
+            "gh", "api", "-X", "POST",
+            f"repos/{label.REPO}/issues/85/labels",
+            "--input", "-",
+        ))
+        self.assertEqual(json.loads(calls[2][1]), {"labels": ["需人工复核"]})
+
+    def test_noop_when_labels_already_present(self):
+        calls = []
+
+        def fake_run(*args, input_text=None):
+            calls.append((args, input_text))
+            if args[:3] == ("gh", "api", f"repos/{label.REPO}/pulls/12"):
+                return json.dumps({
+                    "title": "label.yml: 改用 workflow_run",
+                    "labels": [{"name": "治理"}, {"name": "工具脚本"}],
+                })
+            return ".github/workflows/label.yml"
+
+        with patch.object(label, "run", side_effect=fake_run), \
+             patch("sys.argv", ["label.py", "12"]):
+            label.main()
+
+        self.assertEqual(len(calls), 2)
 
 
 if __name__ == "__main__":
