@@ -16,7 +16,14 @@ class Community(unittest.TestCase):
         second.headers = {}
         with patch.object(community, "urlopen", side_effect=[first, second]) as request:
             self.assertEqual(list(community.pages("test")), [1, 2])
-            self.assertEqual(request.call_args.args, ("https://api.github.com/next?after=abc",))
+            self.assertEqual(request.call_args.args[0].full_url, "https://api.github.com/next?after=abc")
+
+    def test_optional_token_header(self):
+        url = "https://api.github.com/test"
+        with patch.dict(community.os.environ, {"GITHUB_TOKEN": "gho_example"}):
+            self.assertEqual(community.request(url).get_header("Authorization"), "Bearer gho_example")
+        with patch.dict(community.os.environ, {}, clear=True):
+            self.assertIsNone(community.request(url).get_header("Authorization"))
 
     def test_only_available(self):
         fields = [{"name": "Status", "id": 1}, {"name": "认领人", "id": 2}]
