@@ -7,6 +7,15 @@
       "机器校验",
       "人工校对",
       "复核完成"
+    ],
+    "detail_categories": [
+      "宪法",
+      "法律",
+      "行政法规",
+      "监察法规",
+      "司法解释",
+      "规范性文件",
+      "地方性法规"
     ]
   },
   "corpus": {
@@ -80,8 +89,33 @@
     },
     "units": 378929,
     "duplicate_labels": {
-      "versions": 39,
-      "extra_units": 2056
+      "versions": 14,
+      "extra_units": 1969
+    }
+  },
+  "tiers": {
+    "detail": {
+      "docs": 1337,
+      "versions": 1419,
+      "units": 54302,
+      "categories": [
+        "司法解释",
+        "地方性法规",
+        "宪法",
+        "法律",
+        "监察法规",
+        "行政法规",
+        "规范性文件"
+      ]
+    },
+    "lock": {
+      "docs": 9547,
+      "versions": 9687,
+      "units": 324627,
+      "categories": [
+        "地方政府规章",
+        "部门规章"
+      ]
     }
   },
   "main_overlap": {
