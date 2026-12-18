@@ -19,22 +19,22 @@
     ]
   },
   "corpus": {
-    "docs": 33981,
-    "versions": 43481,
+    "docs": 34005,
+    "versions": 43505,
     "by_method": {
       "文本提取": 30298,
-      "官方原文": 11789,
+      "官方原文": 11813,
       "规章库摘录": 792,
       "上游整理": 602
     },
     "by_verification": {
       "待核验": 31692,
-      "机器校验": 11789
+      "机器校验": 11813
     }
   },
   "pool": {
-    "docs": 11425,
-    "versions": 11789,
+    "docs": 11449,
+    "versions": 11813,
     "by_category": {
       "宪法": {
         "docs": 4,
@@ -61,43 +61,43 @@
         "versions": 389
       },
       "部门规章": {
-        "docs": 2351,
-        "versions": 2454
+        "docs": 2355,
+        "versions": 2458
       },
       "地方政府规章": {
         "docs": 7196,
         "versions": 7233
       },
       "规范性文件": {
-        "docs": 560,
-        "versions": 563
+        "docs": 580,
+        "versions": 583
       }
     },
     "layers": {
       "article": {
-        "versions": 10974,
-        "units": 401488
+        "versions": 10989,
+        "units": 401900
       },
       "enumerated": {
-        "versions": 575,
-        "units": 4503
+        "versions": 584,
+        "units": 4561
       },
       "unnumbered": {
         "versions": 240,
         "units": 240
       }
     },
-    "units": 406231,
+    "units": 406701,
     "duplicate_labels": {
-      "versions": 19,
-      "extra_units": 1994
+      "versions": 20,
+      "extra_units": 1997
     }
   },
   "tiers": {
     "detail": {
-      "docs": 1878,
-      "versions": 2102,
-      "units": 81604,
+      "docs": 1898,
+      "versions": 2122,
+      "units": 81954,
       "categories": [
         "司法解释",
         "地方性法规",
@@ -109,9 +109,9 @@
       ]
     },
     "lock": {
-      "docs": 9547,
-      "versions": 9687,
-      "units": 324627,
+      "docs": 9551,
+      "versions": 9691,
+      "units": 324747,
       "categories": [
         "地方政府规章",
         "部门规章"
@@ -131,8 +131,8 @@
       "versions": 105
     },
     "unmatched_docs": {
-      "exact": 11340,
-      "normalized": 11338
+      "exact": 11364,
+      "normalized": 11362
     }
   }
 }
