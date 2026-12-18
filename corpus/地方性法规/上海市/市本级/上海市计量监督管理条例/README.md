@@ -7,4 +7,4 @@
 | [2022-10-28](versions/2022-10-28.md) | 文件名日期 | 上海市计量监督管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181868d6808018692768bf90004>) |
 | [2018-11-22](versions/2018-11-22.md) | 文件名日期 | 上海市计量监督管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf247b7b3f61>) |
 | [2017-11-23](versions/2017-11-23.md) | 文件名日期 | 上海市计量监督管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb5887cc075c>) |
-| [2010-09-17](versions/2010-09-17.md) | 修正日期 | 上海市计量监督管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285cd5011c10>) |
+| [2010-09-17](versions/2010-09-17.md) | 修正日期 | 上海市计量监督管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285cd5011c10>) |

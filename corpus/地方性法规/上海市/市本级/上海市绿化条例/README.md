@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2018-12-20](versions/2018-12-20.md) | 文件名日期 | 上海市绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaff568f7381>) |
 | [2017-11-23](versions/2017-11-23.md) | 文件名日期 | 上海市绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb35c8f77eb0>) |
-| [2015-07-23](versions/2015-07-23.md) | 修正日期 | 上海市绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612863d04422d2>) |
+| [2015-07-23](versions/2015-07-23.md) | 修正日期 | 上海市绿化条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612863d04422d2>) |
