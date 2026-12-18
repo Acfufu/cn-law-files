@@ -179,7 +179,8 @@ def summarize(groups, misses, elapsed, gold_path, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gold", required=True, help="gold JSONL 路径")
-    parser.add_argument("--index", default=locate.INDEX.as_posix(), help="条级索引 JSONL")
+    parser.add_argument("--index", default=locate.INDEX.as_posix(),
+                        help="条级索引（默认 .cache/law.sqlite，也兼容旧 JSONL）")
     parser.add_argument("--limit", type=int, help="只评前 N 行")
     parser.add_argument("--misses", type=int, default=10, help="输出前 N 条未命中样例")
     parser.add_argument("--out", help="结果写入文件（默认 stdout）")

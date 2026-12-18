@@ -185,7 +185,7 @@ git switch -c work/B001/02
 | 含 `.github/workflows/`、`scripts/{check,automerge,versions,label,prereview}.py`、`AGENTS.md`、`.agents/`、`registry/` | 高影响基建 |
 | 含上述白名单及 `check.py --index` 配套生成物之外的文件（如 `collections/` 映射、`registry/`、`rawdata/`、`history/` 非自动表、`scripts/`） | 需人工复核 |
 
-`dist/` 始终不计入「需人工复核」；纯官方原文 PR 随 `check.py --index` 同步更新的目录、导航与馆藏清单（`corpus/INDEX.md`、`REGISTRY.md`、`CATALOG.md`、`history/README.md`、`history/馆藏版本.tsv` 及书目目录 `README.md`）以及书目元数据 `metadata.yaml` 也不再误触发「需人工复核」。「需人工复核」与「高影响基建」只作提示，不改变[官方原文自动合并](#官方原文自动合并)的判定口径。issue 标签由两个 issue 模板的 `labels` 字段直接指定，无需脚本。
+纯官方原文 PR 随 `check.py --index` 同步更新的目录、导航与馆藏清单（`corpus/INDEX.md`、`REGISTRY.md`、`CATALOG.md`、`history/README.md`、`history/馆藏版本.tsv` 及书目目录 `README.md`）以及书目元数据 `metadata.yaml` 也不再误触发「需人工复核」。「需人工复核」与「高影响基建」只作提示，不改变[官方原文自动合并](#官方原文自动合并)的判定口径。issue 标签由两个 issue 模板的 `labels` 字段直接指定，无需脚本。
 
 **离线预审摘要**（[scripts/prereview.py](scripts/prereview.py)）100% 为提示性检查，绝不阻断合并、绝不联网抓取官网：
 
@@ -231,7 +231,7 @@ git switch --track origin/work/L001/01
 
 任务号只用于协作。直接从官方来源收录的版本须与 registry 的文献编号和日期完全相符，可免建电子书映射。新增任务时在 registry/类别 下复制同类 JSON，分配未用的任务号，按实际沿革填写来源。修正案单列，缺失的全文不自行拼接。版本日期采用原文可核的公布、修正、修订或通过日期，记录相应依据。未能确认的只保留线索。
 
-更新正文后运行 `python3 scripts/check.py --index`，一并提交 README.md、DASHBOARD.md、REGISTRY.md、corpus/INDEX.md、dist/ 和相关文献目录。CI 会按最新正文重算并检查结果。`dist/` 是官方原文池的条级索引和试点 drop，由 `scripts/article_index.py` 生成，见 [dist/README.md](dist/README.md)。执行 `python3 -m unittest discover -s scripts` 测试统计和版本校验。按前述 Stacked PR 流程提交，stack.py 自动识别 L 分支并回填看板。维护者在合并后运行 `python3 scripts/board.py sync --laws` 更新看板进度，缺口仍在时可继续补收。
+更新正文后运行 `python3 scripts/check.py --index`，一并提交 README.md、DASHBOARD.md、REGISTRY.md、corpus/INDEX.md 和相关文献目录。CI 会按最新正文重算并检查结果。条级索引由 `scripts/index_db.py` 构建到本地 `.cache/law.sqlite` 并经 GitHub Releases 发布，见 [docs/corpus-index.md](docs/corpus-index.md)。执行 `python3 -m unittest discover -s scripts` 测试统计和版本校验。按前述 Stacked PR 流程提交，stack.py 自动识别 L 分支并回填看板。维护者在合并后运行 `python3 scripts/board.py sync --laws` 更新看板进度，缺口仍在时可继续补收。
 
 文献覆盖率和版本覆盖率限定在已登记的收集计划，包含已收录的待核验版本。每个文献至少命中一份目标全文才计入覆盖。独立文件按其自身编号及日期精确匹配。官方来源率统计全库版本中“官方原文”的占比。计划外文献见 corpus/INDEX.md。
 
