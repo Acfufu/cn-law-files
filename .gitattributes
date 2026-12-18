@@ -1,3 +1,2 @@
 rawdata/** filter=lfs diff=lfs merge=lfs -text
 *.md text eol=lf
-dist/** linguist-generated=true

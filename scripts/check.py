@@ -1,5 +1,4 @@
 """Validate the working tree against staged LFS pointers. Run from repository root."""
-from article_index import sync
 from audit import digest as file_digest
 from retire import validate
 from hashlib import sha256
@@ -148,7 +147,6 @@ def main():
                   and m.get("原来源") == m.get("上游链接") and m.get("上游版本") and m.get("上游编号")
                   and urlsplit(m.get("上游链接") or "").hostname == "github.com")
     linked.update(build(docs, "--index" in sys.argv, inventory))
-    sync(docs, "--index" in sys.argv)
     require(set(docs) == linked, f"缺少书目映射 {set(docs)-linked}")
     catalog = Path("CATALOG.md")
     content = "\n".join(index) + "\n"

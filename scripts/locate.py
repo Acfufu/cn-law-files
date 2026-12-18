@@ -9,7 +9,7 @@ import sqlite3
 from article_index import cn_number
 import versions
 
-INDEX = Path("dist/article_index.jsonl")
+INDEX = Path(".cache/law.sqlite")
 UNITS_COLUMNS = ("version_id", "doc_id", "title", "category", "authority", "version",
                  "document_number", "source", "method", "verification", "source_file", "layer",
                  "label", "article_number", "sub_article", "line_start", "line_end",
@@ -17,7 +17,42 @@ UNITS_COLUMNS = ("version_id", "doc_id", "title", "category", "authority", "vers
 
 
 def load_rows(path=INDEX):
-    return [json.loads(line) for line in Path(path).read_text().splitlines()]
+    path = Path(path)
+    if path.suffix == ".sqlite":
+        return db_rows(path)
+    return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+def db_rows(path):
+    db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        units = {}
+        for row in db.execute(
+                "SELECT version_id, kind, label, article_number, sub_article, line_start, "
+                "line_end, chars, text_sha256 FROM units ORDER BY rowid_id"):
+            unit = {"kind": row[1], "label": row[2], "line_start": row[5], "line_end": row[6],
+                    "chars": row[7], "text_sha256": row[8]}
+            if row[3] is not None:
+                unit["number"] = row[3]
+            if row[4] is not None:
+                unit["sub"] = row[4]
+            units.setdefault(row[0], []).append(unit)
+        rows = []
+        for row in db.execute(
+                "SELECT v.version_id, v.doc_id, v.title, d.category, d.authority, v.version_date, "
+                "v.document_number, v.source_url, v.method, v.verification, v.source_file, "
+                "v.blob_sha256, v.structure FROM versions v JOIN docs d ON d.doc_id = v.doc_id "
+                "WHERE v.has_body = 1 ORDER BY v.version_id"):
+            rows.append({
+                "version_id": row[0], "doc_id": row[1], "title": row[2], "category": row[3],
+                "authority": row[4], "version": row[5], "document_number": row[6],
+                "source": row[7], "method": row[8], "verification": row[9],
+                "source_file": row[10], "source_sha256": row[11], "layer": row[12],
+                "units": units.get(row[0], []),
+            })
+        return rows
+    finally:
+        db.close()
 
 
 def require(ok, message):
