@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-08-08](versions/2026-08-08.md) | 修订日期 | 快递暂行条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0ae8a46022cf8>) |
 | [2025-04-13](versions/2025-04-13.md) | 修订日期 | 快递暂行条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff808181927f0e7b019661ec88062784>) |
-| [2019-03-02](versions/2019-03-02.md) | 文件名日期 | 快递暂行条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f4137c4711d71>) |
+| [2019-03-02](versions/2019-03-02.md) | 修订日期 | 快递暂行条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816f3cbb3c016f4137c4711d71>) |
