@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2020-08-11](versions/2020-08-11.md) | 文件名日期 | 中华人民共和国城市维护建设税法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808081736ba7420173e715adbf36ff>) |
+| [2020-08-11](versions/2020-08-11.md) | 通过日期 | 中华人民共和国城市维护建设税法 | — | 机器校验 | [官方原文](<https://shanghai.chinatax.gov.cn/zcfw/zcfgk/ykgf/202008/t454992.html>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff808081736ba7420173e715adbf36ff>) |
