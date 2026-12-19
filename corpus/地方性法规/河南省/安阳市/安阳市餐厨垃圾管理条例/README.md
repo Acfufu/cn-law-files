@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2026-06-18](versions/2026-06-18.md) | 文件名日期 | 安阳市餐厨垃圾管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819f12c6b4019f44682aff5c07>) |
+| [2026-06-18](versions/2026-06-18.md) | 公布日期 | 安阳市餐厨垃圾管理条例 | 安阳市第十五届人民代表大会常务委员会公告第11号 | 机器校验 | [官方原文](<https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=106399>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8081819f12c6b4019f44682aff5c07>) |
