@@ -1,6 +1,6 @@
 # 文献收集进度
 
-全库共 **34005** 部文献、**43505** 份版本正文。前四项限[目标目录](REGISTRY.md)。全库尚有 **31692** 份已收录版本待补官方原文，其中 31322 份有官网线索，[历史清单](history/README.md)另有 **47** 条外部记录需辨别。
+全库共 **34016** 部文献、**43516** 份版本正文。前四项限[目标目录](REGISTRY.md)。全库尚有 **31692** 份已收录版本待补官方原文，其中 31322 份有官网线索，[历史清单](history/README.md)另有 **47** 条外部记录需辨别。
 
 | 收集指标 | 进度 |
 | --- | --- |
@@ -8,7 +8,7 @@
 | 已知全文版本 | `██████████` **100%** · 53/53 |
 | 独立修正案及决议 | `██████████` **100%** · 19/19 |
 | 目标清单官方原文 | `███████░░░` **79.2%** · 57/72 |
-| 全库官方原文 | `██░░░░░░░░` **27.2%** · 11813/43505 |
+| 全库官方原文 | `██░░░░░░░░` **27.2%** · 11824/43516 |
 | 原件已建立清单 | `██████████` **100%** · 152/152 |
 | 原件已全部关联正文 | `█░░░░░░░░░` **12.5%** · 19/152 |
 | 原件全部关联官方原文 | `░░░░░░░░░░` **3.3%** · 5/152 |
@@ -23,14 +23,14 @@
 
 ## 原件整理
 
-累计 157 份原件，扣除附件和重复件后共 152 份。已有清单 152 份，尚未拆目 0 份，待检查 0 份。已拆目条目中 41697/51059 已关联，8832 条关联官方原文。同一版本在多本书出现时逐条统计。
+累计 157 份原件，扣除附件和重复件后共 152 份。已有清单 152 份，尚未拆目 0 份，待检查 0 份。已拆目条目中 41751/51059 已关联，8886 条关联官方原文。同一版本在多本书出现时逐条统计。
 
 当前 LFS 原件 155 份，已退出 2 份，当前树减少 2,467,165 字节。[退出规则及批量比对结果](history/原件核对.md)记录检查范围。历史 LFS 配额另计。
 
 | 书号 | 条目 | 已关联 | 官方原文 | 原件 |
 | --- | ---: | ---: | ---: | --- |
-| [B001](collections/B001/book.json) | 201 | 56 | 43 | 在库 |
-| [B002](collections/B002/book.json) | 184 | 135 | 106 | 在库 |
+| [B001](collections/B001/book.json) | 201 | 57 | 44 | 在库 |
+| [B002](collections/B002/book.json) | 184 | 137 | 108 | 在库 |
 | [B003](collections/B003/book.json) | 15 | 15 | 13 | 在库 |
 | [B004](collections/B004/book.json) | 210 | 122 | 104 | 在库 |
 | [B005](collections/B005/book.json) | 234 | 142 | 112 | 在库 |
@@ -43,12 +43,12 @@
 | [B012](collections/B012/book.json) | 253 | 107 | 86 | 在库 |
 | [B013](collections/B013/book.json) | 127 | 58 | 45 | 在库 |
 | [B014](collections/B014/book.json) | 191 | 103 | 80 | 在库 |
-| [B015](collections/B015/book.json) | 241 | 117 | 99 | 在库 |
+| [B015](collections/B015/book.json) | 241 | 123 | 105 | 在库 |
 | [B016](collections/B016/book.json) | 321 | 124 | 107 | 在库 |
 | [B017](collections/B017/book.json) | 141 | 140 | 92 | 在库 |
 | [B018](collections/B018/book.json) | 216 | 115 | 81 | 在库 |
-| [B019](collections/B019/book.json) | 244 | 111 | 88 | 在库 |
-| [B020](collections/B020/book.json) | 188 | 63 | 58 | 在库 |
+| [B019](collections/B019/book.json) | 244 | 113 | 90 | 在库 |
+| [B020](collections/B020/book.json) | 188 | 70 | 65 | 在库 |
 | [B021](collections/B021/book.json) | 312 | 100 | 84 | 在库 |
 | [B022](collections/B022/book.json) | 282 | 139 | 121 | 在库 |
 | [B023](collections/B023/book.json) | 512 | 398 | 198 | 在库 |
@@ -57,15 +57,15 @@
 | [B026](collections/B026/book.json) | 233 | 201 | 97 | 在库 |
 | [B027](collections/B027/book.json) | 289 | 133 | 101 | 在库 |
 | [B028](collections/B028/book.json) | 234 | 97 | 63 | 在库 |
-| [B029](collections/B029/book.json) | 186 | 132 | 94 | 在库 |
+| [B029](collections/B029/book.json) | 186 | 134 | 96 | 在库 |
 | [B030](collections/B030/book.json) | 292 | 129 | 94 | 在库 |
-| [B031](collections/B031/book.json) | 190 | 128 | 104 | 在库 |
-| [B032](collections/B032/book.json) | 327 | 95 | 73 | 在库 |
-| [B033](collections/B033/book.json) | 159 | 87 | 74 | 在库 |
+| [B031](collections/B031/book.json) | 190 | 129 | 105 | 在库 |
+| [B032](collections/B032/book.json) | 327 | 97 | 75 | 在库 |
+| [B033](collections/B033/book.json) | 159 | 88 | 75 | 在库 |
 | [B034](collections/B034/book.json) | 247 | 111 | 91 | 在库 |
-| [B035](collections/B035/book.json) | 196 | 56 | 43 | 在库 |
-| [B036](collections/B036/book.json) | 168 | 119 | 96 | 在库 |
-| [B037](collections/B037/book.json) | 170 | 113 | 92 | 在库 |
+| [B035](collections/B035/book.json) | 196 | 57 | 44 | 在库 |
+| [B036](collections/B036/book.json) | 168 | 121 | 98 | 在库 |
+| [B037](collections/B037/book.json) | 170 | 115 | 94 | 在库 |
 | [B038](collections/B038/book.json) | 242 | 150 | 120 | 在库 |
 | [B039](collections/B039/book.json) | 253 | 105 | 71 | 在库 |
 | [B040](collections/B040/book.json) | 429 | 200 | 106 | 在库 |
@@ -76,12 +76,12 @@
 | [B045](collections/B045/book.json) | 284 | 116 | 93 | 在库 |
 | [B046](collections/B046/book.json) | 136 | 61 | 47 | 在库 |
 | [B047](collections/B047/book.json) | 188 | 97 | 75 | 在库 |
-| [B048](collections/B048/book.json) | 233 | 112 | 94 | 在库 |
+| [B048](collections/B048/book.json) | 233 | 118 | 100 | 在库 |
 | [B049](collections/B049/book.json) | 304 | 133 | 119 | 在库 |
 | [B050](collections/B050/book.json) | 145 | 145 | 97 | 在库 |
 | [B051](collections/B051/book.json) | 213 | 116 | 82 | 在库 |
-| [B052](collections/B052/book.json) | 231 | 110 | 86 | 在库 |
-| [B053](collections/B053/book.json) | 188 | 63 | 58 | 在库 |
+| [B052](collections/B052/book.json) | 231 | 113 | 89 | 在库 |
+| [B053](collections/B053/book.json) | 188 | 70 | 65 | 在库 |
 | [B054](collections/B054/book.json) | 310 | 97 | 81 | 在库 |
 | [B055](collections/B055/book.json) | 282 | 140 | 124 | 在库 |
 | [B056](collections/B056/book.json) | 493 | 404 | 204 | 在库 |
@@ -92,14 +92,14 @@
 | [B061](collections/B061/book.json) | 403 | 385 | 245 | 在库 |
 | [B062](collections/B062/book.json) | 269 | 132 | 100 | 在库 |
 | [B063](collections/B063/book.json) | 193 | 90 | 60 | 在库 |
-| [B064](collections/B064/book.json) | 202 | 143 | 104 | 在库 |
+| [B064](collections/B064/book.json) | 202 | 145 | 106 | 在库 |
 | [B065](collections/B065/book.json) | 295 | 135 | 98 | 在库 |
-| [B066](collections/B066/book.json) | 185 | 126 | 104 | 在库 |
-| [B067](collections/B067/book.json) | 332 | 99 | 78 | 在库 |
-| [B068](collections/B068/book.json) | 154 | 87 | 74 | 在库 |
+| [B066](collections/B066/book.json) | 185 | 127 | 105 | 在库 |
+| [B067](collections/B067/book.json) | 332 | 101 | 80 | 在库 |
+| [B068](collections/B068/book.json) | 154 | 88 | 75 | 在库 |
 | [B069](collections/B069/book.json) | 220 | 117 | 98 | 在库 |
 | [B070](collections/B070/book.json) | 70 | 0 | 0 | 在库 |
-| [B071](collections/B071/book.json) | 173 | 67 | 55 | 在库 |
+| [B071](collections/B071/book.json) | 173 | 68 | 56 | 在库 |
 | [B072](collections/B072/book.json) | 29 | 26 | 23 | 在库 |
 | [B074](collections/B074/book.json) | 15 | 8 | 4 | 在库 |
 | [B075](collections/B075/book.json) | 13 | 2 | 2 | 在库 |
@@ -160,7 +160,7 @@
 | [B132](collections/B132/book.json) | 16 | 13 | 9 | 在库 |
 | [B133](collections/B133/book.json) | 15 | 14 | 10 | 在库 |
 | [B134](collections/B134/book.json) | 1 | 0 | 0 | 在库 |
-| [B135](collections/B135/book.json) | 46 | 18 | 17 | 在库 |
+| [B135](collections/B135/book.json) | 46 | 20 | 19 | 在库 |
 | [B136](collections/B136/book.json) | 15 | 0 | 0 | 在库 |
 | [B137](collections/B137/book.json) | 212 | 7 | 6 | 在库 |
 | [B138](collections/B138/book.json) | 65 | 0 | 0 | 在库 |
@@ -203,9 +203,9 @@
 | 地方性法规 | 20553 | 29239 | 150 | 29089 |
 | 自治条例和单行条例 | 0 | 0 | 0 | 0 |
 | 司法解释 | 1024 | 1182 | 389 | 793 |
-| 部门规章 | 2546 | 2656 | 2458 | 198 |
+| 部门规章 | 2548 | 2658 | 2460 | 198 |
 | 地方政府规章 | 7784 | 7827 | 7233 | 594 |
-| 规范性文件 | 580 | 583 | 583 | 0 |
+| 规范性文件 | 589 | 592 | 592 | 0 |
 | 指导性案例 | 0 | 0 | 0 | 0 |
 | 典型案例 | 0 | 0 | 0 | 0 |
 | 法学文献 | 0 | 0 | 0 | 0 |
