@@ -4,8 +4,8 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| `article_index.jsonl` | 详表层 2162 版 / 82,624 个单元，每行一版；原文不随行存储，按 `source_file` + `line_start`–`line_end` 行号切取（1 起始、闭区间），`text_sha256` = `sha256("\n".join(lines[line_start-1:line_end]))` |
-| `version_lock.jsonl` | 池内全部 11,857 版逐版一行（`source_sha256`/`bytes`/`lines`/`layer`/`unit_count`/`tier`），不含条级地址 |
+| `article_index.jsonl` | 详表层 2170 版 / 82,833 个单元，每行一版；原文不随行存储，按 `source_file` + `line_start`–`line_end` 行号切取（1 起始、闭区间），`text_sha256` = `sha256("\n".join(lines[line_start-1:line_end]))` |
+| `version_lock.jsonl` | 池内全部 11,865 版逐版一行（`source_sha256`/`bytes`/`lines`/`layer`/`unit_count`/`tier`），不含条级地址 |
 | `summary.json` | 池口径计数、分层与重复条号、类别分级、主仓快照去重 |
 | `manifest.fragment.json` | 试点条目片段（主仓 manifest 字段） |
 | `id_map.json` | 试点 ASCII id ↔ 文献编号 |
