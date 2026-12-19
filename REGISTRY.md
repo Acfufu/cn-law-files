@@ -124,7 +124,7 @@
 
 | 日期 | 对象 | 收录情况 | 来源 |
 | --- | --- | --- | --- |
-| 1993-12-29 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%B3%95/versions/1993-12-29.md)（待补官方原文） | [核对依据](https://flk.npc.gov.cn/detail?id=ff8081818c9108eb018cb6922f750c07) |
+| 1993-12-29 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%B3%95/versions/1993-12-29.md) | [核对依据](https://flk.npc.gov.cn/detail?id=ff8081818c9108eb018cb6922f750c07) |
 | 1999-12-25 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%B3%95/versions/1999-12-25.md) | [核对依据](https://www.gqb.gov.cn/news/2019/0605/46364.shtml) |
 | 2004-08-28 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%B3%95/versions/2004-08-28.md) | [核对依据](https://www.mofcom.gov.cn/zcfb/zgdwjjmywg/art/2004/art_fea65f23ab7f4a9683f1940bb3ef8952.html) |
 | 2005-10-27 | 全文 | [查阅正文](corpus/%E6%B3%95%E5%BE%8B/%E6%B0%91%E6%B3%95%E5%95%86%E6%B3%95/%E4%B8%AD%E5%8D%8E%E4%BA%BA%E6%B0%91%E5%85%B1%E5%92%8C%E5%9B%BD%E5%85%AC%E5%8F%B8%E6%B3%95/versions/2005-10-27.md) | [核对依据](https://jjjcz.mee.gov.cn/djfg/gjflfg/fl/200510/t20051027_444341.html) |
