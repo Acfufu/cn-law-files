@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2002-09-02](versions/2002-09-02.md) | 文件名日期 | 广东省保税区管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eb1f352ab0>) |
+| [2002-09-02](versions/2002-09-02.md) | 公布日期 | 广东省保税区管理条例 | — | 机器校验 | [官方原文](<https://www.hengqin.gov.cn/lab/flfg/sfg/content/post_3515242.html>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eb1f352ab0>) |

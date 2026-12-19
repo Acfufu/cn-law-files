@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2019-07-25](versions/2019-07-25.md) | 文件名日期 | 广东省人民代表大会常务委员会关于广东省耕地占用税适用税额的决定 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c759fbcc93d2f>) |
+| [2019-07-25](versions/2019-07-25.md) | 公布日期 | 广东省人民代表大会常务委员会关于广东省耕地占用税适用税额的决定 | 广东省第十三届人民代表大会常务委员会公告（第41号） | 机器校验 | [官方原文](<https://guangdong.chinatax.gov.cn/gdsw/sgsw_gkwj/2019-07/29/content_2f985b52aa0e40c3b9e37894ec0283ac.shtml>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016c759fbcc93d2f>) |
