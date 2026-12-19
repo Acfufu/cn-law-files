@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2018-09-21](versions/2018-09-21.md) | 文件名日期 | 威海市文明行为促进条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70166c7dc6cc50bed>) |
+| [2018-09-21](versions/2018-09-21.md) | 批准日期 | 威海市文明行为促进条例 | — | 机器校验 | [官方原文](<http://www.weihairenda.gov.cn/art/2018/9/26/art_19915_1441900.html>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=2c90e5ba65c68cf70166c7dc6cc50bed>) |
