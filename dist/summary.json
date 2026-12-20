@@ -4,9 +4,7 @@
   "pool_gate": {
     "method": "官方原文",
     "verification": [
-      "机器校验",
-      "人工校对",
-      "复核完成"
+      "机器校验"
     ],
     "detail_categories": [
       "宪法",
@@ -75,29 +73,29 @@
     },
     "layers": {
       "article": {
-        "versions": 12378,
-        "units": 455480
+        "versions": 12364,
+        "units": 454976
       },
       "enumerated": {
-        "versions": 990,
-        "units": 7238
+        "versions": 1003,
+        "units": 7457
       },
       "unnumbered": {
-        "versions": 446,
-        "units": 446
+        "versions": 447,
+        "units": 447
       }
     },
-    "units": 463164,
+    "units": 462880,
     "duplicate_labels": {
-      "versions": 51,
-      "extra_units": 2296
+      "versions": 43,
+      "extra_units": 2195
     }
   },
   "tiers": {
     "detail": {
       "docs": 3486,
       "versions": 3886,
-      "units": 130918,
+      "units": 130664,
       "categories": [
         "司法解释",
         "地方性法规",
@@ -111,7 +109,7 @@
     "lock": {
       "docs": 9725,
       "versions": 9928,
-      "units": 332246,
+      "units": 332216,
       "categories": [
         "地方政府规章",
         "部门规章"
