@@ -213,8 +213,13 @@ def merge(number, expected_sha=None):
 
 
 def pull_requests(sha):
-    """触发提交的 PR：仅保留开启中、目标 main、头部未变的。"""
-    listed = json.loads(run("gh", "api", f"repos/{REPO}/commits/{sha}/pulls"))
+    """触发提交的 PR：仅保留开启中、目标 main、头部未变的。
+
+    commits/<sha>/pulls 对 Fork 提交返回空，改列开启 PR 再按 head.sha 过滤。
+    """
+    listed = [json.loads(line) for line in run(
+        "gh", "api", "--paginate", "--jq", ".[]",
+        f"repos/{REPO}/pulls?state=open&base=main&per_page=100").splitlines()]
     return sorted(pr["number"] for pr in listed
                   if pr["state"] == "open" and pr["base"]["ref"] == "main" and
                   pr["head"]["sha"] == sha)

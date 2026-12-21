@@ -116,13 +116,16 @@ class Official(unittest.TestCase):
 
     @patch.object(auto, "run")
     def test_pull_requests_filters_stale_and_non_main(self, run):
+        """commits/<sha>/pulls 对 Fork 提交返回空，须从开启 PR 列表按 head.sha 过滤。"""
         def pr(number, **over):
             out = dict(number=number, state="open", base=dict(ref="main"), head=dict(sha="b"))
             out.update(over)
             return out
-        run.return_value = json.dumps([pr(1), pr(2, state="closed"), pr(3, base=dict(ref="dev")),
-                                       pr(4, head=dict(sha="a"))])
+        run.return_value = "\n".join(json.dumps(x) for x in [
+            pr(1), pr(2, state="closed"), pr(3, base=dict(ref="dev")), pr(4, head=dict(sha="a"))])
         self.assertEqual(auto.pull_requests("b"), [1])
+        self.assertIn("pulls?state=open&base=main", run.call_args[0][-1])
+        self.assertIn("--paginate", run.call_args[0])
 
     def test_cli_batch_exits_red_only_for_rejections(self):
         with patch.object(auto, "batch", return_value=[]), patch("sys.stdout", new_callable=io.StringIO):
