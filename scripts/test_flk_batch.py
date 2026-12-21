@@ -59,16 +59,25 @@ class CaptionFlags(unittest.TestCase):
 
     def test_unique_caption_is_strict(self):
         self.assertEqual(self.flags(CAPTION), {"题注日期数": 1, "严格": True,
-                                               "包含版本日期": True, "首日期等于版本": True})
+                                               "包含版本日期": True, "首日期等于版本": True,
+                                               "末日期等于版本": True})
 
     def test_second_date_breaks_strict_but_keeps_version_date(self):
         self.assertEqual(self.flags(TWIN_CAPTION), {"题注日期数": 2, "严格": False,
-                                                    "包含版本日期": True, "首日期等于版本": True})
+                                                    "包含版本日期": True, "首日期等于版本": True,
+                                                    "末日期等于版本": False})
 
     def test_first_date_equal_version_is_a_separate_axis(self):
         flags = self.flags("（2019年12月30日通过　2020年1月1日公布）")
         self.assertEqual((flags["严格"], flags["包含版本日期"], flags["首日期等于版本"]),
                          (False, True, False))
+
+    def test_last_date_equal_version_is_a_separate_axis(self):
+        """修正版的版本日期通常排在题注末位：该轴须与首日期轴分开量。"""
+        flags = self.flags("（2019年12月30日通过　2020年1月1日修订）")
+        self.assertEqual((flags["严格"], flags["包含版本日期"],
+                          flags["首日期等于版本"], flags["末日期等于版本"]),
+                         (False, True, False, True))
 
     def test_dates_after_the_first_article_are_not_caption_dates(self):
         old = file_text("2020-01-01")
@@ -81,6 +90,7 @@ class CaptionFlags(unittest.TestCase):
     def test_caption_without_dates(self):
         flags = self.flags("（全国人民代表大会常务委员会通过）")
         self.assertEqual((flags["题注日期数"], flags["严格"], flags["包含版本日期"]), (0, False, False))
+        self.assertEqual((flags["首日期等于版本"], flags["末日期等于版本"]), (False, False))
 
 
 class Rewrite(unittest.TestCase):

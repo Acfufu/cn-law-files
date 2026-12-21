@@ -40,7 +40,7 @@ RETRYABLE = (OSError, KeyError, TimeoutError)
 CATEGORIES = ("宪法", "法律", "行政法规", "监察法规", "司法解释", "地方性法规",
               "部门规章", "规范性文件")
 LEDGER_KEYS = ("路径", "类别", "题名", "版本", "编号", "结果", "阶段", "拒因",
-               "题注日期数", "严格", "包含版本日期", "首日期等于版本", "段数", "时延")
+               "题注日期数", "严格", "包含版本日期", "首日期等于版本", "末日期等于版本", "段数", "时延")
 
 _last_request = [0.0]
 _DOWNLOAD = automerge.download
@@ -136,7 +136,8 @@ def caption_flags(new_text, version):
     dates = re.findall(r"\d{4}年\d{1,2}月\d{1,2}日",
                        re.sub(r"\s+", "", heading).split("第一条", 1)[0][:1500])
     return {"题注日期数": len(dates), "严格": dates == [wanted],
-            "包含版本日期": wanted in dates, "首日期等于版本": dates[:1] == [wanted]}
+            "包含版本日期": wanted in dates, "首日期等于版本": dates[:1] == [wanted],
+            "末日期等于版本": dates[-1:] == [wanted]}
 
 
 def assess(path, meta, identifier, today, merge_lines, get_text, check):
