@@ -17,6 +17,6 @@
 4. **仓内口径同步**
    - CLI 参数、JSON 输出字段、标签规则、PR 模板、`AGENTS.md`、`CONTRIBUTING.md` 与 `.agents/skills/` 之间无互相矛盾；
    - 改动 `AGENTS.md` 时保持 README 提示词入口稳定，避免重复堆砌已在 `CONTRIBUTING.md` 维护的细则。
-5. **高影响基建必查**（命中 `.github/workflows/`、`scripts/check.py`、`scripts/automerge.py`、`scripts/versions.py`、`scripts/label.py`、`AGENTS.md`、`.agents/`、`registry/` 时必填）
+5. **高影响基建必查**（命中 `.github/workflows/`、`scripts/check.py`、`scripts/automerge.py`、`scripts/versions.py`、`scripts/label.py`、`scripts/prereview.py`、`AGENTS.md`、`.agents/`、`registry/` 时必填）
    - 核查对开放与堆叠 PR 的兼容性：是否会导致在途合法 PR 批量变红、破坏 `official-merge.yml` 自动合并通道或引发大规模合并冲突；
    - 若涉及校验口径收紧，核实“先修存量数据还是先紧校验”的合并顺序，并在审查结论中写明过渡影响。

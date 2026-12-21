@@ -7,24 +7,47 @@ from label import decide
 
 
 class Decide(unittest.TestCase):
-    def test_official_version_files(self):
-        self.assertEqual(decide("补全 3 份官方原文（20261215 批）",
-                                ["corpus/法律/××法/versions/2015-12-03.md"]),
-                         ["官方原文"])
+    def test_official_version_and_index_companions(self):
+        files = [
+            "corpus/法律/××法/versions/2015-12-03.md",
+            "corpus/法律/××法/README.md",
+            "corpus/法律/××法/metadata.yaml",
+            "corpus/INDEX.md",
+            "DASHBOARD.md",
+            "REGISTRY.md",
+            "history/README.md",
+            "history/馆藏版本.tsv",
+            "dist/article_index.jsonl",
+        ]
+        self.assertEqual(decide("补全 3 份官方原文（20261215 批）", files), ["官方原文"])
 
-    def test_governance_only(self):
+    def test_companion_without_version_still_requires_review(self):
+        self.assertEqual(decide("更正文献元数据", ["corpus/法律/××法/metadata.yaml"]),
+                         ["需人工复核"])
+        self.assertEqual(decide("手工更新馆藏表", ["history/馆藏版本.tsv"]),
+                         ["需人工复核"])
+
+    def test_governance_only_and_high_impact(self):
         self.assertEqual(decide("新增 issue 模板",
                                 [".github/pull_request_template.md", "CONTRIBUTING.md"]),
                          ["治理"])
+        self.assertEqual(decide("更新 Agent 入口与审查技能",
+                                ["AGENTS.md", ".agents/skills/law-review/SKILL.md"]),
+                         ["治理", "高影响基建"])
+        self.assertEqual(decide("label.yml: 补定时对账",
+                                [".github/workflows/label.yml"]),
+                         ["治理", "工具脚本", "高影响基建"])
 
-    def test_tool_title_prefix(self):
+    def test_tool_title_prefix_and_high_impact_scripts(self):
         self.assertEqual(decide("automerge:拒绝加密 zip", ["scripts/automerge.py"]),
-                         ["工具脚本", "需人工复核"])
+                         ["工具脚本", "高影响基建", "需人工复核"])
         self.assertEqual(decide("label.py: PR 按路径与标题自动打标", []),
                          ["工具脚本"])
         self.assertEqual(decide("board.py: sync 卡片", []),
                          ["工具脚本"])
         self.assertEqual(decide("数据批次直述标题", ["scripts/check.py"]),
+                         ["工具脚本", "高影响基建", "需人工复核"])
+        self.assertEqual(decide("locate: 修复检索排序", ["scripts/locate.py"]),
                          ["工具脚本", "需人工复核"])
 
     def test_mixed_data_and_nav(self):
@@ -36,6 +59,8 @@ class Decide(unittest.TestCase):
     def test_registry_and_rawdata_outside_whitelist(self):
         self.assertEqual(decide("上传原件", ["rawdata/x.zip"]),
                          ["需人工复核"])
+        self.assertEqual(decide("更新收集计划", ["registry/法律/plan.json"]),
+                         ["高影响基建", "需人工复核"])
 
     def test_generated_dist_not_review_signal(self):
         self.assertEqual(decide("补全 3 份官方原文（20261215 批）",
@@ -48,7 +73,7 @@ class Decide(unittest.TestCase):
     def test_additive_with_existing(self):
         self.assertEqual(decide("纠错：更正机关", ["corpus/法律/××法/versions/2015-12-03.md",
                                                    "registry/plan.tsv"]),
-                         ["官方原文", "需人工复核"])
+                         ["官方原文", "高影响基建", "需人工复核"])
 
 
 class Main(unittest.TestCase):
@@ -63,7 +88,7 @@ class Main(unittest.TestCase):
                     "labels": [{"name": "官方原文"}],
                 })
             if args[:3] == ("gh", "api", "--paginate"):
-                return "corpus/法律/××法/versions/2015-12-03.md\nhistory/馆藏版本.tsv"
+                return "corpus/法律/××法/versions/2015-12-03.md\ncollections/B101/book.json"
             return "[]"
 
         with patch.object(label, "run", side_effect=fake_run), \
@@ -91,7 +116,7 @@ class Main(unittest.TestCase):
             if args[:3] == ("gh", "api", f"repos/{label.REPO}/pulls/12"):
                 return json.dumps({
                     "title": "label.yml: 改用 workflow_run",
-                    "labels": [{"name": "治理"}, {"name": "工具脚本"}],
+                    "labels": [{"name": "治理"}, {"name": "工具脚本"}, {"name": "高影响基建"}],
                 })
             return ".github/workflows/label.yml"
 
@@ -100,6 +125,56 @@ class Main(unittest.TestCase):
             label.main()
 
         self.assertEqual(len(calls), 2)
+
+    def test_sha_matches_stacked_pr_and_dry_run_never_posts(self):
+        sha = "a" * 40
+        calls = []
+
+        def fake_run(*args, input_text=None):
+            calls.append((args, input_text))
+            if "--slurp" in args:
+                return json.dumps([[
+                    {"number": 160, "title": "补全广东法规", "labels": [],
+                     "base": {"ref": "work/official-sources-20261220-18"},
+                     "head": {"sha": sha}},
+                    {"number": 161, "title": "另一条", "labels": [],
+                     "base": {"ref": "main"},
+                     "head": {"sha": "b" * 40}},
+                ]])
+            return "corpus/地方性法规/广东省/示例/versions/2020-01-01.md"
+
+        with patch.object(label, "run", side_effect=fake_run), \
+             patch("sys.argv", ["label.py", "--sha", sha, "--dry-run"]):
+            label.main()
+
+        self.assertEqual(len(calls), 2)
+        self.assertIn("pulls?state=open&per_page=100", calls[0][0][-1])
+        self.assertNotIn("base=main", calls[0][0][-1])
+        self.assertIn("pulls/160/files?per_page=100", calls[1][0][3])
+
+    def test_all_open_continues_after_single_pr_error(self):
+        posted = []
+
+        def fake_run(*args, input_text=None):
+            if "--slurp" in args:
+                return json.dumps([[
+                    {"number": 50, "title": "冲突 PR", "labels": []},
+                    {"number": 51, "title": "正常 PR", "labels": []},
+                ]])
+            if "pulls/50/files" in args[3]:
+                raise OSError("network")
+            if "pulls/51/files" in args[3]:
+                return "rawdata/a.zip"
+            if "-X" in args:
+                posted.append((args[4], json.loads(input_text)))
+                return "[]"
+            return ""
+
+        with patch.object(label, "run", side_effect=fake_run), \
+             patch("sys.argv", ["label.py", "--all-open"]):
+            label.main()
+
+        self.assertEqual(posted, [(f"repos/{label.REPO}/issues/51/labels", {"labels": ["需人工复核"]})])
 
 
 if __name__ == "__main__":

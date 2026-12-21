@@ -43,7 +43,7 @@ description: 独立只读审查或复审 cn-law-files 的 PR：按 diff 路由�
 | `history/核对记录/`、`history/*.tsv`、`errata/`（PR #175 预留，合入前 main 不存在），或正文/元数据（`corpus/**/README.md`、`metadata.yaml`）纠错 | 纠错与核对 | [tracks/correction.md](tracks/correction.md) |
 | `scripts/`、`.github/`、`AGENTS.md`、`CONTRIBUTING.md`、`.agents/`、`docs/` | 工具与治理 | [tracks/tooling.md](tracks/tooling.md) |
 
-**高影响基建触发**：凡触及 `.github/workflows/`、`scripts/check.py`、`scripts/automerge.py`、`scripts/versions.py`、`scripts/label.py`、`AGENTS.md`、`.agents/` 或 `registry/`，在 [tracks/tooling.md](tracks/tooling.md) 中必查「高影响基建与在途 PR 影响」。
+**高影响基建触发**：凡触及 `.github/workflows/`、`scripts/check.py`、`scripts/automerge.py`、`scripts/versions.py`、`scripts/label.py`、`scripts/prereview.py`、`AGENTS.md`、`.agents/` 或 `registry/`，在 [tracks/tooling.md](tracks/tooling.md) 中必查「高影响基建与在途 PR 影响」。
 
 **完成判据**：所有命中轨道的核查项逐条给出明确结论，缺失关键依据处标 `未核实`。
 
