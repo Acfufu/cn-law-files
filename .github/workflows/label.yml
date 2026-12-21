@@ -81,4 +81,11 @@ jobs:
           if summary:
               pre_cmd += ["--summary-file", summary]
           subprocess.run(pre_cmd, check=True)
+          if target == ["--all-open"] and summary:
+              digest = subprocess.run(
+                  [sys.executable, "scripts/queue_digest.py", "--markdown"],
+                  check=True, capture_output=True, text=True,
+              )
+              with open(summary, "a", encoding="utf-8") as out:
+                  out.write("\n" + digest.stdout)
           PY
