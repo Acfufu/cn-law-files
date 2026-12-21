@@ -152,16 +152,49 @@ class Official(unittest.TestCase):
         old = f'---\n名称: "示例"\n版本: "2020-01-01"\n官网链接: "{url}"\n来源: "旧稿"\n获取方式: "文本提取"\n校对状态: "待核验"\n---\n# 示例\n旧内容'
         new = old.replace('来源: "旧稿"', f'原来源: "旧稿"\n来源: "{url}"\n获取日期: "2026-12-14"')
         new = new.replace("文本提取", "官方原文").replace("待核验", "机器校验").replace("旧内容", "2020年1月1日通过\n第一条 正文")
-        with patch.object(auto, "npc_text", return_value="示例 2020年1月1日通过 第一条 正文"):
-            def check(text):
+
+        def source(text):
+            rest = text.split("\n---\n", 1)[1].strip().split("\n", 1)[1]
+            return "示例 " + auto.compact(rest)
+
+        def check(text, fetched=None):
+            with patch.object(auto, "npc_text", return_value=fetched or source(text)):
                 auto.eligible({self.path: "M"}, lambda _: old, lambda _: text)
-            check(new)
-            for x, y in [("正文", "片段"), ("2020年", "2019年"), ("旧稿", "无出处"),
-                         ("ab12", "abcd"), ("通过", "通过2024年1月1日修订")]:
-                with self.assertRaises(ValueError):
-                    check(new.replace(x, y))
+        check(new)
+        for x, y in [("2020年", "2019年"), ("旧稿", "无出处"),
+                     ("ab12", "abcd"), ("通过", "通过2024年1月1日修订")]:
             with self.assertRaises(ValueError):
-                auto.replacement(new, new)
+                check(new.replace(x, y))
+        with self.assertRaises(ValueError):
+            check(new.replace("正文", "片段"), fetched=source(new))
+        with self.assertRaises(ValueError):
+            auto.replacement(new, new)
+
+    def test_replacement_caption_dates(self):
+        url = "https://flk.npc.gov.cn/detail?id=ab12"
+        old = f'---\n名称: "示例"\n版本: "2008-12-27"\n官网链接: "{url}"\n来源: "旧稿"\n获取方式: "文本提取"\n校对状态: "待核验"\n---\n# 示例\n旧内容'
+        new = old.replace('来源: "旧稿"', f'原来源: "旧稿"\n来源: "{url}"\n获取日期: "2026-12-22"')
+        new = new.replace("文本提取", "官方原文").replace("待核验", "机器校验")
+        caption = "1984年3月12日通过 根据2008年12月27日决定第三次修正"
+        multi = new.replace("旧内容", caption + "\n第一条 正文")
+        auto.replacement(old, multi)
+
+        def broken(x, y):
+            return multi.replace(x, y)
+        for x, y in [("2008年12月27日决定第三次修正", "2008年11月27日决定第三次修正"),
+                     (caption, "2020年6月20日通过"),
+                     (caption, "无日期题注")]:
+            with self.assertRaises(ValueError):
+                auto.replacement(old, broken(x, y))
+
+    def test_replacement_caption_decision_rejected(self):
+        url = "https://flk.npc.gov.cn/detail?id=ab12"
+        old = f'---\n名称: "示例"\n版本: "2020-06-20"\n官网链接: "{url}"\n来源: "旧稿"\n获取方式: "文本提取"\n校对状态: "待核验"\n---\n# 示例\n旧内容'
+        new = old.replace('来源: "旧稿"', f'原来源: "旧稿"\n来源: "{url}"\n获取日期: "2026-12-22"')
+        new = new.replace("文本提取", "官方原文").replace("待核验", "机器校验")
+        new = new.replace("旧内容", "2020年6月20日通过 2020年6月28日公布\n第一条 正文")
+        with self.assertRaises(ValueError):
+            auto.replacement(old, new)
 
     def test_docx_preview(self):
         import official

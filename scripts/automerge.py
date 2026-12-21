@@ -104,7 +104,8 @@ def replacement(old, new):
     body = strip_banner(new.split("\n---\n", 1)[1])
     heading = compact(body.strip().split("\n", 1)[-1]).split("第一条", 1)[0][:1500]
     dates = re.findall(r"\d{4}年\d{1,2}月\d{1,2}日", heading)
-    require(dates == [date], "题注日期不唯一或与版本不符")
+    # 题注日期按时间序排列：修订版的版本日期是题注末日期；首日期=版本的决定类无正文锚，维持拒绝。
+    require(dates and dates[-1] == date, "题注末日期不等于版本日期")
 
 
 def verify(text):

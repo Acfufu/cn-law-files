@@ -147,12 +147,21 @@ class Assess(unittest.TestCase):
         self.assertIn("> [官方原文](<%s>) <!-- source -->" % URL, text)
         self.assertIn('日期依据: "公布日期"', text)
 
-    def test_second_caption_date_is_quarantined(self):
-        record, text = self.assess("\n\n".join([NAME, "（2019年12月30日通过　2020年1月1日公布）", ARTICLE]))
+    def test_decision_caption_is_quarantined(self):
+        record, text = self.assess("\n\n".join([NAME, "（2020年1月1日通过　2020年6月28日公布）", ARTICLE]))
         self.assertEqual((record["结果"], record["阶段"]), ("拒", "题注门"))
         self.assertFalse(record["严格"])
         self.assertTrue(record["包含版本日期"])
+        self.assertTrue(record["首日期等于版本"])
+        self.assertFalse(record["末日期等于版本"])
         self.assertIsNone(text)
+
+    def test_amended_caption_passes_on_last_date(self):
+        record, text = self.assess("\n\n".join([NAME, "（2019年12月30日通过　2020年1月1日修正）", ARTICLE]))
+        self.assertEqual((record["结果"], record["阶段"]), ("PASS", "复核"))
+        self.assertFalse(record["严格"])
+        self.assertTrue(record["末日期等于版本"])
+        self.assertIn('获取方式: "官方原文"', text)
 
     def test_structural_reject_recorded_at_draft(self):
         def boom(_id):
@@ -228,19 +237,22 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(rows[0]["结果"], "PASS")
 
     def test_write_applies_only_to_pass_rows(self):
-        blocked = self.make("2021-03-05", TWIN_CAPTION, url=OTHER_URL)
+        blocked = self.make("2021-03-05", "（2021年3月5日通过　2021年3月12日公布）", url=OTHER_URL)
         before = blocked.read_text()
-        rows = self.cli("--no-verify", "--write", npc=by_ident({"ab" * 16: GOOD, "cd" * 16: TWIN}))
+        decision = "\n\n".join([NAME, "（2021年3月5日通过　2021年3月12日公布）", ARTICLE])
+        rows = self.cli("--no-verify", "--write", npc=by_ident({"ab" * 16: GOOD, "cd" * 16: decision}))
         self.assertEqual([row["结果"] for row in rows], ["PASS", "拒"])
         self.assertIn('获取方式: "官方原文"', self.a.read_text())
         self.assertEqual(blocked.read_text(), before)
 
     def test_paired_control_same_fetch_two_verdicts(self):
-        self.make("2021-03-05", TWIN_CAPTION, url=OTHER_URL)
-        rows = self.cli("--no-verify", npc=by_ident({"ab" * 16: GOOD, "cd" * 16: TWIN}))
+        self.make("2021-03-05", "（2021年3月5日通过　2021年3月12日公布）", url=OTHER_URL)
+        decision = "\n\n".join([NAME, "（2021年3月5日通过　2021年3月12日公布）", ARTICLE])
+        rows = self.cli("--no-verify", npc=by_ident({"ab" * 16: GOOD, "cd" * 16: decision}))
         self.assertEqual([row["阶段"] for row in rows], ["复核", "题注门"])
         self.assertEqual([row["严格"] for row in rows], [True, False])
-        self.assertEqual(rows[1]["包含版本日期"], True)
+        self.assertEqual(rows[1]["首日期等于版本"], True)
+        self.assertEqual(rows[1]["末日期等于版本"], False)
 
     def test_transport_error_does_not_abort_batch(self):
         second = self.make("2021-03-05", CAPTION, url=OTHER_URL)

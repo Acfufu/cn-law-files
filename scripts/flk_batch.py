@@ -129,7 +129,7 @@ def rewrite(header_text, updates):
 
 
 def caption_flags(new_text, version):
-    """复刻 `replacement()` 的题注判据，并给出放宽档的实测位。"""
+    """题注日期形态诊断位；判据以 `replacement()` 为准，不在此处复刻。"""
     day = version.split("-")
     wanted = f"{day[0]}年{int(day[1])}月{int(day[2])}日"
     heading = strip_banner(new_text.split("\n---\n", 1)[1]).strip().split("\n", 1)[-1]
