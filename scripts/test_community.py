@@ -123,6 +123,7 @@ class Community(unittest.TestCase):
             selected = community.choose(["V001"], set())
             self.assertEqual(selected["版本编号"], "法@2020")
             self.assertEqual(selected["类型"], "官方原文补全")
+            self.assertEqual(selected["推荐模板"], ".github/PULL_REQUEST_TEMPLATE/official.md")
             self.assertEqual(community.choose(["V001"], {selected["任务号"]})["版本编号"], "法@2000")
         self.assertIsNone(community.official_task(*rows[-1], "V001"))
 

@@ -8,7 +8,7 @@
    - 脚本仅使用 Python 3.10+ 标准库与仓库既定命令行工具（`git`、`gh`），未引入第三方 pip 包；
    - 索引、校验、比对与单测逻辑在离线环境可确定性复现，不依赖未声明的本机状态或临时目录。
 2. **GitHub Actions 与 Fork 信任边界**
-   - 凡拥有写权限（`contents: write`、`pull-requests: write`、`issues: write`）的工作流（`workflow_run`、`schedule`、`workflow_dispatch`），必须检出可信 `ref: main` 且设 `persist-credentials: false`；
+   - 新增或改动的、拥有写权限（`contents: write`、`pull-requests: write`、`issues: write`）且由 `workflow_run`、`schedule`、`workflow_dispatch` 触发的工作流，必须检出可信 `ref: main` 且设 `persist-credentials: false`；既有 `official-merge.yml` 尚缺 `persist-credentials: false`，记为已知待补债（随在途 #92 或后续变更补齐），审查时单列该既有债，不阻断无关改动；
    - 待审 PR 的标题、正文、分支名与文件一律通过 `gh api` / `git show` 或 `$GITHUB_EVENT_PATH` 在 Python 中按纯数据解析，绝不检出执行 PR 分支代码，绝不将不可信字符串直接拼进 shell 命令；
    - 写评论或打标逻辑须幂等、增量（additive-only），避免重复刷屏或误删人工标签。
 3. **回归测试与边界覆盖**

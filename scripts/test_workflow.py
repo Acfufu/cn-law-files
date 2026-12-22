@@ -56,6 +56,8 @@ class Workflow(unittest.TestCase):
     def test_stack_template_hint_on_missing_or_empty_body(self):
         self.assertEqual(stack.template_for("L001"), ".github/PULL_REQUEST_TEMPLATE/official.md")
         self.assertEqual(stack.template_for("B101"), ".github/PULL_REQUEST_TEMPLATE/correction.md")
+        with self.assertRaises(ValueError):
+            stack.template_for("V001")
         with tempfile.TemporaryDirectory() as tmp:
             missing = Path(tmp) / "missing.md"
             empty = Path(tmp) / "empty.md"

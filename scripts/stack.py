@@ -20,8 +20,11 @@ def base_for(key, part):
 
 
 def template_for(key):
-    name = "official.md" if key.startswith("L") else "correction.md"
-    return f".github/PULL_REQUEST_TEMPLATE/{name}"
+    if key.startswith("L"):
+        return ".github/PULL_REQUEST_TEMPLATE/official.md"
+    if key.startswith("B"):
+        return ".github/PULL_REQUEST_TEMPLATE/correction.md"
+    raise ValueError(f"template_for 仅支持 B/L 任务号：{key}")
 
 
 def main():

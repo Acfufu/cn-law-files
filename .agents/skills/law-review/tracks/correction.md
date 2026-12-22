@@ -1,6 +1,6 @@
 # 轨道 3：纠错与差异核对审查清单
 
-适用范围：正文/元数据纠错、`history/核对记录/*.json`（`V101`、`D001–D003`）、`history/*.tsv` 更新，以及 `errata/` 历史勘误记录。规范正文见 [CONTRIBUTING.md#交叉核验与差异处理](../../../../CONTRIBUTING.md#交叉核验与差异处理)、[CONTRIBUTING.md#持续纠错](../../../../CONTRIBUTING.md#持续纠错) 与 [history/交叉核对.md](../../../../history/交叉核对.md)。
+适用范围：正文/元数据纠错、`history/核对记录/*.json`（`V101`、`D001–D003`）、`history/*.tsv` 更新，以及 `errata/` 历史勘误记录（PR #175 预留，合入前 main 不存在）。规范正文见 [CONTRIBUTING.md#交叉核验与差异处理](../../../../CONTRIBUTING.md#交叉核验与差异处理)、[CONTRIBUTING.md#持续纠错](../../../../CONTRIBUTING.md#持续纠错) 与 [history/交叉核对.md](../../../../history/交叉核对.md)。
 
 ## 必查项
 
