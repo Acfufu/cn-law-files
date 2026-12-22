@@ -25,10 +25,4 @@ jobs:
           SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          prs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/pulls" | jq -r '.[] | select(.state == "open" and .base.ref == "main" and .head.sha == env.SHA) | .number')
-          for pr in $prs; do
-            files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$pr/files" --jq '.[] | select(.status == "added" or .status == "modified") | .filename')
-            if grep -Eq '^corpus/.+/versions/[0-9]{4}-[0-9]{2}-[0-9]{2}\.md$' <<<"$files"; then
-              python3 scripts/automerge.py "$pr" --sha "$SHA"
-            fi
-          done
+          python3 scripts/automerge.py --batch "$SHA"

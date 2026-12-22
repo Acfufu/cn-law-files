@@ -1,4 +1,6 @@
+import io
 import json
+import subprocess
 import unittest
 from unittest.mock import patch
 
@@ -69,7 +71,8 @@ class Official(unittest.TestCase):
         for result, head in [("failure", "b"), ("success", "c"), ("success", "b")]:
             checks = dict(check_runs=[dict(app=dict(id=15368), name="check",
                                            status="completed", conclusion=result)])
-            run.side_effect = [json.dumps(pr), "", "a", ":000000 100644 000 bbb A\0file\0",
+            run.side_effect = [json.dumps(pr), "", "a",
+                               f":000000 100644 000 bbb A\0{self.path}\0",
                                json.dumps(checks), json.dumps(dict(pr, head=dict(sha=head))), ""]
             if result == "success" and head == "b":
                 self.assertTrue(auto.merge(1))
@@ -79,21 +82,119 @@ class Official(unittest.TestCase):
                     auto.merge(1)
                 self.assertNotIn("merge", run.call_args.args)
 
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_merge_skips_pr_without_version_files(self, run, eligible):
+        pr = dict(draft=False, state="open", base=dict(ref="main", sha="a"),
+                  head=dict(sha="b"), changed_files=2, mergeable_state="clean")
+        run.side_effect = [json.dumps(pr), "", "a",
+                           ":000000 100644 000 bbb M\0scripts/check.py\0"
+                           ":000000 100644 000 bbb M\0README.md\0"]
+        self.assertFalse(auto.merge(1))
+        eligible.assert_not_called()
+        self.assertEqual(run.call_count, 4)
+
+    @patch.object(auto, "merge", side_effect=[True, ValueError("路径不在白名单"), False])
+    @patch.object(auto, "pull_requests", return_value=[7, 8, 9])
+    def test_batch_records_each_pr_instead_of_aborting(self, pulls, merge):
+        with patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertEqual(auto.batch("0" * 40), [8])
+        log = out.getvalue()
+        self.assertEqual(merge.call_count, 3)
+        for marker in ("#7 已合并", "#8 拒：ValueError: 路径不在白名单", "#9 跳过"):
+            self.assertIn(marker, log)
+
+    @patch.object(auto, "merge",
+                  side_effect=[subprocess.CalledProcessError(1, "gh"), False])
+    @patch.object(auto, "pull_requests", return_value=[7, 8])
+    def test_batch_accounts_a_subprocess_failure(self, pulls, merge):
+        """CalledProcessError 不是 OSError：窄捕获会让整批在此处中断。"""
+        with patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertEqual(auto.batch("0" * 40), [7])
+        self.assertIn("CalledProcessError", out.getvalue())
+        self.assertEqual(merge.call_count, 2)
+
+    @patch.object(auto, "run")
+    def test_pull_requests_filters_stale_and_non_main(self, run):
+        """commits/<sha>/pulls 对 Fork 提交返回空，须从开启 PR 列表按 head.sha 过滤。"""
+        def pr(number, **over):
+            out = dict(number=number, state="open", base=dict(ref="main"), head=dict(sha="b"))
+            out.update(over)
+            return out
+        run.return_value = "\n".join(json.dumps(x) for x in [
+            pr(1), pr(2, state="closed"), pr(3, base=dict(ref="dev")), pr(4, head=dict(sha="a"))])
+        self.assertEqual(auto.pull_requests("b"), [1])
+        self.assertIn("pulls?state=open&base=main", run.call_args[0][-1])
+        self.assertIn("--paginate", run.call_args[0])
+
+    def test_cli_batch_exits_red_only_for_rejections(self):
+        with patch.object(auto, "batch", return_value=[]), patch("sys.stdout", new_callable=io.StringIO):
+            self.assertIsNone(auto.main(["--batch", "0" * 40]))
+        with patch.object(auto, "batch", return_value=[7, 9]), self.assertRaises(SystemExit) as caught:
+            auto.main(["--batch", "0" * 40])
+        self.assertIn("2 份被拒 7 9", str(caught.exception))
+
+    def test_cli_requires_exactly_one_target(self):
+        for argv in ([], ["7", "--batch", "0" * 40]):
+            with patch("sys.stderr", new_callable=io.StringIO):
+                with self.assertRaises(SystemExit) as caught:
+                    auto.main(argv)
+            self.assertEqual(caught.exception.code, 2)
+
+    @patch.object(auto, "merge", side_effect=ValueError("路径不在白名单"))
+    def test_cli_single_pr_reports_rejection(self, merge):
+        with self.assertRaises(SystemExit) as caught:
+            auto.main(["7", "--sha", "b"])
+        self.assertIn("路径不在白名单", str(caught.exception))
+
     def test_official_replacement(self):
         url = "https://flk.npc.gov.cn/detail?id=ab12"
         old = f'---\n名称: "示例"\n版本: "2020-01-01"\n官网链接: "{url}"\n来源: "旧稿"\n获取方式: "文本提取"\n校对状态: "待核验"\n---\n# 示例\n旧内容'
         new = old.replace('来源: "旧稿"', f'原来源: "旧稿"\n来源: "{url}"\n获取日期: "2026-12-14"')
         new = new.replace("文本提取", "官方原文").replace("待核验", "机器校验").replace("旧内容", "2020年1月1日通过\n第一条 正文")
-        with patch.object(auto, "npc_text", return_value="示例 2020年1月1日通过 第一条 正文"):
-            def check(text):
+
+        def source(text):
+            rest = text.split("\n---\n", 1)[1].strip().split("\n", 1)[1]
+            return "示例 " + auto.compact(rest)
+
+        def check(text, fetched=None):
+            with patch.object(auto, "npc_text", return_value=fetched or source(text)):
                 auto.eligible({self.path: "M"}, lambda _: old, lambda _: text)
-            check(new)
-            for x, y in [("正文", "片段"), ("2020年", "2019年"), ("旧稿", "无出处"),
-                         ("ab12", "abcd"), ("通过", "通过2024年1月1日修订")]:
-                with self.assertRaises(ValueError):
-                    check(new.replace(x, y))
+        check(new)
+        for x, y in [("2020年", "2019年"), ("旧稿", "无出处"),
+                     ("ab12", "abcd"), ("通过", "通过2024年1月1日修订")]:
             with self.assertRaises(ValueError):
-                auto.replacement(new, new)
+                check(new.replace(x, y))
+        with self.assertRaises(ValueError):
+            check(new.replace("正文", "片段"), fetched=source(new))
+        with self.assertRaises(ValueError):
+            auto.replacement(new, new)
+
+    def test_replacement_caption_dates(self):
+        url = "https://flk.npc.gov.cn/detail?id=ab12"
+        old = f'---\n名称: "示例"\n版本: "2008-12-27"\n官网链接: "{url}"\n来源: "旧稿"\n获取方式: "文本提取"\n校对状态: "待核验"\n---\n# 示例\n旧内容'
+        new = old.replace('来源: "旧稿"', f'原来源: "旧稿"\n来源: "{url}"\n获取日期: "2026-12-22"')
+        new = new.replace("文本提取", "官方原文").replace("待核验", "机器校验")
+        caption = "1984年3月12日通过 根据2008年12月27日决定第三次修正"
+        multi = new.replace("旧内容", caption + "\n第一条 正文")
+        auto.replacement(old, multi)
+
+        def broken(x, y):
+            return multi.replace(x, y)
+        for x, y in [("2008年12月27日决定第三次修正", "2008年11月27日决定第三次修正"),
+                     (caption, "2020年6月20日通过"),
+                     (caption, "无日期题注")]:
+            with self.assertRaises(ValueError):
+                auto.replacement(old, broken(x, y))
+
+    def test_replacement_caption_decision_rejected(self):
+        url = "https://flk.npc.gov.cn/detail?id=ab12"
+        old = f'---\n名称: "示例"\n版本: "2020-06-20"\n官网链接: "{url}"\n来源: "旧稿"\n获取方式: "文本提取"\n校对状态: "待核验"\n---\n# 示例\n旧内容'
+        new = old.replace('来源: "旧稿"', f'原来源: "旧稿"\n来源: "{url}"\n获取日期: "2026-12-22"')
+        new = new.replace("文本提取", "官方原文").replace("待核验", "机器校验")
+        new = new.replace("旧内容", "2020年6月20日通过 2020年6月28日公布\n第一条 正文")
+        with self.assertRaises(ValueError):
+            auto.replacement(old, new)
 
     def test_docx_preview(self):
         import official

@@ -85,7 +85,7 @@ class DiagnoseAutomerge(unittest.TestCase):
         self.assertFalse(diag["eligible_offline"])
         self.assertIn("版本依据或其他信息变化需另行处理", "\n".join(diag["reasons"]))
 
-        # Case 2: immutable fields preserved, but caption has two dates
+        # Case 2: immutable fields preserved, but caption's last date (2024 修订) is not the version date
         old2 = old.replace("文件名日期", "公布日期")
         new_multi = old2.replace('来源: "旧稿"',
             f'原来源: "旧稿"\n来源: "{url}"\n获取日期: "2026-12-22"').replace(
@@ -93,7 +93,7 @@ class DiagnoseAutomerge(unittest.TestCase):
             "旧文", "2020年1月1日通过 2024年1月1日修订\n第一条 正文")
         diag2 = pre.diagnose_automerge(make_pr(), {self.path: "modified"}, lambda _: old2, lambda _: new_multi)
         self.assertFalse(diag2["eligible_offline"])
-        self.assertIn("题注日期不唯一或与版本不符", "\n".join(diag2["reasons"]))
+        self.assertIn("题注末日期不等于版本日期", "\n".join(diag2["reasons"]))
 
     def test_readme_outside_block_change_reported(self):
         old = "头部\n<!-- coverage:start -->\n旧统计\n<!-- coverage:end -->\n尾部\n"
