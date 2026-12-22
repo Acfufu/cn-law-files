@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from unittest.mock import patch
 
@@ -74,6 +75,22 @@ class Decide(unittest.TestCase):
         self.assertEqual(decide("纠错：更正机关", ["corpus/法律/××法/versions/2015-12-03.md",
                                                    "registry/plan.tsv"]),
                          ["官方原文", "高影响基建", "需人工复核"])
+
+    def test_official_paths_align_with_automerge_versions(self):
+        # 与 automerge.eligible 的版本路径正则（scripts/automerge.py）等价：均要求 corpus/<2+ 段>/versions/<日期>.md
+        autover = re.compile(r"corpus/(?:[^/]+/){2,}versions/\d{4}-\d\d-\d\d.md")
+        for path in ("corpus/法律/××法/versions/2015-12-03.md",
+                     "corpus/法律/民法商法/××法/versions/2015-12-03.md",
+                     "corpus/法律/versions/2020-01-01.md",
+                     "corpus/法律/××法/versions/2020-1-1.md"):
+            self.assertEqual(bool(label.OFFICIAL_PATHS.fullmatch(path)),
+                             bool(autover.fullmatch(path)), path)
+        self.assertEqual(decide("补全官方原文", ["corpus/法律/versions/2020-01-01.md"]), ["需人工复核"])
+
+    def test_conventional_prefix_titles_are_not_tool_scripts(self):
+        self.assertEqual(decide("fix: 修复文档错字", []), [])
+        self.assertEqual(decide("ci: 调整缓存", []), [])
+        self.assertEqual(decide("check.py: 收紧校验", []), ["工具脚本"])
 
 
 class Main(unittest.TestCase):
@@ -175,6 +192,18 @@ class Main(unittest.TestCase):
             label.main()
 
         self.assertEqual(posted, [(f"repos/{label.REPO}/issues/51/labels", {"labels": ["需人工复核"]})])
+
+    def test_single_pr_error_skips_without_raising(self):
+        def fake_run(*args, input_text=None):
+            if args[:3] == ("gh", "api", f"repos/{label.REPO}/pulls/85"):
+                return json.dumps({"title": "补全官方原文", "labels": []})
+            raise OSError("network")
+
+        with patch.object(label, "run", side_effect=fake_run), \
+             patch("sys.argv", ["label.py", "85"]), \
+             patch("sys.stdout", new_callable=__import__("io").StringIO) as out:
+            label.main()
+        self.assertIn("打标跳过", out.getvalue())
 
 
 if __name__ == "__main__":

@@ -95,6 +95,96 @@ class DiagnoseAutomerge(unittest.TestCase):
         self.assertFalse(diag2["eligible_offline"])
         self.assertIn("题注日期不唯一或与版本不符", "\n".join(diag2["reasons"]))
 
+    def test_readme_outside_block_change_reported(self):
+        old = "头部\n<!-- coverage:start -->\n旧统计\n<!-- coverage:end -->\n尾部\n"
+        new = old.replace("尾部", "尾部被改")
+        files = {self.path: "added", "README.md": "modified"}
+        diag = pre.diagnose_automerge(
+            make_pr(), files,
+            lambda p: old if p == "README.md" else "",
+            lambda p: SAMPLE_OFFICIAL if p != "README.md" else new)
+        self.assertFalse(diag["eligible_offline"])
+        self.assertIn("README.md", "\n".join(diag["reasons"]))
+        same_outside = old.replace("旧统计", "新统计")
+        diag2 = pre.diagnose_automerge(
+            make_pr(), files,
+            lambda p: old if p == "README.md" else "",
+            lambda p: SAMPLE_OFFICIAL if p != "README.md" else same_outside)
+        self.assertTrue(diag2["eligible_offline"])
+
+    def test_book_mapping_outside_pure_fill_reported(self):
+        book = "collections/B101/book.json"
+        old_obj = {"书号": "B101", "条目": [{"名称": "甲", "定位": "1", "版本": "2020", "路径": None}]}
+        fill = {"书号": "B101", "条目": [{"名称": "甲", "定位": "1", "版本": "2020", "路径": self.path}]}
+        bad = {"书号": "B101", "条目": [{"名称": "乙", "定位": "1", "版本": "2020", "路径": self.path}]}
+        files = {self.path: "added", book: "modified"}
+
+        def readers(new_obj):
+            return (lambda p: json.dumps(old_obj) if p == book else "",
+                    lambda p: json.dumps(new_obj) if p == book else SAMPLE_OFFICIAL)
+
+        diag = pre.diagnose_automerge(make_pr(), files, *readers(fill))
+        self.assertTrue(diag["eligible_offline"])
+        diag2 = pre.diagnose_automerge(make_pr(), files, *readers(bad))
+        self.assertFalse(diag2["eligible_offline"])
+        self.assertIn("书目映射超出纯补填未关联路径范围", "\n".join(diag2["reasons"]))
+
+    def test_pending_marker_and_unlisted_domain_reported(self):
+        pending = SAMPLE_OFFICIAL.replace("正文内容。", "正文内容。<!-- 待核：疑点 -->")
+        diag = pre.diagnose_automerge(make_pr(), {self.path: "added"}, lambda _: "", lambda _: pending)
+        self.assertFalse(diag["eligible_offline"])
+        self.assertIn("仅自动合并无待核项的机器校验官方原文", "\n".join(diag["reasons"]))
+        bad_domain = SAMPLE_OFFICIAL.replace("https://flk.npc.gov.cn/detail?id=ab12", "https://example.com/x")
+        diag2 = pre.diagnose_automerge(make_pr(), {self.path: "added"}, lambda _: "", lambda _: bad_domain)
+        self.assertFalse(diag2["eligible_offline"])
+        self.assertIn("官网域名未收录", "\n".join(diag2["reasons"]))
+
+    def test_truncated_at_inspection_limit(self):
+        n = pre.MAX_BLOB_INSPECT + 1
+        paths = {f"corpus/法律/示例法/versions/{i:04d}-01-01.md": "added" for i in range(n)}
+        diag = pre.diagnose_automerge(make_pr(), paths, lambda _: "", lambda _: SAMPLE_OFFICIAL)
+        self.assertTrue(diag["truncated"])
+        self.assertFalse(diag["eligible_offline"])
+        self.assertIn(f"已抽检前 {pre.MAX_BLOB_INSPECT}/{n} 份", "\n".join(diag["reasons"]))
+
+    def test_blobs_unavailable_not_eligible(self):
+        diag = pre.diagnose_automerge(make_pr(), {self.path: "added"}, None, None)
+        self.assertFalse(diag["blobs_checked"])
+        self.assertFalse(diag["eligible_offline"])
+        self.assertEqual(diag["reasons"], [])
+
+    def test_deleted_or_renamed_version_reported(self):
+        diag = pre.diagnose_automerge(make_pr(), {self.path: "removed"})
+        self.assertIsNotNone(diag)
+        self.assertFalse(diag["eligible_offline"])
+        self.assertIn("含删除或重命名文件", "\n".join(diag["reasons"]))
+        self.assertIsNone(pre.diagnose_automerge(make_pr(), {"README.md": "modified"}))
+
+    def test_build_meta_tracks_mergeable_and_children(self):
+        self.assertNotEqual(pre.build_meta(make_pr(mergeable=True), []),
+                            pre.build_meta(make_pr(mergeable=False), []))
+        self.assertEqual(pre.build_meta(make_pr(), [7, 9])["children"], [7, 9])
+        self.assertNotEqual(pre.build_meta(make_pr(), [7]), pre.build_meta(make_pr(), []))
+
+    def test_should_comment_triggers_on_review_labels(self):
+        for name in ("需人工复核", "工具脚本", "治理"):
+            self.assertTrue(pre.should_comment([name], False, None, []))
+        self.assertTrue(pre.should_comment([], True, None, []))
+        self.assertFalse(pre.should_comment([], False, None, []))
+        docs_labels = pre.label.decide("更新文档", ["docs/notes.md"])
+        self.assertNotIn("需人工复核", docs_labels)
+        self.assertTrue(pre.should_comment(docs_labels, False, None, []))
+
+    def test_sanitize_strips_backticks_and_newlines(self):
+        self.assertEqual(pre.sanitize_inline("a`b\nc"), "a'b c")
+        pr = make_pr(base={"ref": "work/evil`\n## 注入", "sha": "1" * 40})
+        files = {self.path: "added", "evil`\n- 注入": "added"}
+        diag = pre.diagnose_automerge(pr, files, lambda _: "", lambda _: SAMPLE_OFFICIAL)
+        body = pre.render_comment(pr, ["需人工复核"], ["工具与治理"], False, diag, [],
+                                  pre.build_meta(pr, []))
+        self.assertNotIn("\n## 注入", body)
+        self.assertIn("work/evil' ## 注入", body)
+
 
 class HygieneAndSecurity(unittest.TestCase):
     def test_hygiene_signals_stacked_children_conflict_and_high_impact(self):
@@ -200,7 +290,7 @@ class CommentLifecycle(unittest.TestCase):
         self.assertEqual(res["comment_action"], "unchanged")
         self.assertEqual(api_call.call_count, 3)
 
-        # 2) Scheduled all-open run sees identical meta -> skips file fetch & git fetch completely.
+        # 2) Scheduled run already has a bot comment whose meta is unchanged -> skips file fetch & git fetch.
         with patch.object(pre, "run", side_effect=[json.dumps(pr), json.dumps([[existing]])]) as api_call, \
              patch.object(pre, "fetch_pr_blobs", side_effect=AssertionError("不应拉取 git 对象")):
             res2 = pre.inspect_pr(200, [pr], dry_run=False, skip_unchanged_blobs=True)

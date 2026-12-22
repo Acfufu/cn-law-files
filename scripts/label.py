@@ -9,8 +9,8 @@ from board import REPO
 GOVERNANCE_PATHS = re.compile(
     r"^(\.github/|AGENTS\.md$|\.agents/|CONTRIBUTING\.md$|README\.md$|DASHBOARD\.md$|docs/)"
 )
-OFFICIAL_PATHS = re.compile(r"^corpus/.+/versions/\d{4}-\d{2}-\d{2}\.md$")
-TOOL_TITLE = re.compile(r"^[a-z][a-z0-9_.-]*:")
+OFFICIAL_PATHS = re.compile(r"^corpus/(?:[^/]+/){2,}versions/\d{4}-\d{2}-\d{2}\.md$")
+TOOL_TITLE = re.compile(r"^(?!(?:fix|feat|ci|docs|chore|refactor|test|style|perf|build|revert)\b)[a-z][a-z0-9_.-]*:")
 HIGH_IMPACT_PATHS = re.compile(
     r"^(\.github/workflows/|scripts/(?:check|automerge|versions|label|prereview)\.py$"
     r"|AGENTS\.md$|\.agents/|registry/)"
@@ -104,7 +104,10 @@ def main():
     args = parser.parse_args()
 
     if args.number is not None:
-        apply_labels(args.number, dry_run=args.dry_run)
+        try:
+            apply_labels(args.number, dry_run=args.dry_run)
+        except (ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
+            print(f"#{args.number} 打标跳过：{exc}")
         return
 
     pulls = open_pulls()

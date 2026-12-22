@@ -185,12 +185,12 @@ git switch -c work/B001/02
 | 含 `.github/workflows/`、`scripts/{check,automerge,versions,label,prereview}.py`、`AGENTS.md`、`.agents/`、`registry/` | 高影响基建 |
 | 含上述白名单及 `check.py --index` 配套生成物之外的文件（如 `collections/` 映射、`registry/`、`rawdata/`、`history/` 非自动表、`scripts/`） | 需人工复核 |
 
-`dist/` 始终不计入「需人工复核」；纯官方原文 PR 随 `check.py --index` 同步更新的目录、导航与馆藏清单（`corpus/INDEX.md`、`REGISTRY.md`、`CATALOG.md`、`history/README.md`、`history/馆藏版本.tsv` 及对应文献 `README.md`/`metadata.yaml`）也不再误触发「需人工复核」。「需人工复核」与「高影响基建」只作提示，不改变[官方原文自动合并](#官方原文自动合并)的判定口径。issue 标签由两个 issue 模板的 `labels` 字段直接指定，无需脚本。
+`dist/` 始终不计入「需人工复核」；纯官方原文 PR 随 `check.py --index` 同步更新的目录、导航与馆藏清单（`corpus/INDEX.md`、`REGISTRY.md`、`CATALOG.md`、`history/README.md`、`history/馆藏版本.tsv` 及书目目录 `README.md`）以及书目元数据 `metadata.yaml` 也不再误触发「需人工复核」。「需人工复核」与「高影响基建」只作提示，不改变[官方原文自动合并](#官方原文自动合并)的判定口径。issue 标签由两个 issue 模板的 `labels` 字段直接指定，无需脚本。
 
 **离线预审摘要**（[scripts/prereview.py](scripts/prereview.py)）100% 为提示性检查，绝不阻断合并、绝不联网抓取官网：
 
 - 所有受检 PR 的命中轨道、离线自动合并结构预检结果与表单/冲突/堆叠提醒均写入 GitHub Actions Step Summary；
-- 仅当命中人工复核/高影响基建、存在离线可判定的自动合并阻断原因（如非 `main` base、白名单外文件、`日期依据` 等不可变字段变动、题注多日期）、表单缺关键项、合并冲突或存在开放堆叠子 PR 时，才在 PR 上维护**一条幂等评论**；纯通过离线预检的官方原文 PR 保持评论区静默。
+- 仅当命中人工复核/高影响基建、命中「工具脚本」或「治理」标签、存在离线可判定的自动合并阻断原因（如非 `main` base、白名单外文件、`日期依据` 等不可变字段变动、题注多日期）、表单缺关键项、合并冲突或存在开放堆叠子 PR 时，才在 PR 上维护**一条幂等评论**；纯通过离线预检的官方原文 PR 保持评论区静默。
 
 ## 持续纠错
 

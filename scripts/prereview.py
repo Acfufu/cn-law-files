@@ -29,7 +29,7 @@ DIST_TOP = re.compile(r"^dist/[^/]+$")
 OFFICIAL_URL = re.compile(r"^https://(?:(?:[a-z0-9-]+\.)+gov\.cn|news\.12371\.cn)/[^\s]+$")
 COLLECTION_PATH = re.compile(r"^(collections/|rawdata/|CATALOG\.md$|registry/)")
 CORRECTION_PATH = re.compile(r"^(history/核对记录/|errata/)")
-CORRECTION_TITLE = re.compile(r"纠错|更正|勘误|核对|异文")
+CORRECTION_TITLE = re.compile(r"纠错|更正|勘误|核对记录|异文")
 TOOLING_PATH = re.compile(r"^(scripts/|\.github/|AGENTS\.md$|\.agents/|CONTRIBUTING\.md$|docs/)")
 TEMPLATE_PLACEHOLDERS = (
     "面向未看过前序对话的审查者，一句话说明本 PR 改了什么",
@@ -166,7 +166,17 @@ def diagnose_automerge(pr, file_statuses, before_blob=None, after_blob=None):
     versions = sorted(p for p, st in norm.items()
                       if st in ("A", "M") and label.OFFICIAL_PATHS.match(p))
     if not versions:
-        return None
+        removed = sorted(p for p, st in norm.items()
+                         if st in ("D", "R") and label.OFFICIAL_PATHS.match(p))
+        if not removed:
+            return None
+        return {
+            "version_count": 0,
+            "blobs_checked": False,
+            "truncated": False,
+            "eligible_offline": False,
+            "reasons": ["含删除或重命名文件：" + fmt_paths(removed)],
+        }
 
     reasons = []
     if pr.get("draft"):
@@ -313,13 +323,17 @@ def build_meta(pr, child_prs):
 def render_comment(pr, labels_list, tracks, high_impact, automerge_diag, hygiene_notes, meta, *, clean_update=False):
     meta_line = f"{META_PREFIX}{json.dumps(meta, ensure_ascii=False, sort_keys=True)} -->"
     if clean_update:
-        count = automerge_diag["version_count"] if automerge_diag else 0
+        if automerge_diag is None:
+            detail = "- **离线预检通过**：当前改动不涉及自动合并范围（无新增或补全的官方原文版本正文）。"
+        else:
+            detail = (f"- **离线预检通过**：共 {automerge_diag['version_count']} 份官方原文满足结构性自动合并条件，"
+                      "静候 `official-merge.yml` 联网核验与自动合并。")
         return "\n".join([
             MARKER,
             meta_line,
             "### 自动预审摘要（提示性，不阻断合并）",
             "",
-            f"- **离线预检通过**：共 {count} 份官方原文满足结构性自动合并条件，静候 `official-merge.yml` 联网核验与自动合并。",
+            detail,
         ]) + "\n"
 
     track_links = "、".join(
