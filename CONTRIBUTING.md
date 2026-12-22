@@ -192,7 +192,7 @@ git switch -c work/B001/02
 - 所有受检 PR 的命中轨道、离线自动合并结构预检结果与表单/冲突/堆叠提醒均写入 GitHub Actions Step Summary；
 - 仅当命中人工复核/高影响基建、命中「工具脚本」或「治理」标签、存在离线可判定的自动合并阻断原因（如非 `main` base、白名单外文件、`日期依据` 等不可变字段变动、题注多日期）、表单缺关键项、合并冲突或存在开放堆叠子 PR 时，才在 PR 上维护**一条幂等评论**；纯通过离线预检的官方原文 PR 保持评论区静默。
 
-**只读队列巡检**（[scripts/queue_digest.py](scripts/queue_digest.py)）：维护者或审查者在本地运行 `python3 scripts/queue_digest.py --markdown`（支持 `--json` 与单次接口的 `--fast` 模式），可集中查看开放 PR 的堆叠分支链拓扑、冲突 PR、滞留 Draft、零标签、高影响基建与官文自动合并离线漏斗。`label.yml` 定时对账也会自动把巡检摘要写入 Actions Step Summary，不在旧 PR 评论区刷催办。
+**只读队列巡检**（[scripts/queue_digest.py](scripts/queue_digest.py)）：维护者或审查者在本地运行 `python3 scripts/queue_digest.py --markdown`（支持 `--json` 与单次接口的 `--fast` 模式；`--fast` 不查逐 PR 文件清单，高敏仅统计已有标签、自动合并漏斗不检查），可集中查看开放 PR 的堆叠分支链拓扑、冲突 PR、滞留 Draft、零标签、高敏、外部 Fork 与源仓库不可见 PR，以及官方原文自动合并的路径与状态级离线漏斗（仅覆盖成功拉取改动文件清单的 PR，`--fast` 或详情拉取失败时不完整）。`label.yml` 定时对账也会自动把巡检摘要写入 Actions Step Summary，不在旧 PR 评论区刷催办。
 
 ## 持续纠错
 

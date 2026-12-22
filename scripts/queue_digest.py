@@ -53,7 +53,7 @@ def build_stacks(pulls):
     by_head = {}
     for pr in ordered:
         head = pr.get("head") or {}
-        if (head.get("repo") or {}).get("full_name") == REPO and head.get("ref"):
+        if (head.get("repo") or {}).get("full_name") == REPO and head.get("ref") and head.get("ref") != "main":
             by_head.setdefault(head["ref"], pr["number"])
 
     parent_of = {}
@@ -125,12 +125,22 @@ def _automerge_bucket(reason):
     return reason
 
 
-def summarize_queue(pulls, details=None, *, now=None, stale_days=DEFAULT_STALE_DAYS, errors=None):
+def summarize_queue(pulls, details=None, *, now=None, stale_days=DEFAULT_STALE_DAYS, errors=None, fast=False):
     """Aggregate open PRs into topology, health buckets, and automerge funnel."""
     now = now or datetime.now(timezone.utc)
     details = details or {}
     errors = errors or {}
     ordered = sorted(pulls, key=lambda p: p["number"])
+    if fast:
+        details_state = "fast"
+    elif not ordered:
+        details_state = "empty"
+    elif not details:
+        details_state = "failed"
+    elif errors:
+        details_state = "partial"
+    else:
+        details_state = "full"
 
     stacks = build_stacks(ordered)
     conflicting = []
@@ -138,6 +148,8 @@ def summarize_queue(pulls, details=None, *, now=None, stale_days=DEFAULT_STALE_D
     missing_labels = []
     high_impact = []
     external_forks = []
+    repo_unavailable = []
+    files_checked = 0
     official_total = 0
     official_path_ready = []
     automerge_blockers = Counter()
@@ -167,9 +179,13 @@ def summarize_queue(pulls, details=None, *, now=None, stale_days=DEFAULT_STALE_D
             stale_drafts.append(brief)
         if not labels:
             missing_labels.append(brief)
-        if head_repo and head_repo != REPO:
+        if head_repo is None:
+            repo_unavailable.append(brief)
+        elif head_repo != REPO:
             external_forks.append({**brief, "head_repo": head_repo})
 
+        if files is not None:
+            files_checked += 1
         predicted_labels = label.decide(brief["title"], sorted(files)) if files is not None else []
         if "高影响基建" in labels or "高影响基建" in predicted_labels:
             high_impact.append(brief)
@@ -192,6 +208,8 @@ def summarize_queue(pulls, details=None, *, now=None, stale_days=DEFAULT_STALE_D
         "draft_open": sum(1 for p in ordered if p.get("draft")),
         "stale_days": stale_days,
         "details_fetched": bool(details),
+        "details_state": details_state,
+        "high_impact_complete": (not fast) and files_checked == len(ordered),
         "detail_errors": dict(sorted(errors.items())),
         "stacks": stacks,
         "conflicting": conflicting,
@@ -199,6 +217,7 @@ def summarize_queue(pulls, details=None, *, now=None, stale_days=DEFAULT_STALE_D
         "missing_labels": missing_labels,
         "high_impact": high_impact,
         "external_forks": external_forks,
+        "repo_unavailable": repo_unavailable,
         "automerge_funnel": {
             "official_prs": official_total,
             "path_eligible": official_path_ready,
@@ -209,8 +228,23 @@ def summarize_queue(pulls, details=None, *, now=None, stale_days=DEFAULT_STALE_D
 
 def _fmt_chain(stack):
     members = stack["members"]
+    edges = stack.get("edges", [])
+    children = defaultdict(list)
+    for parent, child in edges:
+        children[parent].append(child)
+    branching = any(len(kids) > 1 for kids in children.values())
+
+    def walk_tree(node, seen):
+        kids = [kid for kid in children.get(node, []) if kid not in seen]
+        if not kids:
+            return f"#{node}"
+        seen = seen | {node}
+        if len(kids) == 1:
+            return f"#{node} → {walk_tree(kids[0], seen)}"
+        return f"#{node} → ({'、'.join(walk_tree(kid, seen) for kid in kids)})"
+
     if len(members) <= 6:
-        chain = " → ".join(f"#{n}" for n in members)
+        chain = walk_tree(stack["root"], set())
     else:
         chain = f"#{members[0]} → #{members[1]} → … → #{members[-2]} → #{members[-1]}"
     flags = []
@@ -220,6 +254,8 @@ def _fmt_chain(stack):
         flags.append(f"孤立基分支 `{prereview.sanitize_inline(stack['base'])}`")
     else:
         flags.append(f"根 base `{prereview.sanitize_inline(stack['base'])}`")
+    if branching and len(members) > 6:
+        flags.append("含分叉")
     return f"{chain}（共 {len(members)} 个，{'；'.join(flags)}）"
 
 
@@ -228,21 +264,31 @@ def _fmt_pr_list(items, *, limit=15, extra=None):
     for item in items[:limit]:
         suffix = f" · {extra(item)}" if extra else ""
         title = prereview.sanitize_inline(item["title"])
-        lines.append(f"- #{item['number']}（@{item['author']}{suffix}）{title}")
+        lines.append(f"- #{item['number']}（@{item['author']}{suffix}）`{title}`")
     if len(items) > limit:
         lines.append(f"- … 其余 {len(items) - limit} 个未展开")
     return lines
 
 
+def _incomplete_note(digest):
+    if digest["details_state"] == "fast":
+        return "--fast 模式"
+    failed = len(digest["detail_errors"])
+    return f"详情拉取失败 {failed} 个 PR" if failed else "详情未拉取"
+
+
 def render_markdown(digest):
     funnel = digest["automerge_funnel"]
+    state = digest["details_state"]
+    hi_complete = digest.get("high_impact_complete", state in ("full", "empty"))
+    hi_mark = "" if hi_complete else "（未完整检查）"
     lines = [
         "## 开放 PR 队列巡检摘要（只读）",
         "",
         (f"快照时间：`{digest['generated_at']}` · 开放 PR 共 **{digest['total_open']}** 个"
          f"（Ready **{digest['ready_open']}** / Draft **{digest['draft_open']}**）"
          f" · 冲突 **{len(digest['conflicting'])}** · 滞留 Draft（≥{digest['stale_days']}天）**{len(digest['stale_drafts'])}**"
-         f" · 零标签 **{len(digest['missing_labels'])}** · 高影响基建 **{len(digest['high_impact'])}**"),
+         f" · 零标签 **{len(digest['missing_labels'])}** · 高影响基建 **{len(digest['high_impact'])}**{hi_mark}"),
         "",
         "### 1. 堆叠 PR 拓扑",
     ]
@@ -255,15 +301,22 @@ def render_markdown(digest):
     lines.extend(["", "### 2. 需关注分桶"])
     if digest["conflicting"]:
         lines.append(f"**合并冲突（{len(digest['conflicting'])}）**")
-        lines.extend(_fmt_pr_list(digest["conflicting"], extra=lambda x: f"base `{x['base']}`"))
+        lines.extend(_fmt_pr_list(
+            digest["conflicting"], extra=lambda x: f"base `{prereview.sanitize_inline(x['base'])}`"))
+    elif state in ("full", "empty"):
+        lines.append("- 合并冲突：0")
     else:
-        lines.append(f"- 合并冲突：{'0' if digest['details_fetched'] else '未检查（--fast 模式）'}")
+        lines.append(f"- 合并冲突：未完整检查（{_incomplete_note(digest)}）")
 
     if digest["high_impact"]:
-        lines.append(f"**高影响基建（{len(digest['high_impact'])}）**")
+        head = f"**高影响基建（{len(digest['high_impact'])}"
+        head += "）**" if hi_complete else "，仅统计已有标签，未完整检查）**"
+        lines.append(head)
         lines.extend(_fmt_pr_list(digest["high_impact"], extra=lambda x: "Draft" if x["draft"] else "Ready"))
-    else:
+    elif hi_complete:
         lines.append("- 高影响基建：0")
+    else:
+        lines.append(f"- 高影响基建：未完整检查（{_incomplete_note(digest)}，仅统计已有标签）")
 
     if digest["stale_drafts"]:
         lines.append(f"**滞留 Draft ≥ {digest['stale_days']} 天（{len(digest['stale_drafts'])}）**")
@@ -280,22 +333,34 @@ def render_markdown(digest):
 
     if digest["external_forks"]:
         lines.append(f"**外部 Fork PR（{len(digest['external_forks'])}）**")
-        lines.extend(_fmt_pr_list(digest["external_forks"], extra=lambda x: f"`{x['head_repo']}`"))
+        lines.extend(_fmt_pr_list(
+            digest["external_forks"], extra=lambda x: f"`{prereview.sanitize_inline(x['head_repo'])}`"))
+    if digest.get("repo_unavailable"):
+        lines.append(f"**源仓库不可见 PR（{len(digest['repo_unavailable'])}）**（可能 Fork 已删除）")
+        lines.extend(_fmt_pr_list(digest["repo_unavailable"], extra=lambda x: "head.repo 不可见"))
 
     lines.extend(["", "### 3. 官方原文自动合并离线漏斗（路径与状态级）"])
-    if not digest["details_fetched"]:
+    if state == "fast":
         lines.append("- `--fast` 模式跳过逐 PR 文件清单查询")
-    elif funnel["official_prs"] == 0:
-        lines.append("- 当前无触及 `corpus/**/versions/*.md` 的开放 PR")
+    elif state == "failed":
+        lines.append("- 逐 PR 文件清单拉取全部失败，本项未检查")
     else:
-        lines.append(
-            f"- 触及版本正文的开放 PR 共 **{funnel['official_prs']}** 个："
-            f"路径与状态满足自合条件（待正文/官网核验）**{len(funnel['path_eligible'])}** 个"
-        )
-        if funnel["path_eligible"]:
-            lines.append("  - 候选：" + "、".join(f"#{x['number']}" for x in funnel["path_eligible"][:15]))
-        for reason, count in funnel["blocker_counts"].items():
-            lines.append(f"  - 阻断原因「{reason}」：{count} 个")
+        if state == "partial":
+            lines.append(f"- 详情拉取失败 {len(digest['detail_errors'])} 个 PR，以下仅统计成功拉取的部分")
+        if funnel["official_prs"] == 0:
+            lines.append("- 当前无新增、修改或删除（A/M/D/R）状态的版本正文开放 PR")
+        else:
+            lines.append(
+                f"- 触及版本正文的开放 PR 共 **{funnel['official_prs']}** 个："
+                f"路径与状态满足自合条件（待正文/官网核验）**{len(funnel['path_eligible'])}** 个"
+            )
+            if funnel["path_eligible"]:
+                names = "、".join(f"#{x['number']}" for x in funnel["path_eligible"][:15])
+                more = (f" 等共 {len(funnel['path_eligible'])} 个"
+                        if len(funnel["path_eligible"]) > 15 else "")
+                lines.append("  - 候选：" + names + more)
+            for reason, count in funnel["blocker_counts"].items():
+                lines.append(f"  - 阻断原因「{reason}」：{count} 个")
 
     if digest["detail_errors"]:
         errs = "、".join(f"#{n}" for n in digest["detail_errors"])
@@ -314,7 +379,7 @@ def collect_details(pulls, *, workers=MAX_WORKERS):
         for future, number in futures.items():
             try:
                 details[number] = future.result()
-            except (ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
+            except (ValueError, KeyError, OSError, AttributeError, subprocess.SubprocessError) as exc:
                 errors[number] = str(exc)
     return details, errors
 
@@ -327,12 +392,12 @@ def main():
     parser.add_argument("--stale-days", type=int, default=DEFAULT_STALE_DAYS,
                         help=f"判定 Draft 滞留的天数阈值（默认 {DEFAULT_STALE_DAYS}）")
     parser.add_argument("--fast", action="store_true",
-                        help="只调用 1 次开放 PR 列表接口，跳过逐 PR 冲突与文件清单检查")
+                        help="只调用 1 次开放 PR 列表接口；跳过逐 PR 冲突与文件清单检查（高敏仅统计已有标签）")
     args = parser.parse_args()
 
     pulls = open_pulls()
     details, errors = ({}, {}) if args.fast else collect_details(pulls)
-    digest = summarize_queue(pulls, details, stale_days=args.stale_days, errors=errors)
+    digest = summarize_queue(pulls, details, stale_days=args.stale_days, errors=errors, fast=args.fast)
     if args.json:
         print(json.dumps(digest, ensure_ascii=False, indent=2))
     else:

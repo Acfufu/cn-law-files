@@ -82,10 +82,14 @@ jobs:
               pre_cmd += ["--summary-file", summary]
           subprocess.run(pre_cmd, check=True)
           if target == ["--all-open"] and summary:
-              digest = subprocess.run(
-                  [sys.executable, "scripts/queue_digest.py", "--markdown"],
-                  check=True, capture_output=True, text=True,
-              )
-              with open(summary, "a", encoding="utf-8") as out:
-                  out.write("\n" + digest.stdout)
+              try:
+                  digest = subprocess.run(
+                      [sys.executable, "scripts/queue_digest.py", "--markdown"],
+                      check=True, capture_output=True, text=True, timeout=540,
+                  )
+                  with open(summary, "a", encoding="utf-8") as out:
+                      out.write("\n" + digest.stdout)
+              except (subprocess.SubprocessError, OSError) as exc:
+                  detail = getattr(exc, "stderr", None) or getattr(exc, "stdout", None) or str(exc)
+                  print(f"队列巡检摘要生成失败（不影响打标与预审）：{exc}\n{detail}".rstrip(), file=sys.stderr)
           PY
