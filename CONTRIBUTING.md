@@ -98,7 +98,7 @@ PR 标题不只是描述：`community.py` 和 `board.py` 按分支名或标题�
 
 ### PR 模板与独立审查
 
-网页端新建 PR 默认加载 [.github/pull_request_template.md](.github/pull_request_template.md)。按任务场景可使用 `.github/PULL_REQUEST_TEMPLATE/` 下的专用子模板（命令行加 `--template <文件名>`，网页链接后加 `?template=<文件名>`）；`community.py` 也会在返回 JSON 的 `推荐模板` 字段给出对应路径：
+网页端新建 PR 默认加载 [.github/pull_request_template.md](.github/pull_request_template.md)。按任务场景可使用 `.github/PULL_REQUEST_TEMPLATE/` 下的专用子模板（命令行加 `--template <文件名>`，如 `gh pr create --template official.md`；网页链接后加 `?template=<文件名>`）；`community.py` 也会在返回 JSON 的 `推荐模板` 字段给出对应路径，传给 `--template` 时只取其中的文件名部分（gh 把该参数写作模板文件名，示例为 `--template "pull_request_template.md"`）：
 
 | 子模板 | 适用场景 |
 | --- | --- |
@@ -251,4 +251,4 @@ git switch --track origin/work/L001/01
 
 PR 回填仅严格匹配分支名或标题中的任务号，不按改动文件反推：`B`/`L` 卡片在有开放 PR（含草稿）时自动填入「关联 PR」和「处理中」（Fork/社区 PR 写入临时认领人标记，合入后若仍有缺口或未合入关闭则自动释放；上游 `work/` 分支 PR 与人工认领保持长期归属，人工标记「有阻塞」不被覆盖）；`V`/`D` 池卡动态展示当前开放 PR 链接及 `· 在途 N 个` 计数。调试或验收时可加 `--dry-run` 只打印拟执行变更。
 
-定时服务运行在维护机，离线后在下一次联网运行时补同步。更新同步逻辑后需要重新部署可信的 scripts 目录。手工重算时在最新 main 上运行上述 board 命令。社区成员不需要看板写权限。
+定时服务运行在维护机，离线后在下一次联网运行时补同步；仓库内未配置任何调用 `sync_projects.sh` 的工作流或计划任务，GitHub 侧此链路未启用。更新同步逻辑后需要重新部署可信的 scripts 目录。手工重算时在最新 main 上运行上述 board 命令。社区成员不需要看板写权限。
