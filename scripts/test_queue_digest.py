@@ -234,14 +234,34 @@ class SummarizeAndRender(unittest.TestCase):
                 raise AttributeError("'NoneType' object has no attribute 'get'")
             return pulls[2], {"README.md": "M"}
 
-        with patch.object(qd, "fetch_pr_detail", side_effect=fake):
+        with patch.object(qd, "fetch_pr_detail", side_effect=fake), \
+             patch.object(qd.time, "sleep"):
             details, errors = qd.collect_details(pulls)
         self.assertEqual(list(details), [3])
         self.assertEqual(sorted(errors), [1, 2])
-        with patch.object(qd, "fetch_pr_detail", side_effect=OSError("down")):
+        with patch.object(qd, "fetch_pr_detail", side_effect=OSError("down")), \
+             patch.object(qd.time, "sleep"):
             details2, errors2 = qd.collect_details(pulls)
         self.assertEqual(details2, {})
         self.assertEqual(sorted(errors2), [1, 2, 3])
+
+    def test_collect_details_retries_transient_failure_once(self):
+        pulled = make_pr(1)
+        calls = []
+
+        def flaky(number):
+            calls.append(number)
+            if len(calls) == 1:
+                raise OSError("EOF")
+            return pulled, {"README.md": "M"}
+
+        with patch.object(qd, "fetch_pr_detail", side_effect=flaky), \
+             patch.object(qd.time, "sleep") as sleep:
+            details, errors = qd.collect_details([pulled])
+        self.assertEqual(list(details), [1])
+        self.assertEqual(errors, {})
+        self.assertEqual(calls, [1, 1])
+        self.assertEqual(sleep.call_count, 1)
 
     def test_cli_stale_days_and_non_fast_fetches_details(self):
         pulled = make_pr(10, draft=True, updated="2026-12-21T00:00:00Z", labels=())

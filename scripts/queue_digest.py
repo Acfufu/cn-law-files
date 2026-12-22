@@ -10,13 +10,16 @@ from datetime import datetime, timezone
 import json
 import subprocess
 import sys
+import time
 
 from board import REPO
 import label
 import prereview
 
 DEFAULT_STALE_DAYS = 7
-MAX_WORKERS = 6
+# 6 并发 gh 进程时 GitHub API 大量回 EOF（实测 43 个 PR 中 27 个失败）；3 并发实测 0 失败。
+MAX_WORKERS = 3
+RETRY_DELAY = 2.0
 
 
 def run(*args):
@@ -369,13 +372,25 @@ def render_markdown(digest):
     return "\n".join(lines) + "\n"
 
 
+def _fetch_detail_with_retry(number):
+    last_exc = None
+    for attempt in range(2):
+        try:
+            return fetch_pr_detail(number)
+        except (OSError, subprocess.SubprocessError) as exc:
+            last_exc = exc
+            if attempt == 0:
+                time.sleep(RETRY_DELAY)
+    raise last_exc
+
+
 def collect_details(pulls, *, workers=MAX_WORKERS):
     details = {}
     errors = {}
     if not pulls:
         return details, errors
     with ThreadPoolExecutor(max_workers=min(workers, len(pulls))) as pool:
-        futures = {pool.submit(fetch_pr_detail, pr["number"]): pr["number"] for pr in pulls}
+        futures = {pool.submit(_fetch_detail_with_retry, pr["number"]): pr["number"] for pr in pulls}
         for future, number in futures.items():
             try:
                 details[number] = future.result()
