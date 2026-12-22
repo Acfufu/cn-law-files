@@ -3,6 +3,14 @@
 Run strictly from trusted main. Read PR metadata via `gh api` and PR file blobs
 via `git show` as inert data; never checkout/execute PR code and never fetch
 external government websites.
+
+Failure contract (口径同 label.py): every failed `gh`/git call must surface —
+prereview.py exits non-zero with greppable ``[prereview-read-failure]`` /
+``[prereview-write-failure]`` lines so the job goes red, and a 401/403 permission-class
+rejection aborts the whole round with exit 3. A failed PR blob fetch is a deliberate
+degrade (path-level check still valid) but still prints ``[prereview-blob-degraded]``,
+never a silent (None, None). 零新增远端写调用：唯一写路径仍是既有预审评论 POST/PATCH，
+不做任何写前探针。
 """
 import argparse
 from collections import defaultdict
@@ -11,6 +19,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 import automerge
 from board import REPO
@@ -46,10 +55,62 @@ TRACK_LINKS = {
 STATUS_MAP = {"added": "A", "modified": "M", "removed": "D", "renamed": "R",
               "A": "A", "M": "M", "D": "D", "R": "R"}
 MAX_BLOB_INSPECT = 500
+READ_FAILURE_MARKER = "[prereview-read-failure]"
+WRITE_FAILURE_MARKER = "[prereview-write-failure]"
+BLOB_DEGRADE_MARKER = "[prereview-blob-degraded]"
+CALL_NUMBER_RE = re.compile(r"/(?:pulls|issues)/(\d+)(?:[/?#]|$)")
+WRITE_METHODS = ("POST", "PATCH", "PUT", "DELETE")
+
+PERMISSION_HINT = ("成因同 PR #180 事故：GITHUB_TOKEN 权限不足时同一轮内每个 PR 都会重复 403。"
+                   "请检查 .github/workflows/label.yml 的 permissions（pull-requests: read/write、"
+                   "issues: write）与组织/仓库级 workflow token 设置后重跑。")
+
+
+class PrereviewGhError(subprocess.SubprocessError):
+    """A gh/git call failed; carries captured stderr so 403/500 detail survives.
+
+    Subclasses SubprocessError (not RuntimeError, unlike label.LabelWriteError) so the
+    existing deliberate fallbacks — repo_remote 的 remote 探测、fetch_pr_blobs 的降级、
+    diagnose_automerge 的提交对象读取—— keep catching it unchanged; only main turns it
+    into a visible job failure.
+    """
+
+    def __init__(self, number, call, status, detail, write=False):
+        self.number, self.call = number, call
+        self.status = status or "unknown"
+        self.write = write
+        self.detail = (detail or "")[:400]
+        self.marker = WRITE_FAILURE_MARKER if write else READ_FAILURE_MARKER
+        super().__init__(f"pr#{number} call={call} status={self.status} detail={self.detail}")
+
+
+def _call_context(args):
+    """Derive (number, call, write) from a gh/git argv for failure reports."""
+    argv = [str(a) for a in args]
+    joined = " ".join(argv)
+    m = CALL_NUMBER_RE.search(joined)
+    number = int(m.group(1)) if m else None
+    method = "GET"
+    if "-X" in argv and argv.index("-X") + 1 < len(argv):
+        method = argv[argv.index("-X") + 1].upper()
+    endpoint = next((a for a in argv if a.startswith("repos/")), "")
+    call = f"{method} {endpoint}" if endpoint else " ".join(argv[:2])
+    return number, call, method in WRITE_METHODS
 
 
 def run(*args, input_text=None):
-    return subprocess.check_output(args, input=input_text, text=True).strip()
+    """External call with captured stderr: non-zero exit raises PrereviewGhError.
+
+    Never let gh's error output die in the job log's stderr soup — the status code and
+    detail travel on the typed error so main can print greppable marker lines and exit
+    non-zero.
+    """
+    proc = subprocess.run(args, input=input_text, text=True, capture_output=True)
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout or "").strip() or f"exit={proc.returncode}"
+        number, call, write = _call_context(args)
+        raise PrereviewGhError(number, call, label.http_status(detail), detail, write=write)
+    return proc.stdout.strip()
 
 
 def run_raw(*args):
@@ -411,20 +472,34 @@ def repo_remote():
 
 
 def fetch_pr_blobs(pr):
-    """Fetch base & head commits read-only without checkout; return (before_fn, after_fn) or (None, None)."""
+    """Fetch base & head commits read-only without checkout; return (before_fn, after_fn) or (None, None).
+
+    (None, None) stays a deliberate degrade — 路径级检查仍然有效 — but it must be visible:
+    the failing git stderr is captured and printed as a greppable [prereview-blob-degraded]
+    line instead of dying in DEVNULL.
+    """
     number = pr["number"]
     base_sha = (pr.get("base") or {}).get("sha", "")
     head_sha = (pr.get("head") or {}).get("sha", "")
     if not (SHA_RE.fullmatch(base_sha) and SHA_RE.fullmatch(head_sha)):
         return None, None
     remote = repo_remote()
+    merge_base = None
+    reason = None
     try:
-        subprocess.run(
+        proc = subprocess.run(
             ["git", "fetch", "--no-tags", remote, base_sha, f"refs/pull/{number}/head"],
-            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=60,
+            capture_output=True, text=True, timeout=60,
         )
-        merge_base = run("git", "merge-base", base_sha, head_sha)
-    except (OSError, subprocess.SubprocessError):
+        if proc.returncode != 0:
+            reason = (proc.stderr or proc.stdout or "").strip() or f"exit={proc.returncode}"
+        else:
+            merge_base = run("git", "merge-base", base_sha, head_sha)
+    except (OSError, subprocess.SubprocessError) as exc:
+        reason = (getattr(exc, "stderr", None) or str(exc) or "").strip() or repr(exc)
+    if reason is not None:
+        print(f"{BLOB_DEGRADE_MARKER} #{number} 无法读取 PR 提交对象，本条降级为仅路径级检查："
+              f"{reason[:300]}", file=sys.stderr)
         return None, None
 
     def make_reader(commit):
@@ -595,6 +670,15 @@ def main():
         skip_unchanged = True
 
     results = []
+    # gh/read 或评论写失败不得「跳过并退出 0」：逐条打印可检索 marker，汇总后非零退出，
+    # 权限类 401/403 首个即中断整轮（同一 token 后续 PR 必然重复撞墙）。
+    failures = []
+
+    def flush_summary():
+        if args.summary_file and results:
+            with args.summary_file.open("a", encoding="utf-8") as stream:
+                stream.write(format_step_summary(results))
+
     for number in targets:
         try:
             results.append(inspect_pr(
@@ -604,15 +688,34 @@ def main():
                 skip_unchanged_blobs=skip_unchanged,
             ))
         except (ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
+            gh_call = isinstance(exc, PrereviewGhError)
+            detail = exc.detail if gh_call else (
+                (getattr(exc, "stderr", None) or str(exc) or "").strip()[:400])
+            status = exc.status if gh_call else (label.http_status(detail) or "unknown")
+            call = exc.call if gh_call else "inspect"
+            marker = exc.marker if gh_call else READ_FAILURE_MARKER
+            failures.append(exc)
             print(f"#{number} 预审跳过：{exc}")
+            print(f"{marker} pr#{number} call={call} status={status} detail={detail}",
+                  file=sys.stderr)
             results.append({"number": number, "error": str(exc)})
+            if status in ("401", "403"):
+                flush_summary()
+                print(f"{marker} #{number} 权限类调用失败（status={status}），中断整轮扫描。{PERMISSION_HINT}",
+                      file=sys.stderr)
+                raise SystemExit(3)
 
-    if args.summary_file and results:
-        with args.summary_file.open("a", encoding="utf-8") as stream:
-            stream.write(format_step_summary(results))
+    flush_summary()
     pending_line = summarize_pending(results)
     if pending_line:
         print(pending_line)
+    if failures:
+        writes = sum(1 for exc in failures if getattr(exc, "write", False))
+        marker = WRITE_FAILURE_MARKER if writes else READ_FAILURE_MARKER
+        print(f"{marker} 汇总：{len(failures)}/{len(targets)} 个 PR 预审调用失败"
+              f"（其中评论写失败 {writes} 个），prereview.py 以非零退出使 job 可见失败。",
+              file=sys.stderr)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

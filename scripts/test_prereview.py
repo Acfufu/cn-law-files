@@ -1,5 +1,9 @@
+import contextlib
+import io
 import json
 from pathlib import Path
+import re
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -406,6 +410,132 @@ class MergeabilityTriState(unittest.TestCase):
             text = summary.read_text(encoding="utf-8")
         self.assertIn("| 计算中 |", text)
         self.assertIn("告警: 合并性计算中 1 个", text)
+
+
+def fake_proc(cmd, returncode=0, stdout="", stderr=""):
+    return subprocess.CompletedProcess(cmd, returncode, stdout=stdout, stderr=stderr)
+
+
+class GhFailureVisibility(unittest.TestCase):
+    """gh/git 失败必须可见：类型化错误 + 可检索 marker + 非零退出；口径同 label.py。"""
+
+    def test_run_raises_typed_error_with_status_and_write_marker(self):
+        cmd = ("gh", "api", "-X", "POST", f"repos/{pre.REPO}/issues/200/comments", "--input", "-")
+        with patch("prereview.subprocess.run",
+                   return_value=fake_proc(cmd, 1, "", "gh: Validation Failed (HTTP 403)")):
+            with self.assertRaises(pre.PrereviewGhError) as cm:
+                pre.run(*cmd, input_text="{}")
+        exc = cm.exception
+        self.assertEqual(exc.number, 200)
+        self.assertEqual(exc.call, f"POST repos/{pre.REPO}/issues/200/comments")
+        self.assertEqual(exc.status, "403")
+        self.assertTrue(exc.write)
+        self.assertEqual(exc.marker, "[prereview-write-failure]")
+        self.assertIn("Validation Failed", exc.detail)
+
+    def test_run_read_failure_stays_subprocess_error_for_fallbacks(self):
+        cmd = ("gh", "api", f"repos/{pre.REPO}/pulls/200/files?per_page=100")
+        with patch("prereview.subprocess.run",
+                   return_value=fake_proc(cmd, 1, "", "error the endpoint returned (502)")):
+            with self.assertRaises(subprocess.SubprocessError) as cm:
+                pre.run(*cmd)
+        exc = cm.exception
+        self.assertIsInstance(exc, pre.PrereviewGhError)
+        self.assertEqual(exc.status, "502")
+        self.assertFalse(exc.write)
+        self.assertEqual(exc.marker, "[prereview-read-failure]")
+
+    def test_repo_remote_fallback_stays_deliberate_under_typed_error(self):
+        # :406 的 except continue 是刻意兜底：类型化错误同样被接住，最终回退公开 HTTPS URL。
+        with patch.object(pre, "run",
+                          side_effect=pre.PrereviewGhError(None, "git remote get-url", "unknown", "no remote")):
+            self.assertEqual(pre.repo_remote(), f"https://github.com/{pre.REPO}.git")
+
+    def test_fetch_failure_prints_marker_and_degrades(self):
+        pr = make_pr()
+        buf = io.StringIO()
+        with patch.object(pre, "repo_remote", return_value="origin"), \
+             patch("prereview.subprocess.run",
+                   return_value=fake_proc(["git", "fetch"], 1, "", "fatal: could not read from remote repository")), \
+             contextlib.redirect_stderr(buf):
+            readers = pre.fetch_pr_blobs(pr)
+        self.assertEqual(readers, (None, None))
+        err = buf.getvalue()
+        self.assertIn("[prereview-blob-degraded]", err)
+        self.assertIn("#200", err)
+        self.assertIn("could not read from remote repository", err)
+
+    def test_main_read_failure_exits_nonzero_with_marker(self):
+        pr = make_pr()
+        exc = subprocess.CalledProcessError(1, ["gh", "api", f"repos/{pre.REPO}/pulls/200"])
+        exc.stderr = "could not resolve host: api.github.com"
+        buf = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = Path(tmp) / "summary.md"
+            with patch.object(pre, "open_pulls", return_value=[pr]), \
+                 patch.object(pre, "inspect_pr", side_effect=exc), \
+                 patch("sys.argv", ["prereview.py", "--all-open", "--dry-run",
+                                    "--summary-file", str(summary)]), \
+                 contextlib.redirect_stderr(buf):
+                with self.assertRaises(SystemExit) as cm:
+                    pre.main()
+            self.assertEqual(cm.exception.code, 1)
+            text = summary.read_text(encoding="utf-8")
+        err = buf.getvalue()
+        self.assertIn("[prereview-read-failure]", err)
+        self.assertIn("could not resolve host", err)
+        self.assertIn("汇总：1/1", err)
+        self.assertIn("异常", text)
+
+    def test_main_permission_failure_aborts_round_with_exit3(self):
+        exc = subprocess.CalledProcessError(1, ["gh", "api", f"repos/{pre.REPO}/issues/200/comments"])
+        exc.stderr = "gh: Permission Denied (403)"
+        buf = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = Path(tmp) / "summary.md"
+            second = subprocess.CalledProcessError(2, ["gh"], stderr="不应再处理第二个 PR")
+            with patch.object(pre, "open_pulls",
+                              return_value=[make_pr(number=200), make_pr(number=201)]), \
+                 patch.object(pre, "inspect_pr", side_effect=[exc, second]) as insp, \
+                 patch("sys.argv", ["prereview.py", "--all-open",
+                                    "--summary-file", str(summary)]), \
+                 contextlib.redirect_stderr(buf):
+                with self.assertRaises(SystemExit) as cm:
+                    pre.main()
+            self.assertEqual(cm.exception.code, 3)
+            self.assertIn("异常", summary.read_text(encoding="utf-8"))
+        self.assertEqual(insp.call_count, 1)
+        err = buf.getvalue()
+        self.assertIn("Permission Denied", err)
+        self.assertIn("pull-requests", err)
+        self.assertIn("中断整轮扫描", err)
+
+    def test_main_write_failure_summary_uses_write_marker(self):
+        pr = make_pr()
+        exc = pre.PrereviewGhError(200, f"PATCH repos/{pre.REPO}/issues/comments/9",
+                                   "500", "comment update blew up", write=True)
+        buf = io.StringIO()
+        with patch.object(pre, "open_pulls", return_value=[pr]), \
+             patch.object(pre, "inspect_pr", side_effect=exc), \
+             patch("sys.argv", ["prereview.py", "--all-open", "--dry-run"]), \
+             contextlib.redirect_stderr(buf):
+            with self.assertRaises(SystemExit) as cm:
+                pre.main()
+        self.assertEqual(cm.exception.code, 1)
+        err = buf.getvalue()
+        self.assertIn("[prereview-write-failure]", err)
+        self.assertIn("评论写失败 1 个", err)
+
+    def test_no_preflight_probe_or_new_write_endpoints(self):
+        # 红线（同 label.py）：零新增远端写调用。唯一写路径 = 既有预审评论 POST/PATCH；
+        # 不做写前探针（reviews/preflight 类端点不得回归）。
+        src = Path(pre.__file__).read_text(encoding="utf-8")
+        endpoints = re.findall(r'"-X",\s*"(?:POST|PATCH|PUT|DELETE)",\s*\n?\s*f?"(repos/[^"]+)"', src)
+        self.assertEqual(len(endpoints), 2)
+        for endpoint in endpoints:
+            self.assertIn("comments", endpoint)
+        self.assertNotIn("reviews", src.lower())
+        self.assertNotIn("preflight", src.lower())
 
 
 if __name__ == "__main__":
