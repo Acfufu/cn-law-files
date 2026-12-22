@@ -6,6 +6,11 @@ from pathlib import Path
 import re
 from urllib.parse import quote, urlsplit
 
+if __package__:
+    from .law.body import title_key
+else:
+    from law.body import title_key
+
 CODES = {
     "宪法": "XF", "法律": "FL", "行政法规": "XZFG", "监察法规": "JCFG", "地方性法规": "DFXFG",
     "自治条例和单行条例": "ZZTL", "司法解释": "SFJS", "部门规章": "BMGZ",
@@ -121,14 +126,6 @@ def generated(path, content, write):
     if write:
         path.write_text(content)
     require(path.is_file() and path.read_text() == content, f"{path} 请运行 python3 scripts/check.py --index")
-
-
-def title_key(name):
-    """Compare title variants without changing the source title or document ID."""
-    folded = name.translate(str.maketrans("〈〉():", "《》（）："))
-    folded = re.sub(r"[\s、\u200b\ufeff]+", "", folded)
-    folded = re.sub(r"(?:（已?(?:失效|废止)）)+$", "", folded)
-    return re.sub(r"[—―–]+|[-－]{2,}", "—", folded)
 
 
 def check_names(records):

@@ -1,0 +1,11 @@
+schema_version = 2
+repository = "lean-cn-law/cn-law-files"
+range_format = "body-line-codepoint-v1"
+commit = "7fb093d4c8a4140ee153a37c6de842fc38a52497"
+
+[[references]]
+version_id = "CN-SFJS-最高人民法院关于适用行政诉讼起诉期限若干问题的解释@2026-04-30"
+ranges = ["[15]", "[17]", "[19, 21]", "[23, 37]", "[39, 41]", "[43, 45]", "[47, 49]", "[51]", "[53]", "[55]", "[57, 59]"]
+path = "corpus/司法解释/最高人民法院/最高人民法院关于适用行政诉讼起诉期限若干问题的解释/versions/2026-04-30.md"
+file_sha256 = "3fc5c513d2b6c1ecf2f28b10b3e6b9a499375335e539c74cc27f9970a1df3f12"
+text_sha256 = ["dcf1053b5be0cc5c913beedb042c34d0e3949fa95060b9ab137043bb5fa5ceda", "9029960d708065b9faafb8d258ea2c1d5d60306101567d3b32359749bdcecbcc", "884e16a8bcf2f7c9ecb89450dc9a25acff3081fc98e4eac3d115759ac6802c91", "af5ad797364306fd14b02730bc9b32b96d44d458334167d707b4a7178d3fa918", "9ac3247a4fbd63eba3f38769dbc5868128ff0151f637d61028b53d18d7932d67", "b2da99ae1de3ef12cd41198a5c8071eef21a6c3c70896e6a839193a23a050e5c", "a5025bd64d1b580c5b37d71026e4c29ed93e472f72452da67f6757de9e209800", "e539b6a7f26c934342a223f231cc6b6d6c9935a2f2a8ec455c2fba57d0b58942", "a33095368f41e0a67f3725202e704365d43e81feaf7edd1601455bd6a02039b4", "dab788b16214afbcffc69a82b46c4edb3575813ebb7d0753f24cc426f4bcfba0", "d83d0b62daa4df26293431225ad5f1c7ac084268ce8545e39f8558da907ed6c6"]

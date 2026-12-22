@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cn-law-files-cli"
+dynamic = ["version"]
+description = "按 Git 提交引用、校验和查询中文法律文献"
+requires-python = ">=3.10"
+dependencies = ["tomli>=2; python_version < '3.11'"]
+
+[project.scripts]
+law = "law.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "scripts"}
+packages = ["law"]
+
+[tool.setuptools.dynamic]
+version = {attr = "law.__version__"}
