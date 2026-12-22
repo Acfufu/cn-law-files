@@ -1,8 +1,14 @@
-"""Add path- and title-derived labels to PRs. Run from trusted main; read PR data as blobs only."""
+"""Add path- and title-derived labels to PRs. Run from trusted main; read PR data as blobs only.
+
+Failure contract: every GitHub write call (label POST etc.) that fails must surface —
+label.py exits non-zero with greppable ``[label-write-failure]`` lines so the job goes red.
+Already-present labels are filtered before writing, so re-runs stay idempotent.
+"""
 import argparse
 import json
 import re
 import subprocess
+import sys
 
 from board import REPO
 
@@ -25,6 +31,42 @@ OFFICIAL_COMPANION_PATHS = re.compile(
     r"|corpus/[^/]+/.+/(?:README\.md|metadata\.yaml)$)"
 )
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+WRITE_FAILURE_MARKER = "[label-write-failure]"
+STATUS_RE = re.compile(r"\((4\d\d|5\d\d)\)|\bHTTP\s*(?:status)?\s*[:=]?\s*(4\d\d|5\d\d)\b")
+
+
+def http_status(text):
+    """Extract a 4xx/5xx GitHub status code from gh error output, or ''."""
+    m = STATUS_RE.search(text or "")
+    return (m.group(1) or m.group(2)) if m else ""
+
+
+class LabelWriteError(RuntimeError):
+    """A GitHub call failed; surfaces to the job log, never swallowed silently."""
+
+    def __init__(self, number, call, status, detail):
+        self.number, self.call = number, call
+        self.status = status or "unknown"
+        self.detail = (detail or "")[:400]
+        super().__init__(f"pr=#{number} call={call} status={self.status} detail={self.detail}")
+
+
+def _gh_write(number, call, *args, input_text=None):
+    """Write call with captured stderr so 403/500 detail survives into the report.
+
+    不做写前探针：探针需真实 PATCH 他人 PR 的 issue，副作用面大于收益。权限缺失由首个
+    写调用的 403 暴露，调用方据此中断整轮扫描（见 main 的 SystemExit(3)）。
+    """
+    proc = subprocess.run(args, input=input_text, text=True, capture_output=True)
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout or "").strip() or f"exit={proc.returncode}"
+        raise LabelWriteError(number, call, http_status(detail), detail)
+    return proc.stdout.strip()
+
+
+PERMISSION_HINT = ("成因同 PR #180 事故：workflow 缺少 pull-requests: write 权限时，对 PR 的打标/评论 "
+                   "POST 会全部 403。请检查 .github/workflows/label.yml 的 permissions 声明以及"
+                   "组织/仓库级 workflow token 读写设置后重跑。")
 
 
 def run(*args, input_text=None):
@@ -87,8 +129,10 @@ def apply_labels(number, pr=None, *, dry_run=False):
         print(f"[dry-run] #{number} 拟加标签 " + "、".join(missing))
         return missing
     # REST issues/labels avoids gh pr edit's GraphQL projectCards lookup under GITHUB_TOKEN.
-    run("gh", "api", "-X", "POST", f"repos/{REPO}/issues/{number}/labels",
-        "--input", "-", input_text=json.dumps({"labels": missing}, ensure_ascii=False))
+    # POST is additive; already-present labels were filtered above, so re-runs are no-ops.
+    _gh_write(number, "add-labels", "gh", "api", "-X", "POST",
+              f"repos/{REPO}/issues/{number}/labels", "--input", "-",
+              input_text=json.dumps({"labels": missing}, ensure_ascii=False))
     for name in missing:
         print(f"#{number} 已加标签 {name}")
     return missing
@@ -103,23 +147,44 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="仅打印拟新增标签，不调用写接口")
     args = parser.parse_args()
 
+    pr_map = {}
     if args.number is not None:
-        try:
-            apply_labels(args.number, dry_run=args.dry_run)
-        except (ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
-            print(f"#{args.number} 打标跳过：{exc}")
-        return
+        targets = [args.number]
+    else:
+        pulls = open_pulls()
+        if args.sha is not None:
+            if not SHA_RE.fullmatch(args.sha):
+                parser.error("无效的 40 位提交 SHA")
+            pulls = [pr for pr in pulls if (pr.get("head") or {}).get("sha") == args.sha]
+            if not pulls:
+                print(f"未找到 head SHA 对应的开放 PR：{args.sha}", file=sys.stderr)
+                raise SystemExit(2)
+        targets = [pr["number"] for pr in pulls]
+        pr_map = {pr["number"]: pr for pr in pulls}
 
-    pulls = open_pulls()
-    if args.sha is not None:
-        if not SHA_RE.fullmatch(args.sha):
-            parser.error("无效的 40 位提交 SHA")
-        pulls = [pr for pr in pulls if (pr.get("head") or {}).get("sha") == args.sha]
-    for pr in pulls:
+    # Write failures (403/500/网络) and per-PR read failures must fail the job:
+    # collect, print greppable lines, exit non-zero. Never swallow-and-skip silently.
+    failures = []
+    for number in targets:
         try:
-            apply_labels(pr["number"], pr=pr, dry_run=args.dry_run)
+            apply_labels(number, pr=pr_map.get(number), dry_run=args.dry_run)
+        except LabelWriteError as exc:
+            failures.append(exc)
+            print(f"{WRITE_FAILURE_MARKER} pr=#{exc.number} call={exc.call} "
+                  f"status={exc.status} detail={exc.detail}", file=sys.stderr)
+            if exc.status == "403" and exc.call == "add-labels":
+                print(f"{WRITE_FAILURE_MARKER} pr=#{exc.number} 写权限缺失，中断整轮扫描。{PERMISSION_HINT}",
+                      file=sys.stderr)
+                raise SystemExit(3)
         except (ValueError, KeyError, OSError, subprocess.SubprocessError) as exc:
-            print(f"#{pr['number']} 打标跳过：{exc}")
+            detail = (getattr(exc, "stderr", None) or str(exc) or "").strip()
+            failures.append(exc)
+            print(f"{WRITE_FAILURE_MARKER} pr=#{number} call=pr-data "
+                  f"status={http_status(detail) or 'unknown'} detail={detail[:400]}", file=sys.stderr)
+    if failures:
+        print(f"{WRITE_FAILURE_MARKER} 汇总：{len(failures)}/{len(targets)} 个 PR 的 GitHub 调用失败，"
+              f"label.py 以非零退出使 job 可见失败。", file=sys.stderr)
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

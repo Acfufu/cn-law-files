@@ -349,3 +349,47 @@ class Versions(unittest.TestCase):
         versions.check_registry(info)
         with self.assertRaises(ValueError):
             versions.check_registry(dict(info, 历史名称=[]))
+
+
+class LabelWorkflow(unittest.TestCase):
+    """label.yml 与 label.py 的失败可见契约（12-22 债务①：写失败不得静默报绿）。"""
+
+    ROOT = Path(__file__).resolve().parents[1]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.yml = (cls.ROOT / ".github" / "workflows" / "label.yml").read_text(encoding="utf-8")
+        cls.src = (cls.ROOT / "scripts" / "label.py").read_text(encoding="utf-8")
+
+    def test_workflow_run_trigger_on_validated_workflows_kept(self):
+        # 12-22 治理修正保持不变：label 只跟随「资料校验」的 workflow_run completed，
+        # 并保留 head_sha 40 位格式校验，防止旁路触发。
+        self.assertIn("workflow_run:", self.yml)
+        self.assertIn("workflows: [资料校验]", self.yml)
+        self.assertIn("types: [completed]", self.yml)
+        self.assertRegex(self.yml, r"\[0-9a-f\]\{40\}")
+        self.assertIn("ref: main", self.yml)
+
+    def test_pull_requests_write_permission_declared(self):
+        # PR #180 事故热修的权限声明不得回退。
+        self.assertRegex(self.yml, r"(?m)^\s{2}pull-requests:\s*write\s*$")
+        self.assertRegex(self.yml, r"(?m)^\s{2}issues:\s*write\s*$")
+
+    def test_write_steps_fail_fast_no_silencers(self):
+        self.assertNotIn("continue-on-error", self.yml)
+        self.assertRegex(self.yml, r"subprocess\.run\(\[sys\.executable, \"scripts/label\.py\".*check=True\)")
+        self.assertIn("subprocess.run(pre_cmd, check=True)", self.yml)
+        # 打标/预审调用行不得挂 || true；digest 步骤的容忍是刻意且已注明只影响摘要。
+        for line in self.yml.splitlines():
+            if "label.py" in line or "pre_cmd" in line:
+                self.assertNotIn("|| true", line)
+
+    def test_label_py_contract_no_silent_skip(self):
+        # 旧的 ⚠️ 打标跳过 吞错文案不得复活；写失败必须走可检索标记并非零退出。
+        self.assertNotIn("打标跳过", self.src)
+        self.assertIn('WRITE_FAILURE_MARKER = "[label-write-failure]"', self.src)
+        self.assertIn("raise SystemExit(1)", self.src)
+        self.assertIn("raise SystemExit(3)", self.src)
+        # 写前探针会真实 PATCH 他人 PR 的 issue，属额外副作用，不得回归。
+        self.assertNotIn('"-X", "PATCH"', self.src)
+        self.assertNotIn("preflight", self.src)

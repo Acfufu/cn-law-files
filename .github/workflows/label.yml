@@ -77,6 +77,8 @@ jobs:
           else:
               target = ["--all-open"]
 
+          # label.py exits non-zero with greppable [label-write-failure] lines when any
+          # GitHub write (or PR read) fails; check=True propagates that into a red job.
           subprocess.run([sys.executable, "scripts/label.py", *target, *common], check=True)
           pre_cmd = [sys.executable, "scripts/prereview.py", *target, *common]
           if summary:
