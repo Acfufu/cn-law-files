@@ -4,7 +4,7 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2025-07-01](versions/2025-07-01.md) | 文件名日期 | 五峰土家族自治县森林资源保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181983198da01983bbf1c0e47f4>) |
+| [2025-07-01](versions/2025-07-01.md) | 公布日期 | 五峰土家族自治县森林资源保护条例 | — | 机器校验 | [官方原文](<https://policy.mofcom.gov.cn/claw/clawContent.shtml?id=103587>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff808181983198da01983bbf1c0e47f4>) |
 | [2020-08-01](versions/2020-08-01.md) | 文件名日期 | 五峰土家族自治县森林资源保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808081736bb19d017442f37a6a0438>) |
 | [2018-10-08](versions/2018-10-08.md) | 文件名日期 | 五峰土家族自治县森林资源保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5b965c6ae130166b877b0e00902>) |
 | [2015-09-23](versions/2015-09-23.md) | 文件名日期 | 五峰土家族自治县森林资源保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161281c22e95d40>) |
