@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-10-08](versions/2021-10-08.md) | 文件名日期 | 南充市乡村污水处理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017dda91ed431dee>) |
+| [2021-10-08](versions/2021-10-08.md) | 公布日期 | 南充市乡村污水处理条例 | — | 机器校验 | [官方原文](<https://www.ncrd.gov.cn/index.php?m=content&c=index&a=show&catid=49&id=3326>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8081817dc68c03017dda91ed431dee>) |
