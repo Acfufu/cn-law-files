@@ -4,4 +4,5 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
+| [2024-10-28](versions/2024-10-28.md) | 修正日期 | 中华人民共和国海关暂时进出境货物管理办法 | 海关总署令第273号 | 机器校验 | [官方原文](<https://swt.yn.gov.cn/wjm/home/file/filedownload/id/MDAwMDAwMDAwMK_Or6uxhXCi.html>) |
 | [2017-12-07](versions/2017-12-07.md) | 公布日期 | 中华人民共和国海关暂时进出境货物管理办法 | 海关总署令第233号 | 机器校验 | [官方原文](<https://www.gov.cn/zhengce/2018-02/01/content_5723346.htm>) |
