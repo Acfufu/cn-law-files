@@ -55,11 +55,42 @@ def check_regulation(m, body, seen):
                 f"不同文献条文相同，请核对题文 {previous['版本编号']} / {vid}")
 
 
+RAWDATA_PACK_KEYS = ("原来源", "原收录来源", "来源")
+
+
+def pack_ref(m):
+    """返回版本指向的 rawdata ZIP 包路径；正文没有原件包时为空串。"""
+    for key in RAWDATA_PACK_KEYS:
+        value = str(m.get(key, ""))
+        if value.startswith("rawdata/") and value.endswith(".zip"):
+            return value
+    return ""
+
+
+def check_provenance(m):
+    """口径见 README「来源文件摘要」。凡指向 rawdata ZIP 包内原件的版本，
+    必须有包内路径和 64 位小写十六进制的来源文件摘要（包成员字节的 SHA-256）。
+    正文直接取自官网页面或上游仓库、没有原件包的版本不适用，留空是合规状态。"""
+    if m.get("来源文件摘要"):
+        require(re.fullmatch(r"[0-9a-f]{64}", m["来源文件摘要"]),
+                f"{m['版本编号']} 来源文件摘要须为 64 位小写十六进制 SHA-256")
+    ref, within = pack_ref(m), m.get("包内路径")
+    if not ref and not within:
+        return
+    require(ref and within, f"{m['版本编号']} 包内路径与 rawdata 包指向须成对出现")
+    target = Path(str(within))
+    require(not target.is_absolute() and ".." not in target.parts,
+            f"{m['版本编号']} 包内路径越界 {within}")
+    require(re.fullmatch(r"[0-9a-f]{64}", m.get("来源文件摘要") or ""),
+            f"{m['版本编号']} 缺来源文件摘要：包内原件无 SHA-256 无法复查 {ref} · {within}")
+
+
 def document(path, seen=None):
     m, body = read_version(path)
     if seen is not None:
         check_regulation(m, body, seen)
     require(m["获取方式"] in METHODS and m["校对状态"] in STATES, path)
+    check_provenance(m)
     url = urlsplit(m["来源"])
     if m["日期依据"] in ("文件名日期", "上游标注日期"):
         require(m["校对状态"] == "待核验" and m["获取方式"] != "官方原文", path)
