@@ -21,7 +21,8 @@ on:
 permissions:
   contents: read
   issues: write
-  pull-requests: read
+  # PR 的 issues 端点（打标/评论 POST）在 GITHUB_TOKEN 下需 pull-requests: write，否则 403。
+  pull-requests: write
 
 concurrency:
   group: >-
