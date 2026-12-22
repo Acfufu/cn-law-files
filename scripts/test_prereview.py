@@ -224,6 +224,13 @@ class HygieneAndSecurity(unittest.TestCase):
         self.assertEqual(pre.parse_existing_meta({"body": body}), meta)
         self.assertNotIn("-->branch", body.splitlines()[1])
 
+    def test_correction_title_routing_is_narrow(self):
+        files = ["corpus/法律/示例法/versions/2020-01-01.md"]
+        tracks, _ = pre.classify_tracks("核对官网原文并补全", files)
+        self.assertEqual(tracks, ["官方原文"])
+        tracks2, _ = pre.classify_tracks("更正示例法错字", files)
+        self.assertIn("纠错与核对", tracks2)
+
     def test_ignores_non_bot_spoofed_marker_comment(self):
         fake_comments = json.dumps([[
             {"id": 1, "user": {"login": "attacker"}, "body": pre.MARKER + "\nfake"},
