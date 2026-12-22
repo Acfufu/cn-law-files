@@ -96,6 +96,18 @@ PR 标题不只是描述：`community.py` 和 `board.py` 按分支名或标题�
 
 仅在本批仍有工作未完成时使用 Draft，并在说明中列出剩余事项。完成并通过校验后，在原 PR 页面点击 **Ready for review**，或运行 `gh pr ready 123`（将 123 换成实际编号）。CI 通过后草稿仍需主动转为正式 PR。[自动合并条件](#官方原文自动合并)另行适用。
 
+### PR 模板与独立审查
+
+网页端新建 PR 默认加载 [.github/pull_request_template.md](.github/pull_request_template.md)。按任务场景可使用 `.github/PULL_REQUEST_TEMPLATE/` 下的专用子模板（命令行加 `--template <文件名>`，网页链接后加 `?template=<文件名>`）；`community.py` 也会在返回 JSON 的 `推荐模板` 字段给出对应路径：
+
+| 子模板 | 适用场景 |
+| --- | --- |
+| `official.md` | 官方原文新增与补全（`V` / `L` / 批量官文） |
+| `correction.md` | 纠错、差异核对、书目拆目与原件关联（`B` / `D` / `V101` / 勘误） |
+| `tooling.md` | `scripts/`、`.github/`、治理规范与 Skill 改动 |
+
+需人工复核的 PR 可由未参与撰写的维护者或只读 Agent 按 [law-review](.agents/skills/law-review/SKILL.md) 独立审查：仅打开本次 diff 命中的轨道清单，按 [输出协议](.agents/skills/law-review/protocol.md) 在 PR Review 中给出带 40 位 `HEAD SHA`、阻断/非阻断意见与 `VERDICT` 的结论。符合[官方原文自动合并](#官方原文自动合并)条件的纯官文 PR 不要求先经人工审查。
+
 ### 使用看板脚本
 
 `board.py claim` 在上游创建分支并写入目标看板，`stack.py` 向上游推送分支并更新卡片。两者需要仓库和对应看板的写权限。请维护者分别授予访问权。GitHub CLI 的授权范围只决定工具能使用哪些已有权限，无法授予账号新的仓库或看板角色。
@@ -136,7 +148,7 @@ python3 scripts/check.py
 
 ## 分批提交 Stacked PR
 
-未拆目的书第一批只提交目录映射。已拆目书籍和法律文献任务可直接从正文开始。后续每批建议收录 5～10 份相关文献，长篇可单独提交。参照[格式说明](corpus/README.md)。发布脚本会推送当前分支。首批 PR 指向 main，前序 PR 仍开启时，后续 PR 指向前序分支。脚本会记录链接并更新进度。首次发布前，按 .github/pull_request_template.md 在仓库外写好本批 PR 正文。
+未拆目的书第一批只提交目录映射。已拆目书籍和法律文献任务可直接从正文开始。后续每批建议收录 5～10 份相关文献，长篇可单独提交。参照[格式说明](corpus/README.md)。发布脚本会推送当前分支。首批 PR 指向 main，前序 PR 仍开启时，后续 PR 指向前序分支。脚本会记录链接并更新进度。首次发布前，按 [.github/PULL_REQUEST_TEMPLATE/](.github/PULL_REQUEST_TEMPLATE/) 中对应场景子模板（L 任务参考 `official.md`，B 任务参考 `correction.md`，通用兜底见 `.github/pull_request_template.md`）在仓库外写好本批 PR 正文。
 
 ```bash
 git add collections/B001/book.json

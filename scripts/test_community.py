@@ -123,5 +123,23 @@ class Community(unittest.TestCase):
             selected = community.choose(["V001"], set())
             self.assertEqual(selected["版本编号"], "法@2020")
             self.assertEqual(selected["类型"], "官方原文补全")
+            self.assertEqual(selected["推荐模板"], ".github/PULL_REQUEST_TEMPLATE/official.md")
             self.assertEqual(community.choose(["V001"], {selected["任务号"]})["版本编号"], "法@2000")
         self.assertIsNone(community.official_task(*rows[-1], "V001"))
+
+    def test_recommended_pr_template_by_task_kind(self):
+        self.assertEqual(community.template_for({"类型": "官方原文补全"}),
+                         ".github/PULL_REQUEST_TEMPLATE/official.md")
+        self.assertEqual(community.template_for({"类型": "历史补收"}),
+                         ".github/PULL_REQUEST_TEMPLATE/official.md")
+        for kind in ("原件转换", "交叉核验", "差异处理"):
+            self.assertEqual(community.template_for({"类型": kind}),
+                             ".github/PULL_REQUEST_TEMPLATE/correction.md")
+        self.assertEqual(community.template_for({"类型": "未知类型"}),
+                         ".github/pull_request_template.md")
+
+        with patch.object(community.random, "shuffle"), patch.object(community, "versions", return_value=[]), \
+             patch.object(community, "catalog", return_value={}), \
+             patch.object(community, "tasks", return_value=iter([{"任务号": "B004", "类型": "原件转换"}])):
+            selected = community.choose(["B004"], set())
+            self.assertEqual(selected["推荐模板"], ".github/PULL_REQUEST_TEMPLATE/correction.md")

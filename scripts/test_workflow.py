@@ -53,6 +53,28 @@ class Workflow(unittest.TestCase):
                     self.assertEqual(merge.called, expected == "main")
                     self.assertEqual(calls.call_args.args[0:7], ("gh", "pr", "create", "--base", expected, "--head", branch))
 
+    def test_stack_template_hint_on_missing_or_empty_body(self):
+        self.assertEqual(stack.template_for("L001"), ".github/PULL_REQUEST_TEMPLATE/official.md")
+        self.assertEqual(stack.template_for("B101"), ".github/PULL_REQUEST_TEMPLATE/correction.md")
+        with self.assertRaises(ValueError):
+            stack.template_for("V001")
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = Path(tmp) / "missing.md"
+            empty = Path(tmp) / "empty.md"
+            empty.write_text("   \n")
+            for branch, path, expected in (
+                ("work/L001/01", missing, "official.md"),
+                ("work/B101/01", empty, "correction.md"),
+            ):
+                def run(*cmd):
+                    return {"branch": branch}.get(cmd[1], "")
+                with patch.object(stack, "run", side_effect=run), \
+                     patch("sys.argv", ["stack.py", "test", str(path)]), \
+                     patch("sys.stderr", new_callable=__import__("io").StringIO) as err:
+                    with self.assertRaises(SystemExit):
+                        stack.main()
+                    self.assertIn(expected, err.getvalue())
+
     def test_pr_matching_and_digest(self):
         pulls = [
             {"number": 1, "state": "open", "draft": True, "merged_at": None, "updated_at": "2026-12-16T01:00:00Z",

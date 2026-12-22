@@ -94,6 +94,19 @@ def source_task(keys, busy, requested=None):
     return selected
 
 
+TEMPLATES = {
+    "官方原文补全": ".github/PULL_REQUEST_TEMPLATE/official.md",
+    "历史补收": ".github/PULL_REQUEST_TEMPLATE/official.md",
+    "原件转换": ".github/PULL_REQUEST_TEMPLATE/correction.md",
+    "交叉核验": ".github/PULL_REQUEST_TEMPLATE/correction.md",
+    "差异处理": ".github/PULL_REQUEST_TEMPLATE/correction.md",
+}
+
+
+def template_for(task):
+    return TEMPLATES.get(task.get("类型"), ".github/pull_request_template.md")
+
+
 def choose(keys, busy, requested=None, kind=None):
     kinds = {"official": "V", "history": "L", "convert": "B", "verify": "check", "diff": "D", "gap": "gap"}
     books_free = {k for k in keys if k.startswith("B")} - busy
@@ -108,7 +121,7 @@ def choose(keys, busy, requested=None, kind=None):
         books = (key for key in keys if key.startswith("B"))
         book = next(tasks(books, busy, catalog_only=True), None)
         if book or kind == "catalog":
-            return book
+            return {**book, "推荐模板": template_for(book)} if book else None
 
     # After cataloguing, check historical gaps and rotate through other pools.
     order = ["L", "V", "B"]
@@ -139,7 +152,7 @@ def choose(keys, busy, requested=None, kind=None):
         else:
             task = source_task(free, busy, requested if requested and "-" in requested else None)
         if task:
-            return task
+            return {**task, "推荐模板": template_for(task)}
     return None
 
 
