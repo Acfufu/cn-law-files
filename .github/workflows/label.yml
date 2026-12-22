@@ -3,28 +3,82 @@ on:
   workflow_run:
     workflows: [资料校验]
     types: [completed]
+  schedule:
+    # 定时对账全部开放 PR，补齐堆叠 PR 与冲突 PR 的标签和离线预审摘要。
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "可选：仅处理指定 PR 编号（留空则扫描全部开放 PR）"
+        required: false
+        type: string
+      dry_run:
+        description: "仅演练输出，不写标签和评论"
+        required: false
+        default: true
+        type: boolean
+
 permissions:
   contents: read
   issues: write
-  pull-requests: write
+  pull-requests: read
+
+concurrency:
+  group: >-
+    triage-${{
+      github.event_name == 'workflow_run' && github.event.workflow_run.head_sha ||
+      github.event_name == 'schedule' && 'schedule' ||
+      format('dispatch-{0}', github.run_id)
+    }}
+  cancel-in-progress: false
+
 jobs:
   label:
-    # Only run trusted main code; PR contents are fetched read-only via gh api.
-    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion != 'cancelled'
-    concurrency: label-${{ github.event.workflow_run.head_sha }}
+    # Only run trusted main code; PR contents are fetched read-only via gh api / git show.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'pull_request' &&
+       github.event.workflow_run.conclusion != 'cancelled')
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
         with:
           ref: main
+          fetch-depth: 0
           lfs: false
           persist-credentials: false
       - env:
           GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
           SHA: ${{ github.event.workflow_run.head_sha }}
+          INPUT_PR_NUMBER: ${{ github.event.inputs.pr_number }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
-          set -euo pipefail
-          prs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&base=main&per_page=100" --jq '.[] | select(.head.sha == env.SHA) | .number')
-          for pr in $prs; do
-            python3 scripts/label.py "$pr"
-          done
+          python3 - <<'PY'
+          import os, re, subprocess, sys
+
+          event = os.environ["EVENT_NAME"]
+          summary = os.environ.get("GITHUB_STEP_SUMMARY", "")
+          dry_run = event == "workflow_dispatch" and os.environ.get("INPUT_DRY_RUN", "true") != "false"
+          common = ["--dry-run"] if dry_run else []
+
+          if event == "workflow_run":
+              sha = os.environ.get("SHA", "").strip()
+              if not re.fullmatch(r"[0-9a-f]{40}", sha):
+                  raise SystemExit(f"无效 head_sha: {sha!r}")
+              target = ["--sha", sha]
+          elif event == "workflow_dispatch" and os.environ.get("INPUT_PR_NUMBER", "").strip():
+              raw = os.environ["INPUT_PR_NUMBER"].strip()
+              if not re.fullmatch(r"[0-9]+", raw):
+                  raise SystemExit(f"无效 pr_number: {raw!r}")
+              target = [raw]
+          else:
+              target = ["--all-open"]
+
+          subprocess.run([sys.executable, "scripts/label.py", *target, *common], check=True)
+          pre_cmd = [sys.executable, "scripts/prereview.py", *target, *common]
+          if summary:
+              pre_cmd += ["--summary-file", summary]
+          subprocess.run(pre_cmd, check=True)
+          PY

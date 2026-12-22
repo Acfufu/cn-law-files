@@ -171,18 +171,26 @@ git switch -c work/B001/02
 
 自动合并支持新增官方原文及配套导航、元数据和书目映射。已有版本替换仅在原有官网线索指向国家法律法规数据库标准详情页、原出处已保留、身份和日期依据等字段不变、题注日期唯一且匹配、纯文本 DOCX 全文比对通过时进入自动合并。复杂排版、附件线索和其他替换由维护者处理。校对状态填“机器校验”，保留来源和获取日期。官网须能通过 HTTPS 读取。国家法律法规数据库的标准详情页按 DOCX 全文比对，其他受支持的网页检查标题和正文是否出现在网页中。网页匹配无法保证全文没有遗漏。草稿、未解决的疑点、来源不匹配、混合代码改动、OCR 和纠错 PR 不自动合并。修改 `registry/` 收集计划、上传 `rawdata/` 原件、仅复用已有版本、仍保留待核验状态的 PR 也不自动合并。维护者在 CI 通过后处理这些 PR。
 
-### PR 自动打标
+### PR 自动打标与离线预审
 
-[GitHub Actions](.github/workflows/label.yml) 按 PR 的文件路径和标题前缀自动添加标签（[scripts/label.py](scripts/label.py)），只增不删，人工补打的标签不会被移除。规则与上表同源：
+[GitHub Actions](.github/workflows/label.yml) 在 `资料校验` 完成后自动运行，并每 6 小时对全部开放 PR 执行一次定时对账（同时支持手动 `workflow_dispatch` + `dry_run` 演练）。工作流始终检出可信 `main` 且不执行 PR 代码，覆盖面向 `main` 与堆叠分支的全部开放 PR。
+
+**自动打标**（[scripts/label.py](scripts/label.py)）只增不删，不会移除人工补打的标签：
 
 | 命中 | 标签 |
 | --- | --- |
-| 仅改动 `.github/`、`CONTRIBUTING.md`、`README.md`、`DASHBOARD.md`、`docs/` | 治理 |
+| 仅改动 `.github/`、`AGENTS.md`、`.agents/`、`CONTRIBUTING.md`、`README.md`、`DASHBOARD.md`、`docs/` | 治理 |
 | 含 `corpus/**/versions/` 下的版本文件 | 官方原文 |
 | 含 `scripts/` 或 `docs/` 改动，或标题为 `<脚本名>: …` | 工具脚本 |
-| 含上述白名单之外的文件（如 `collections/` 映射、`registry/`、`rawdata/`、`history/`） | 需人工复核 |
+| 含 `.github/workflows/`、`scripts/{check,automerge,versions,label,prereview}.py`、`AGENTS.md`、`.agents/`、`registry/` | 高影响基建 |
+| 含上述白名单及 `check.py --index` 配套生成物之外的文件（如 `collections/` 映射、`registry/`、`rawdata/`、`history/` 非自动表、`scripts/`） | 需人工复核 |
 
-`dist/` 是 `check.py` 按语料重新生成的条级索引，不计入「需人工复核」。「需人工复核」只是提示，不改变[官方原文自动合并](#官方原文自动合并)的判定口径：合并资格仍由 automerge 按文件名和来源核验决定。issue 标签由两个 issue 模板的 `labels` 字段直接指定，无需脚本。
+`dist/` 始终不计入「需人工复核」；纯官方原文 PR 随 `check.py --index` 同步更新的目录、导航与馆藏清单（`corpus/INDEX.md`、`REGISTRY.md`、`CATALOG.md`、`history/README.md`、`history/馆藏版本.tsv` 及书目目录 `README.md`）以及书目元数据 `metadata.yaml` 也不再误触发「需人工复核」。「需人工复核」与「高影响基建」只作提示，不改变[官方原文自动合并](#官方原文自动合并)的判定口径。issue 标签由两个 issue 模板的 `labels` 字段直接指定，无需脚本。
+
+**离线预审摘要**（[scripts/prereview.py](scripts/prereview.py)）100% 为提示性检查，绝不阻断合并、绝不联网抓取官网：
+
+- 所有受检 PR 的命中轨道、离线自动合并结构预检结果与表单/冲突/堆叠提醒均写入 GitHub Actions Step Summary；
+- 仅当命中人工复核/高影响基建、命中「工具脚本」或「治理」标签、存在离线可判定的自动合并阻断原因（如非 `main` base、白名单外文件、`日期依据` 等不可变字段变动、题注多日期）、表单缺关键项、合并冲突或存在开放堆叠子 PR 时，才在 PR 上维护**一条幂等评论**；纯通过离线预检的官方原文 PR 保持评论区静默。
 
 ## 持续纠错
 
