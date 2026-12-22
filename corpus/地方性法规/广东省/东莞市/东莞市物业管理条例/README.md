@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2024-04-10](versions/2024-04-10.md) | 文件名日期 | 东莞市物业管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f4d117efe07ca>) |
+| [2024-04-10](versions/2024-04-10.md) | 公布日期 | 东莞市物业管理条例 | — | 机器校验 | [官方原文](<https://dgrd.dg.gov.cn/dgrd/ggtz/202404/c8388556f9874bf6a574b507d6149ab6.shtml>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8081818f19d70e018f4d117efe07ca>) |
