@@ -2,7 +2,11 @@
 import json
 from pathlib import Path
 import tempfile
+import time
+from urllib.error import URLError
 import unittest
+from shutil import rmtree
+from tempfile import mkdtemp
 from unittest.mock import patch
 
 import automerge
@@ -28,7 +32,8 @@ def by_ident(mapping):
     return fake
 
 
-def file_text(version, caption=CAPTION, url=URL, source=OLD_SOURCE, way="文本提取"):
+def file_text(version, caption=CAPTION, url=URL, source=OLD_SOURCE, way="文本提取",
+              basis="公布日期"):
     head = "\n".join([
         f'名称: "{NAME}"',
         f'文献编号: "CN-FL-{NAME}"',
@@ -39,8 +44,8 @@ def file_text(version, caption=CAPTION, url=URL, source=OLD_SOURCE, way="文本�
         '校对状态: "待核验"',
         f'来源: "{source}"',
         f'获取方式: "{way}"',
-        '日期依据: "公布日期"',
-        f'公布日期: "{version}"',
+        f'日期依据: "{basis}"',
+        f'公布日期: "{version}"' if basis == "公布日期" else f'文件名日期: "{version}"',
         f'官网链接: "{url}"',
     ])
     return ("---\n" + head + "\n---\n\n# " + NAME + "\n\n> [官网线索](<" + url +
@@ -103,6 +108,18 @@ class Rewrite(unittest.TestCase):
         self.assertIn('获取方式: "官方原文"', text)
         self.assertTrue(text.rstrip().endswith('新字段: "值"'))
 
+    def test_draft_header_parses_strictly(self):
+        """`law/body.py` 要求闭合 `---` 前无空行，否则条目进不了条号索引。"""
+        from law.body import Document
+        old = file_text("2020-01-01")
+        new, _ = flk_batch.draft(old, flk_batch.fields(old.split("\n---\n", 1)[0][4:]),
+                                 "ab" * 16, "2026-12-16", 3,
+                                 lambda _id: "\n\n".join([NAME, CAPTION, ARTICLE]))
+        self.assertFalse(new.partition("\n---\n")[0].endswith("\n"))
+        Document.parse(new.encode("utf-8"))
+        promoted = flk_batch.apply_basis(new, "公布日期", "2020-01-01")
+        self.assertFalse(promoted.partition("\n---\n")[0].endswith("\n"))
+
     def test_rejects_non_chinese_key(self):
         with self.assertRaises(ValueError):
             flk_batch.fields("bad-key: 1\n")
@@ -146,6 +163,30 @@ class Assess(unittest.TestCase):
         self.assertIn('获取日期: "2026-12-16"', text)
         self.assertIn("> [官方原文](<%s>) <!-- source -->" % URL, text)
         self.assertIn('日期依据: "公布日期"', text)
+
+    def test_head_collapse_is_quarantined(self):
+        """条号塌陷（海南 51→6／深圳 25→0 那一类）逐字等于官方也不能放行。"""
+        self.path.write_text(self.old.replace(ARTICLE, "第一条　甲。\n\n第二条　乙。\n\n第三条　丙。"))
+        record, text = self.assess("\n\n".join([NAME, CAPTION, "第一条　甲。 第二条　乙。 第三条　丙。"]))
+        self.assertEqual((record["结果"], record["阶段"]), ("拒", "结构门"))
+        self.assertIsNone(text)
+        self.assertEqual((record["旧条号"], record["新条号"]), (3, 1))
+
+    def test_single_head_loss_is_quarantined(self):
+        """阈值钉在「任何减少」：试点 159 件里那件 47→46 就是单条差，放宽一格即漏。"""
+        self.path.write_text(self.old.replace(ARTICLE, "第一条　甲。\n\n第二条　乙。"))
+        record, text = self.assess("\n\n".join([NAME, CAPTION, "第一条　甲。第二条　乙。"]))
+        self.assertEqual((record["结果"], record["阶段"]), ("拒", "结构门"))
+        self.assertEqual((record["旧条号"], record["新条号"]), (2, 1))
+        self.assertIsNone(text)
+
+    def test_head_gain_and_equal_are_not_quarantined(self):
+        """新旧相等放行；官方原文条号更多（旧稿漏条）也放行——门只管塌陷。"""
+        record, text = self.assess(GOOD)
+        self.assertEqual((record["结果"], record["旧条号"], record["新条号"]), ("PASS", 1, 1))
+        self.path.write_text(self.old.replace(ARTICLE, "第一条　甲。"))
+        record, _ = self.assess("\n\n".join([NAME, CAPTION, ARTICLE, "第二条　乙。"]))
+        self.assertEqual((record["结果"], record["旧条号"], record["新条号"]), ("PASS", 1, 2))
 
     def test_decision_caption_is_quarantined(self):
         record, text = self.assess("\n\n".join([NAME, "（2020年1月1日通过　2020年6月28日公布）", ARTICLE]))
@@ -192,6 +233,70 @@ class Assess(unittest.TestCase):
         new = {k: v for k, v in flk_batch.fields(text.split("\n---\n", 1)[0][4:]).items()
                if k not in mutable}
         self.assertEqual(old, new)
+
+    def weak(self, caption, on_verify=None):
+        """馆藏改为 文件名日期 弱依据件后跑完整流水线；复核一律打桩，不出站。"""
+        old = file_text("2020-01-01", basis="文件名日期")
+        self.path.write_text(old)
+        self.meta = flk_batch.fields(old.split("\n---\n", 1)[0][4:])
+        self.verifies = []
+        stub = on_verify or (lambda _text: self.verifies.append(1))
+        with patch.object(flk_batch, "verify", side_effect=stub):
+            return self.assess("\n\n".join([NAME, caption, ARTICLE]), check=True)
+
+    def test_unreadable_caption_goes_to_human_before_verify(self):
+        """口径 A′ 推不出标签时不得晋升：不改盘、不进复核（省一半出站）。"""
+        record, text = self.weak("（2020年1月1日）",
+                                 on_verify=lambda _t: (_ for _ in ()).throw(AssertionError("未定标签不应复核")))
+        self.assertEqual((record["结果"], record["阶段"], record["日期依据"]),
+                         ("拒", "依据门", "文件名日期"))
+        self.assertIn("无公布", record["拒因"])
+        self.assertEqual(self.verifies, [])
+        self.assertIsNone(text)
+        self.assertEqual(self.path.read_text(), file_text("2020-01-01", basis="文件名日期"))
+
+    def test_basis_follows_the_verb_the_caption_actually_uses(self):
+        """口径 A′：标签取题注字面动词，不统一压成 公布日期。"""
+        for caption, label in (("（2020年1月1日公布）", "公布日期"),
+                               ("（2020年1月1日发布）", "公布日期"),
+                               ("（2020年1月1日修订）", "修订日期"),
+                               ("（2020年1月1日修正）", "修正日期"),
+                               ("（2020年1月1日国务院批准）", "批准日期"),
+                               ("（2020年1月1日第十二届全国人大常委会通过）", "通过日期")):
+            with self.subTest(caption=caption):
+                record, text = self.weak(caption)
+                self.assertEqual((record["结果"], record["阶段"], record["晋升依据"]),
+                                 ("PASS", "复核", label))
+                self.assertEqual(self.verifies, [1], "晋升件仍须逐份复核")
+                head = flk_batch.fields(text.split("\n---\n", 1)[0][4:])
+                self.assertEqual((head["日期依据"], head[label]), (label, "2020-01-01"))
+                self.assertEqual(head["文件名日期"], "2020-01-01", "旧依据字段留档不删")
+
+    def test_two_verbs_in_one_clause_go_to_human(self):
+        record, text = self.weak("（2020年1月1日国务院令第700号修订公布）")
+        self.assertEqual((record["结果"], record["阶段"]), ("拒", "依据门"))
+        self.assertIn("多个日期动词", record["拒因"])
+        self.assertEqual(self.verifies, [])
+        self.assertIsNone(text)
+
+    def test_existing_field_with_other_value_is_never_overwritten(self):
+        """题注说「通过」，但件里已有 通过日期≠版本：不篡改既有日期字段。"""
+        old = file_text("2020-01-01", basis="文件名日期").replace(
+            '文件名日期: "2020-01-01"', '文件名日期: "2020-01-01"\n通过日期: "2019-06-06"')
+        self.path.write_text(old)
+        self.meta = flk_batch.fields(old.split("\n---\n", 1)[0][4:])
+        record, text = self.assess("\n\n".join([NAME, "（2020年1月1日通过）", ARTICLE]))
+        self.assertEqual((record["结果"], record["阶段"]), ("拒", "依据门"))
+        self.assertIn("不覆盖既有日期字段", record["拒因"])
+        self.assertIsNone(text)
+        self.assertIn('通过日期: "2019-06-06"', self.path.read_text())
+
+    def test_documentary_basis_keeps_its_own_label(self):
+        """配对对照：同样正文，原 日期依据 已是文书型 → 不改标签、不补字段。"""
+        record, text = self.assess(GOOD)
+        self.assertEqual((record["结果"], record["阶段"], record["晋升依据"]), ("PASS", "复核", ""))
+        self.assertIn('日期依据: "公布日期"', text)
+        self.assertNotIn("修订日期", text)
 
 
 class CommandLine(unittest.TestCase):
@@ -281,6 +386,73 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(rows[0]["结果"], "PASS")
         self.assertEqual(len(calls), 2)
 
+    def test_ledger_is_flushed_after_each_row(self):
+        self.make("2021-03-05", CAPTION, url=OTHER_URL)
+
+        def then_die(ident):
+            if ident == "cd" * 16:
+                raise KeyboardInterrupt
+            return GOOD
+
+        with self.assertRaises(KeyboardInterrupt):
+            self.cli("--no-verify", npc=then_die)
+        self.assertEqual(len(json.loads(self.ledger.read_text())), 1)
+
+    def test_resume_retries_only_the_transport_failure(self):
+        self.make("2021-03-05", CAPTION, url=OTHER_URL)
+
+        def flaky(ident):
+            if ident == "cd" * 16:
+                raise OSError("ssl")
+            return GOOD
+
+        self.assertEqual(sorted(row["结果"] for row in
+                                self.cli("--no-verify", "--retries", "0", npc=flaky)), ["PASS", "拒"])
+        calls = []
+
+        def healthy(ident):
+            calls.append(ident)
+            return GOOD
+
+        rows = self.cli("--no-verify", "--resume", npc=healthy)
+        self.assertEqual(calls, ["cd" * 16])
+        self.assertEqual([(row["结果"], row["阶段"]) for row in rows],
+                         [("PASS", "复核"), ("拒", "题注门")])
+        self.assertEqual(rows[1]["拒因"], "题注末日期不等于版本日期")
+
+    def test_resume_retries_transport_failure_at_verify_stage(self):
+        self.make("2021-03-05", CAPTION, url=OTHER_URL)
+        checks = []
+
+        def flaky_verify(_text):
+            checks.append(1)
+            if len(checks) == 1:
+                raise URLError("<urlopen error timed out>")
+            raise ValueError("官方全文与馆藏正文不一致")
+
+        first = []
+
+        def npc(ident):
+            first.append(ident)
+            return GOOD if ident == "ab" * 16 else TWIN
+
+        with patch.object(flk_batch, "verify", side_effect=flaky_verify):
+            rows = self.cli("--retries", "0", npc=npc)
+        self.assertEqual([(row["结果"], row["阶段"]) for row in rows],
+                         [("拒", "复核"), ("拒", "复核")])
+
+        retried = []
+
+        def track(ident):
+            retried.append(ident)
+            return GOOD
+
+        with patch.object(flk_batch, "verify", return_value=None):
+            rows = self.cli("--retries", "0", "--resume", npc=track)
+        self.assertEqual(retried, ["ab" * 16],
+                         "复核阶段的传输类异常续跑重试，同阶段的确定性结论不重跑")
+        self.assertEqual(sorted(row["结果"] for row in rows), ["PASS", "拒"])
+
     def test_ids_file_selects_subset(self):
         self.make("2021-03-05", CAPTION, url=OTHER_URL)
         ids = self.root / "ids.txt"
@@ -318,3 +490,79 @@ class CommandLine(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DownloadCache(unittest.TestCase):
+    """缓存只在 flk_batch 侧省出站，闸门判定不受影响：命中不回源、失败不落盘、命中不付 sleep。"""
+
+    URL = "https://flk.npc.gov.cn/law-search/download/pc?format=docx&bbbs=abc&fileId="
+
+    def setUp(self):
+        self.dir = Path(mkdtemp())
+        self.orig = automerge.download
+        self.calls = []
+        flk_batch.CACHE_STATS.update({"命中": 0, "出站": 0})
+        self.addCleanup(setattr, automerge, "download", self.orig)
+        self.addCleanup(rmtree, self.dir, True)
+
+    def stub(self, results=None):
+        """只绑一次存根：按次序返回字节或抛出异常，之后重复最后一项。
+
+        中途重新赋值 automerge.download 会把 enable_cache 的包装层覆盖掉，
+        那正是第一版测试「出站 2」假绿的来源。
+        """
+        results = list(results or [b"zip-bytes"])
+
+        def download(url):
+            self.calls.append(url)
+            item = results.pop(0) if len(results) > 1 else results[0]
+            if isinstance(item, Exception):
+                raise item
+            return item
+        automerge.download = download
+
+    def test_second_hit_never_touches_network(self):
+        self.stub([b"zip-bytes"])
+        cached = flk_batch.enable_cache(self.dir)
+        self.assertEqual(cached, self.dir)
+        first = automerge.download(self.URL)
+        second = automerge.download(self.URL)
+        self.assertEqual((first, second), (b"zip-bytes", b"zip-bytes"))
+        self.assertEqual(len(self.calls), 1, "命中仍回源 = 缓存没生效")
+        self.assertEqual(flk_batch.CACHE_STATS, {"命中": 1, "出站": 1})
+
+    def test_failed_fetch_is_not_cached(self):
+        self.stub([OSError("SSL: UNEXPECTED_EOF_WHILE_READING"), b"ok-after-retry"])
+        flk_batch.enable_cache(self.dir)
+        with self.assertRaises(OSError):
+            automerge.download(self.URL)
+        self.assertEqual(list(self.dir.iterdir()), [], "失败响应落盘会把一次 TLS 重置固化成永久拒件")
+        self.assertEqual(automerge.download(self.URL), b"ok-after-retry")
+        self.assertEqual(len(self.calls), 2)
+        self.assertEqual(flk_batch.CACHE_STATS, {"命中": 0, "出站": 2})
+
+    def test_hits_bypass_the_throttle_sleep(self):
+        self.stub([b"zip-bytes"])
+        flk_batch.throttle(20.0)  # 不必更大：断言只比 1s，破坏校验时挂起也就 20s
+        flk_batch.enable_cache(self.dir)
+        automerge.download(self.URL)
+        started = time.monotonic()
+        automerge.download(self.URL)
+        self.assertLess(time.monotonic() - started, 1.0, "命中走了节流分支 = 装配顺序错，缓存白给")
+
+    def test_production_wiring_keeps_hits_outside_the_throttle(self):
+        """装配顺序归 `install_hooks` 管，测试自己按两次调用不算证据。"""
+        self.stub([b"zip-bytes"])
+        flk_batch.install_hooks(20.0, str(self.dir))
+        automerge.download(self.URL)
+        started = time.monotonic()
+        automerge.download(self.URL)
+        self.assertLess(time.monotonic() - started, 1.0, "缓存被装进节流内侧，命中照样付 sleep")
+
+    def test_different_urls_get_different_keys(self):
+        self.stub([b"a", b"b"])
+        flk_batch.enable_cache(self.dir)
+        automerge.download(self.URL + "1")
+        automerge.download(self.URL + "2")
+        self.assertEqual(len(list(self.dir.iterdir())), 2)
+        self.assertEqual(flk_batch.CACHE_STATS, {"命中": 0, "出站": 2})
