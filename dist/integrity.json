@@ -12,12 +12,12 @@
   },
   "artifacts": {
     "dist/article_index.jsonl": {
-      "sha256": "a42d3eb45f5d508a55b27ab272125a26f153c510d3e0be2c53507f91c23fc04d",
-      "bytes": 27534584
+      "sha256": "c71d97ecc62992803903b47b2d4ed791afd159fba1bc2941b515e617c3c294f0",
+      "bytes": 27534467
     },
     "dist/version_lock.jsonl": {
-      "sha256": "8085c6e64afdb8c128105424b2dd019a2f35728e08396cd5bd5b29e8a8b40356",
-      "bytes": 10637178
+      "sha256": "86009561b24355c3352db4480461b1afdc6c00161c95aa12e866fa1d2a66f0bc",
+      "bytes": 10637176
     },
     "dist/summary.json": {
       "sha256": "4bf9c2c079e20164d73c9528057ef5706e19fe9c89cc18128a2a4ed342274bef",
