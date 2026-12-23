@@ -4,8 +4,8 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2025-04-15](versions/2025-04-15.md) | 文件名日期 | 吉林市水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f1276019666de455301a1>) |
-| [2023-08-08](versions/2023-08-08.md) | 文件名日期 | 吉林市水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a2c1df74e584c>) |
-| [2017-08-18](versions/2017-08-18.md) | 文件名日期 | 吉林市水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818b287dfc018b5f7457890edf>) |
+| [2025-04-15](versions/2025-04-15.md) | 公布日期 | 吉林市水土保持条例 | [2025]第3号 | 机器校验 | [官方原文](<https://www.jlrd.gov.cn/jlsjk/202504/P020250423315297967467.pdf>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff808181927f1276019666de455301a1>) |
+| [2023-08-08](versions/2023-08-08.md) | 公布日期 | 吉林市水土保持条例 | 2023年第3号 | 机器校验 | [官方原文](<https://www.jlrd.gov.cn/jlsjk/202311/P020250422586968044856.pdf>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8081818a1cb709018a2c1df74e584c>) |
+| [2017-08-18](versions/2017-08-18.md) | 公布日期 | 吉林市水土保持条例 | 2017年第3号 | 机器校验 | [官方原文](<https://www.jlrd.gov.cn/jlsjk/202311/P020231124362744151423.pdf>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8081818b287dfc018b5f7457890edf>) |
 | [2010-09-27](versions/2010-09-27.md) | 文件名日期 | 吉林市水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818b6b80c1018b7e86589246be>) |
 | [1997-08-20](versions/1997-08-20.md) | 文件名日期 | 吉林市水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161288aea9541a0>) |

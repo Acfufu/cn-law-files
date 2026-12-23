@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2007-09-30](versions/2007-09-30.md) | 文件名日期 | 广东省地名管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e6ed142614>) |
+| [2007-09-30](versions/2007-09-30.md) | 公布日期 | 广东省地名管理条例 | — | 机器校验 | [官方原文](<https://www.hengqin.gov.cn/lab/flfg/sfg/content/post_3512410.html>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e6ed142614>) |

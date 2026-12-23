@@ -4,6 +4,7 @@
 
 - 收到“自主完成一项社区贡献”或类似请求时，直接按[社区自助流程](CONTRIBUTING.md#社区自助流程)开始。已有偏好或指定材料时优先采用，否则自行查重、选题并完成一次贡献。无需用户提供任务号或来源。
 - 使用 [law-work](.agents/skills/law-work/SKILL.md) 按需查阅操作指南。不支持技能的工具直接读取该文件。明确要求管理看板时再按[协作者流程](CONTRIBUTING.md#领取与续做)办理。
+- 独立审查或复审 PR 时，使用 [law-review](.agents/skills/law-review/SKILL.md) 按 diff 轨道核验并按协议输出结构化结论。
 - 维护本入口时保持 README 提示词稳定。选题、认领、权限、分支和提交步骤统一维护在 [CONTRIBUTING.md](CONTRIBUTING.md)，流程调整时只更新指南和相关技能引用。
 
 ## 工作原则

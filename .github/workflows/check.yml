@@ -14,3 +14,5 @@ jobs:
           lfs: false
           persist-credentials: false
       - run: python3 scripts/check.py
+      - name: 回归测试与原文定位核对
+        run: python3 -m unittest discover -s scripts

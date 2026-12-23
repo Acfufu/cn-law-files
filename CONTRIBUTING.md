@@ -96,6 +96,18 @@ PR 标题不只是描述：`community.py` 和 `board.py` 按分支名或标题�
 
 仅在本批仍有工作未完成时使用 Draft，并在说明中列出剩余事项。完成并通过校验后，在原 PR 页面点击 **Ready for review**，或运行 `gh pr ready 123`（将 123 换成实际编号）。CI 通过后草稿仍需主动转为正式 PR。[自动合并条件](#官方原文自动合并)另行适用。
 
+### PR 模板与独立审查
+
+网页端新建 PR 默认加载 [.github/pull_request_template.md](.github/pull_request_template.md)。按任务场景可使用 `.github/PULL_REQUEST_TEMPLATE/` 下的专用子模板（命令行加 `--template <文件名>`，网页链接后加 `?template=<文件名>`）；`community.py` 也会在返回 JSON 的 `推荐模板` 字段给出对应路径：
+
+| 子模板 | 适用场景 |
+| --- | --- |
+| `official.md` | 官方原文新增与补全（`V` / `L` / 批量官文） |
+| `correction.md` | 纠错、差异核对、书目拆目与原件关联（`B` / `D` / `V101` / 勘误） |
+| `tooling.md` | `scripts/`、`.github/`、治理规范与 Skill 改动 |
+
+需人工复核的 PR 可由未参与撰写的维护者或只读 Agent 按 [law-review](.agents/skills/law-review/SKILL.md) 独立审查：仅打开本次 diff 命中的轨道清单，按 [输出协议](.agents/skills/law-review/protocol.md) 在 PR Review 中给出带 40 位 `HEAD SHA`、阻断/非阻断意见与 `VERDICT` 的结论。符合[官方原文自动合并](#官方原文自动合并)条件的纯官文 PR 不要求先经人工审查。
+
 ### 使用看板脚本
 
 `board.py claim` 在上游创建分支并写入目标看板，`stack.py` 向上游推送分支并更新卡片。两者需要仓库和对应看板的写权限。请维护者分别授予访问权。GitHub CLI 的授权范围只决定工具能使用哪些已有权限，无法授予账号新的仓库或看板角色。
@@ -136,7 +148,7 @@ python3 scripts/check.py
 
 ## 分批提交 Stacked PR
 
-未拆目的书第一批只提交目录映射。已拆目书籍和法律文献任务可直接从正文开始。后续每批建议收录 5～10 份相关文献，长篇可单独提交。参照[格式说明](corpus/README.md)。发布脚本会推送当前分支。首批 PR 指向 main，前序 PR 仍开启时，后续 PR 指向前序分支。脚本会记录链接并更新进度。首次发布前，按 .github/pull_request_template.md 在仓库外写好本批 PR 正文。
+未拆目的书第一批只提交目录映射。已拆目书籍和法律文献任务可直接从正文开始。后续每批建议收录 5～10 份相关文献，长篇可单独提交。参照[格式说明](corpus/README.md)。发布脚本会推送当前分支。首批 PR 指向 main，前序 PR 仍开启时，后续 PR 指向前序分支。脚本会记录链接并更新进度。首次发布前，按 [.github/PULL_REQUEST_TEMPLATE/](.github/PULL_REQUEST_TEMPLATE/) 中对应场景子模板（L 任务参考 `official.md`，B 任务参考 `correction.md`，通用兜底见 `.github/pull_request_template.md`）在仓库外写好本批 PR 正文。
 
 ```bash
 git add collections/B001/book.json
@@ -155,22 +167,32 @@ git switch -c work/B001/02
 
 ## 官方原文自动合并
 
-项目无需人工审批或独立复核。面向 main 的非草稿 PR 通过资料校验后，[GitHub Actions](.github/workflows/official-merge.yml) 自动比对来源并按核验的提交合并。直接在 GitHub 上提交也适用。已发布的 PR 在调整 base、更新提交或网络恢复后，可从最新 main 运行 `python3 scripts/automerge.py 123`，将 123 换成 PR 编号。合并后用 board.py update 更新对应卡片。
+项目无需人工审批或独立复核。面向 main 的非草稿 PR 通过资料校验后，[GitHub Actions](.github/workflows/official-merge.yml) 自动比对来源并按核验的提交合并。直接在 GitHub 上提交也适用。已发布的 PR 在调整 base、更新提交或网络恢复后，可从最新 main 运行 `python3 scripts/automerge.py 123`，将 123 换成 PR 编号。**该命令拒绝由 PR 作者本人运行**：运行账号与 PR 作者相同时直接报错退出，请交由他人合并；确需本人合并时显式设 `CN_LAW_ALLOW_SELF_MERGE=1`，日志会留下放行记录。GitHub 尚未算出合并性时，该命令按 5 秒间隔最多重询 13 次，仍未确认即不合并——不把「计算中」当作「可合」。合并后用 board.py update 更新对应卡片。
 
-自动合并支持新增官方原文及配套导航、元数据和书目映射。已有版本替换仅在原有官网线索指向国家法律法规数据库标准详情页、原出处已保留、身份和日期依据等字段不变、题注日期唯一且匹配、纯文本 DOCX 全文比对通过时进入自动合并。复杂排版、附件线索和其他替换由维护者处理。校对状态填“机器校验”，保留来源和获取日期。官网须能通过 HTTPS 读取。国家法律法规数据库的标准详情页按 DOCX 全文比对，其他受支持的网页检查标题和正文是否出现在网页中。网页匹配无法保证全文没有遗漏。草稿、未解决的疑点、来源不匹配、混合代码改动、OCR 和纠错 PR 不自动合并。修改 `registry/` 收集计划、上传 `rawdata/` 原件、仅复用已有版本、仍保留待核验状态的 PR 也不自动合并。维护者在 CI 通过后处理这些 PR。
+自动合并支持新增官方原文及配套导航、元数据和书目映射。已有版本替换仅在原有官网线索指向国家法律法规数据库标准详情页、原出处已保留、身份和日期依据等字段不变、题注末日期等于版本日期、纯文本 DOCX 全文比对通过时进入自动合并。复杂排版、附件线索和其他替换由维护者处理。校对状态填“机器校验”，保留来源和获取日期。官网须能通过 HTTPS 读取。国家法律法规数据库的标准详情页按 DOCX 全文比对，其他受支持的网页检查标题和正文是否出现在网页中。网页匹配无法保证全文没有遗漏。草稿、未解决的疑点、来源不匹配、混合代码改动、OCR 和纠错 PR 不自动合并。修改 `registry/` 收集计划、上传 `rawdata/` 原件、仅复用已有版本、仍保留待核验状态的 PR 也不自动合并。维护者在 CI 通过后处理这些 PR。
 
-### PR 自动打标
+### PR 自动打标与离线预审
 
-[GitHub Actions](.github/workflows/label.yml) 按 PR 的文件路径和标题前缀自动添加标签（[scripts/label.py](scripts/label.py)），只增不删，人工补打的标签不会被移除。规则与上表同源：
+[GitHub Actions](.github/workflows/label.yml) 在 `资料校验` 完成后自动运行，并每 6 小时对全部开放 PR 执行一次定时对账（同时支持手动 `workflow_dispatch` + `dry_run` 演练）。工作流始终检出可信 `main` 且不执行 PR 代码，覆盖面向 `main` 与堆叠分支的全部开放 PR。
+
+**自动打标**（[scripts/label.py](scripts/label.py)）只增不删，不会移除人工补打的标签：
 
 | 命中 | 标签 |
 | --- | --- |
-| 仅改动 `.github/`、`CONTRIBUTING.md`、`README.md`、`DASHBOARD.md`、`docs/` | 治理 |
+| 仅改动 `.github/`、`AGENTS.md`、`.agents/`、`CONTRIBUTING.md`、`README.md`、`DASHBOARD.md`、`docs/` | 治理 |
 | 含 `corpus/**/versions/` 下的版本文件 | 官方原文 |
 | 含 `scripts/` 或 `docs/` 改动，或标题为 `<脚本名>: …` | 工具脚本 |
-| 含上述白名单之外的文件（如 `collections/` 映射、`registry/`、`rawdata/`、`history/`） | 需人工复核 |
+| 含 `.github/workflows/`、`scripts/{check,automerge,versions,label,prereview}.py`、`AGENTS.md`、`.agents/`、`registry/` | 高影响基建 |
+| 含上述白名单及 `check.py --index` 配套生成物之外的文件（如 `collections/` 映射、`registry/`、`rawdata/`、`history/` 非自动表、`scripts/`） | 需人工复核 |
 
-`dist/` 是 `check.py` 按语料重新生成的条级索引，不计入「需人工复核」。「需人工复核」只是提示，不改变[官方原文自动合并](#官方原文自动合并)的判定口径：合并资格仍由 automerge 按文件名和来源核验决定。issue 标签由两个 issue 模板的 `labels` 字段直接指定，无需脚本。
+`dist/` 始终不计入「需人工复核」；纯官方原文 PR 随 `check.py --index` 同步更新的目录、导航与馆藏清单（`corpus/INDEX.md`、`REGISTRY.md`、`CATALOG.md`、`history/README.md`、`history/馆藏版本.tsv` 及书目目录 `README.md`）以及书目元数据 `metadata.yaml` 也不再误触发「需人工复核」。「需人工复核」与「高影响基建」只作提示，不改变[官方原文自动合并](#官方原文自动合并)的判定口径。issue 标签由两个 issue 模板的 `labels` 字段直接指定，无需脚本。
+
+**离线预审摘要**（[scripts/prereview.py](scripts/prereview.py)）100% 为提示性检查，绝不阻断合并、绝不联网抓取官网：
+
+- 所有受检 PR 的命中轨道、离线自动合并结构预检结果与表单/冲突/堆叠提醒均写入 GitHub Actions Step Summary；
+- 仅当命中人工复核/高影响基建、命中「工具脚本」或「治理」标签、存在离线可判定的自动合并阻断原因（如非 `main` base、白名单外文件、`日期依据` 等不可变字段变动、题注末日期与版本不符）、表单缺关键项、合并冲突或存在开放堆叠子 PR 时，才在 PR 上维护**一条幂等评论**；纯通过离线预检的官方原文 PR 保持评论区静默。
+
+**只读队列巡检**（[scripts/queue_digest.py](scripts/queue_digest.py)）：维护者或审查者在本地运行 `python3 scripts/queue_digest.py --markdown`（支持 `--json` 与单次接口的 `--fast` 模式；`--fast` 不查逐 PR 文件清单，高敏仅统计已有标签、自动合并漏斗不检查），可集中查看开放 PR 的堆叠分支链拓扑、冲突 PR、合并性仍标为「计算中」的 PR、滞留 Draft、零标签、高敏、外部 Fork 与源仓库不可见 PR，以及官方原文自动合并的路径与状态级离线漏斗（仅覆盖成功拉取改动文件清单的 PR，`--fast` 或详情拉取失败时不完整）。`label.yml` 定时对账也会自动把巡检摘要写入 Actions Step Summary，不在旧 PR 评论区刷催办。
 
 ## 持续纠错
 

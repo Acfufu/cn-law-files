@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2006-12-19](versions/2006-12-19.md) | 公布日期 | 福州市烟花爆竹燃放管理规定 | — | 待核验 | [官网线索](<https://www.fuzhou.gov.cn/zfxxgkzl/szfbmjxsqxxgk/szfbmxxgk/fzsrmzf/zc/gz/202112/t20211203_4261009.htm>) |
+| [2006-12-19](versions/2006-12-19.md) | 公布日期 | 福州市烟花爆竹燃放管理规定 | 福州市人民政府令第35号 | 机器校验 | [官方原文](<https://www.fuzhou.gov.cn/zfxxgkzl/szfbmjxsqxxgk/szfbmxxgk/fzsrmzf/zc/gz/202112/t20211203_4261009.htm>) |

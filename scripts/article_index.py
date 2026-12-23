@@ -4,8 +4,8 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
-import re
 
+from law.articles import ARTICLE, LAYERS, cn_number as cn_number, slice_units
 from versions import CODES, read_version, require, title_key
 
 DIST = Path("dist")
@@ -14,7 +14,7 @@ SNAPSHOT_COMMIT = "00617423680fa278882e2138b1cf29118e70a9a8"
 SNAPSHOT_SHA256 = "a2a77c74af428d427c5b4ab6efd63640b3736e860b6acbaef7d8846ee231ce65"
 SNAPSHOT_DATE = "2026-12-15"
 POOL_METHOD = "官方原文"
-POOL_VERIFIED = ("机器校验", "人工校对", "复核完成")
+POOL_VERIFIED = ("机器校验",)
 # 池内类别分级：未列出的类别只进版本级 lock，避免批量导入的规章把条级地址一次性带进生成物
 TIER_DETAIL = ("宪法", "法律", "行政法规", "监察法规", "司法解释", "规范性文件", "地方性法规")
 PILOT_VERSION = "CN-SFJS-最高人民法院关于适用行政诉讼起诉期限若干问题的解释@2026-04-30"
@@ -26,86 +26,10 @@ PILOT_ENTRY = {
     "amended_date": "2026-01-12",
     "effective_date": "2026-05-01",
 }
-NUMERALS = r"[零〇一二三四五六七八九十百千万两0-9]+"
-ARTICLE = re.compile(rf"^[ \t]*(?:#{{1,6}}[ \t]*)?(?:\*\*)?第(?P<num>{NUMERALS})条(?:之(?P<sub>{NUMERALS}))?(?:\*\*)?")
-ENUMERATED = re.compile(r"^[ \t]*(?:#{1,6}[ \t]*)?(?P<label>[一二三四五六七八九十]+)、")
-DIGITS = dict(zip("零一二三四五六七八九", range(10))) | {"〇": 0, "两": 2}
-UNITS = {"十": 10, "百": 100, "千": 1000, "万": 10000}
-LAYERS = ("article", "enumerated", "unnumbered")
 
 
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
-
-
-def cn_number(value):
-    if value.isascii():
-        return int(value)
-    total = section = digit = 0
-    for char in value:
-        if char in DIGITS:
-            digit = DIGITS[char]
-            continue
-        unit = UNITS[char]
-        if unit == 10000:
-            total += (section + digit) * unit
-            section = digit = 0
-        else:
-            section += (digit or 1) * unit
-            digit = 0
-    return total + section + digit
-
-
-def article_heading(line):
-    match = ARTICLE.match(line)
-    if not match:
-        return None
-    num, sub = match.group("num"), match.group("sub")
-    label = "第" + num + "条" + ("之" + sub if sub else "")
-    return {"label": label, "number": cn_number(num), **({"sub": cn_number(sub)} if sub else {})}, match.end()
-
-
-def block_digest(block):
-    text = "\n".join(block)
-    return {"chars": len(text), "text_sha256": sha256(text.encode("utf-8"))}
-
-
-def slice_units(raw):
-    lines = raw.split("\n")
-    header = raw.split("\n---\n", 1)[0]
-    start = len(header.split("\n")) + 1
-    marks = []
-    for index in range(start, len(lines)):
-        hit = article_heading(lines[index])
-        if hit:
-            marks.append((index, "article", hit[0]))
-    layer = "article"
-    if not marks:
-        for index in range(start, len(lines)):
-            match = ENUMERATED.match(lines[index])
-            if match:
-                label = match.group("label")
-                marks.append((index, "enumerated", {"label": label + "、", "number": cn_number(label)}))
-        layer = "enumerated" if marks else "unnumbered"
-    if layer == "unnumbered":
-        banner = next((i for i in range(start, len(lines)) if "<!-- source -->" in lines[i]), None)
-        require(banner is not None, "正文缺少来源行")
-        begin = next((i for i in range(banner + 1, len(lines)) if lines[i].strip()), None)
-        require(begin is not None, "正文为空")
-        end = len(lines) - 1
-        while end > begin and not lines[end].strip():
-            end -= 1
-        return layer, [{"kind": "unnumbered", "line_start": begin + 1, "line_end": end + 1,
-                        **block_digest(lines[begin:end + 1])}]
-    units = []
-    for position, (index, kind, meta) in enumerate(marks):
-        following = marks[position + 1][0] if position + 1 < len(marks) else len(lines)
-        end = following - 1
-        while end > index and not lines[end].strip():
-            end -= 1
-        units.append({"kind": kind, **meta, "line_start": index + 1, "line_end": end + 1,
-                      **block_digest(lines[index:end + 1])})
-    return layer, units
 
 
 def in_pool(meta):
@@ -146,6 +70,8 @@ def build_rows(docs, full=False):
         lock_rows.append({**common, "bytes": len(raw),
                           "lines": len(text.splitlines()),
                           "unit_count": len(units), "tier": tier})
+        if "立法事件" in meta:
+            lock_rows[-1]["event_count"] = len(meta["立法事件"])
     key = lambda row: row["version_id"]
     return sorted(index_rows, key=key), sorted(lock_rows, key=key)
 
@@ -286,6 +212,9 @@ def readme(summary):
         "生成物，勿手改。重建 `python3 scripts/article_index.py`（或 `python3 scripts/check.py --index`），"
         "校验 `python3 scripts/article_index.py --check`。",
         "",
+        "跨仓依赖见 [law 使用指南](../docs/law-v0.2.md)。`law.lock` 按 `version_id` 和正文相对行列定位，"
+        "`law article` 可查询全部入池版本，返回可填入 `law.toml` 的 `range`。下表行号从整个 Markdown 文件首行计数。",
+        "",
         "| 文件 | 内容 |",
         "| --- | --- |",
         f"| `article_index.jsonl` | 详表层 {summary['tiers']['detail']['versions']} 版 / "
@@ -293,7 +222,7 @@ def readme(summary):
         "原文不随行存储，按 `source_file` + `line_start`–`line_end` 行号切取（1 起始、闭区间），"
         "`text_sha256` = `sha256(\"\\n\".join(lines[line_start-1:line_end]))` |",
         f"| `version_lock.jsonl` | 池内全部 {pool['versions']:,} 版逐版一行（`source_sha256`/`bytes`/`lines`/"
-        "`layer`/`unit_count`/`tier`），不含条级地址 |",
+        "`layer`/`unit_count`/`tier`），有立法事件时增加 `event_count`。不含条级地址 |",
         "| `summary.json` | 池口径计数、分层与重复条号、类别分级、主仓快照去重 |",
         "| `manifest.fragment.json` | 试点条目片段（主仓 manifest 字段） |",
         "| `id_map.json` | 试点 ASCII id ↔ 文献编号 |",
@@ -307,7 +236,7 @@ def readme(summary):
         f"`version_lock.jsonl`（`--tier full` 可对照全量体积，不落盘）。",
         "",
         "分层：行首 `第X条`（含 `### 第X条`、`之X`）→ `enumerated`（行首 `一、`）→ `unnumbered`（整篇一个单元，"
-        "自来源行之后起）。正文折行以 `第X条` 开头的伪标题会切成新单元，重复 label 计数见 `summary.json`。",
+        "自来源行之后起）。排除常见的跨行引文。重复条号保留所有候选，计数见 `summary.json`。",
         "",
     ]
     return "\n".join(lines)

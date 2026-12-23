@@ -3,6 +3,7 @@ import argparse
 from html.parser import HTMLParser
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -17,6 +18,9 @@ from progress import START, END
 from versions import fields, require, strip_banner
 
 LIMIT = 16 * 1024 * 1024
+# 禁止自开自合：本地运行者若就是 PR 作者，拒绝由其本人合并；确需本人合并要显式放行并留痕。
+# Actions 里执行身份是 workflow 凭据而非作者本人，不比身份，避免官方原文自动合并被误伤停摆。
+ALLOW_SELF_MERGE = "CN_LAW_ALLOW_SELF_MERGE"
 
 
 def run(*args):
@@ -82,8 +86,18 @@ def npc_text(identifier):
     complex_tags = {"tbl", "drawing", "object", "pict", "footnoteReference", "endnoteReference",
                     "altChunk", "numPr", "del", "ins", "sym", "fldSimple", "instrText", "oMath"}
     require(not any(el.tag.split("}")[-1] in complex_tags for el in xml.iter()), "复杂排版需另行处理")
-    paragraphs = ["".join(t.text or "" for t in p.iter(ns + "t")) for p in xml.iter(ns + "p")]
-    text = "\n\n".join(p.strip() for p in paragraphs if p.strip())
+    paragraphs = []
+    for p in xml.iter(ns + "p"):
+        buf = []
+        for el in p.iter():
+            tag = el.tag.split("}")[-1]
+            if tag == "t":
+                buf.append(el.text or "")
+            elif tag in ("br", "cr"):
+                buf.append("\n")
+        paragraphs.append("".join(buf))
+    lines = [chunk.strip() for para in paragraphs for chunk in para.split("\n") if chunk.strip()]
+    text = "\n\n".join(lines)
     require(text and "附件" not in text, "空文档或含附件线索")
     return text
 
@@ -104,7 +118,8 @@ def replacement(old, new):
     body = strip_banner(new.split("\n---\n", 1)[1])
     heading = compact(body.strip().split("\n", 1)[-1]).split("第一条", 1)[0][:1500]
     dates = re.findall(r"\d{4}年\d{1,2}月\d{1,2}日", heading)
-    require(dates == [date], "题注日期不唯一或与版本不符")
+    # 题注日期按时间序排列：修订版的版本日期是题注末日期；首日期=版本的决定类无正文锚，维持拒绝。
+    require(dates and dates[-1] == date, "题注末日期不等于版本日期")
 
 
 def verify(text):
@@ -135,9 +150,14 @@ def verify(text):
         require(title in source and content in source, "官网标题或正文不匹配")
 
 
+def version_files(changes):
+    """改动里的正文文件；自动合并只对它们生效。"""
+    return {p for p, status in changes.items() if status in ("A", "M") and
+            re.fullmatch(r"corpus/(?:[^/]+/){2,}versions/\d{4}-\d\d-\d\d.md", p)}
+
+
 def eligible(changes, before, after):
-    versions = {p for p, status in changes.items() if status in ("A", "M") and
-                re.fullmatch(r"corpus/(?:[^/]+/){2,}versions/\d{4}-\d\d-\d\d.md", p)}
+    versions = version_files(changes)
     require(versions, "无新增或补全版本")
     allowed = {"corpus/INDEX.md", "DASHBOARD.md", "REGISTRY.md",
                "history/README.md", "history/馆藏版本.tsv"} | versions
@@ -171,6 +191,49 @@ def eligible(changes, before, after):
         verify(text)
 
 
+def actor_login():
+    """当前 gh 凭据的账号名，用于判定运行者是否就是作者本人。"""
+    return json.loads(run("gh", "api", "user"))["login"]
+
+
+def guard_self_merge(number, pr):
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return
+    who = actor_login()
+    author = pr["user"]["login"]
+    if who.lower() != author.lower():
+        return
+    require(os.environ.get(ALLOW_SELF_MERGE) == "1",
+           f"拒绝自开自合：#{number} 的作者 {author} 正在以本人身份运行合并；"
+           f"确需本人合并请显式设 {ALLOW_SELF_MERGE}=1，并请优先交由他人合并")
+    print(f"警告：{ALLOW_SELF_MERGE}=1 放行作者本人合并 #{number}（作者 {author}）", flush=True)
+
+
+# 最终闸对「合并性计算中」的有界重询参数（与 prereview.mergeability 的三态口径对齐；
+# automerge 是被 prereview 依赖的底层模块，为避免循环导入，此处独立实现且不放宽放行条件）。
+MERGEABILITY_RETRIES = 13
+MERGEABILITY_POLL_SECONDS = 5
+
+
+def merge_gate(pr):
+    """写路径专用的三态合并性判定。仅「clean」允许合并——与旧闸放行口径一致，不放宽。
+
+    - clean  ：mergeable_state 已确认 clean，可合并；
+    - 不可合 ：mergeable 为 False 或确认 dirty（真实冲突，应 rebase 后重跑）；
+    - 计算中 ：GitHub 尚未给出结论（mergeable 为 null / state 为 unknown、pending 或缺失），
+              只能有界重询，不得冒充「已确认可合」；
+    - 未就绪 ：已给出结论但非 clean（如 blocked、behind），本来就不该合并。
+    """
+    state = pr.get("mergeable_state")
+    if state == "clean":
+        return "clean"
+    if pr.get("mergeable") is False or state == "dirty":
+        return "不可合"
+    if pr.get("mergeable") is None or state in (None, "unknown", "pending"):
+        return "计算中"
+    return "未就绪"
+
+
 def merge(number, expected_sha=None):
     endpoint = f"repos/{REPO}/pulls/{number}"
     pr = json.loads(run("gh", "api", endpoint))
@@ -179,6 +242,7 @@ def merge(number, expected_sha=None):
     sha = pr["head"]["sha"]
     if expected_sha and sha != expected_sha:
         return False
+    guard_self_merge(number, pr)
     run("git", "fetch", "--no-tags", "origin", "main", f"refs/pull/{number}/head")
     base = run("git", "merge-base", pr["base"]["sha"], sha)
     diff = run("git", "diff", "--raw", "--no-renames", "-z", base, sha).rstrip("\0").split("\0")
@@ -186,6 +250,8 @@ def merge(number, expected_sha=None):
     for info, path in zip(diff[::2], diff[1::2]):
         require(info.split()[1] == "100644", path)
         changes[path] = info.split()[-1]
+    if not version_files(changes):
+        return False
     require(len(changes) == pr["changed_files"], "PR 文件列表有变化")
     eligible(changes, lambda p: run("git", "show", base + ":" + p),
              lambda p: run("git", "show", sha + ":" + p))
@@ -198,19 +264,77 @@ def merge(number, expected_sha=None):
         time.sleep(10)
     else:
         raise ValueError("等待 check 超时")
-    current = json.loads(run("gh", "api", endpoint))
-    require(current["base"]["ref"] == "main" and not current["draft"] and
-            current["head"]["sha"] == sha and current["mergeable_state"] == "clean", "PR 状态有变或尚不可合并")
+    for attempt in range(MERGEABILITY_RETRIES):
+        current = json.loads(run("gh", "api", endpoint))
+        require(current["base"]["ref"] == "main" and not current["draft"] and
+                current["head"]["sha"] == sha, "PR 状态有变（base/draft/head 已变），放弃合并")
+        gate = merge_gate(current)
+        if gate == "clean":
+            break
+        if gate == "不可合":
+            raise ValueError("PR 存在合并冲突，无法自动合并（请先 rebase 解决冲突后重跑）")
+        if gate == "未就绪":
+            raise ValueError(f"PR 尚不可合并（mergeable_state={current.get('mergeable_state')!r}）")
+        if attempt < MERGEABILITY_RETRIES - 1:
+            time.sleep(MERGEABILITY_POLL_SECONDS)
+    else:
+        raise ValueError("合并性计算中超时：GitHub 持续未给出 mergeable，"
+                         "PR 未合并，可稍后重跑 automerge")
     run("gh", "pr", "merge", str(number), "--repo", REPO, "--merge", "--match-head-commit", sha)
     return True
 
 
-if __name__ == "__main__":
+def pull_requests(sha):
+    """触发提交的 PR：仅保留开启中、目标 main、头部未变的。
+
+    commits/<sha>/pulls 对 Fork 提交返回空，改列开启 PR 再按 head.sha 过滤。
+    """
+    listed = [json.loads(line) for line in run(
+        "gh", "api", "--paginate", "--jq", ".[]",
+        f"repos/{REPO}/pulls?state=open&base=main&per_page=100").splitlines()]
+    return sorted(pr["number"] for pr in listed
+                  if pr["state"] == "open" and pr["base"]["ref"] == "main" and
+                  pr["head"]["sha"] == sha)
+
+
+def batch(sha):
+    """逐份记账：单份被拒不中断整批，处理完全部 PR 后才反映结果。"""
+    numbers = pull_requests(sha)
+    print(f"提交 {sha[:7]} 关联 {len(numbers)} 个 PR：{' '.join(map(str, numbers)) or '无'}")
+    rejected = []
+    for number in numbers:
+        try:
+            print(f"#{number} " + ("已合并" if merge(number, sha) else "跳过"), flush=True)
+        except Exception as exc:  # noqa: BLE001 - CalledProcessError 不是 OSError，逐份记账须兜住全部失败
+            rejected.append(number)
+            print(f"#{number} 拒：{type(exc).__name__}: {exc}", flush=True)
+    return rejected
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser()
-    parser.add_argument("number", type=int)
+    parser.add_argument("number", type=int, nargs="?")
     parser.add_argument("--sha", help="仅处理触发本次校验的提交")
-    args = parser.parse_args()
-    try:
-        print("已合并" if merge(args.number, args.sha) else "跳过草稿、已关闭、提交已变化或非 main 的 PR")
-    except (ValueError, KeyError, OSError) as exc:
-        raise SystemExit(f"未自动合并：{exc}")
+    parser.add_argument("--batch", metavar="SHA", help="处理该提交上的全部 PR，单份被拒不中断整批")
+    args = parser.parse_args(argv)
+    if (args.number is not None) == bool(args.batch):
+        parser.error("number 与 --batch 给且只给一个")
+    if args.batch:
+        try:
+            rejected = batch(args.batch)
+        except Exception as exc:  # noqa: BLE001 - 列不出 PR 时给出单行错误而非回溯
+            raise SystemExit(f"未自动合并：列不出提交 {args.batch[:7]} 关联的 PR，"
+                             f"{type(exc).__name__}: {exc}")
+        if rejected:
+            raise SystemExit(f"未自动合并：{len(rejected)} 份被拒 {' '.join(map(str, rejected))}")
+        print("批量处理完毕")
+    else:
+        try:
+            print("已合并" if merge(args.number, args.sha)
+                  else "跳过草稿、已关闭、提交已变化、无正文版本或非 main 的 PR")
+        except (ValueError, KeyError, OSError) as exc:
+            raise SystemExit(f"未自动合并：{exc}")
+
+
+if __name__ == "__main__":
+    main()

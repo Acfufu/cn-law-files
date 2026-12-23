@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2018-04-28](versions/2018-04-28.md) | 文件名日期 | 宁波市居家养老服务条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0163fc42c47b70ec>) |
+| [2018-04-28](versions/2018-04-28.md) | 公布日期 | 宁波市居家养老服务条例 | — | 机器校验 | [官方原文](<https://zjjcmspublic.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/jcms_files/jcms1/web3501/site/attach/0/01a8a7dac1904aed921024622460d4c6.pdf>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=2c90e5ba6200715a0163fc42c47b70ec>) |

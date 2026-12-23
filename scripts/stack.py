@@ -19,6 +19,14 @@ def base_for(key, part):
     return "main" if part == 1 else f"work/{key}/{part-1:02d}"
 
 
+def template_for(key):
+    if key.startswith("L"):
+        return ".github/PULL_REQUEST_TEMPLATE/official.md"
+    if key.startswith("B"):
+        return ".github/PULL_REQUEST_TEMPLATE/correction.md"
+    raise ValueError(f"template_for 仅支持 B/L 任务号：{key}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("title")
@@ -29,8 +37,10 @@ def main():
     if not match or run("git", "status", "--porcelain"):
         parser.error("请先在 work/Bxxx/01 等分支完成提交并保持工作区干净")
     key, part = match[1], int(match[2])
-    if not args.body.read_text().strip() or run("gh", "repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner") != REPO:
-        parser.error("请核对仓库与 PR 正文")
+    if not args.body.is_file() or not args.body.read_text().strip():
+        parser.error(f"请先准备非空 PR 正文文件（可参考 {template_for(key)}）")
+    if run("gh", "repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner") != REPO:
+        parser.error("请核对当前仓库是否为 " + REPO)
     user, _, _, items = snapshot()
     if items[key].get("认领人") != user:
         parser.error("请先认领")

@@ -10,6 +10,7 @@ import sys
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
+from law import events
 from progress import build
 from reviews import evidence, proofs
 from versions import read_version, registry, require
@@ -95,6 +96,7 @@ def main():
             continue
         docs[str(path)] = document(path, seen_texts)
     count = registry(docs, "--index" in sys.argv)
+    events.check(docs)
     index = ["# 馆藏目录", "", "按书号在社区任务看板选择原件转换任务。附件及重复副本仅供追溯。", ""]
     seen, raws, linked = {}, set(), set()
     inventory = books()

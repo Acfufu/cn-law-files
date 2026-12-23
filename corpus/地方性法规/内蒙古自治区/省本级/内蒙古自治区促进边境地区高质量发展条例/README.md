@@ -4,4 +4,4 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2023-11-30](versions/2023-11-30.md) | 文件名日期 | 内蒙古自治区促进边境地区高质量发展条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cae274c8475a4>) |
+| [2023-11-30](versions/2023-11-30.md) | 通过日期 | 内蒙古自治区促进边境地区高质量发展条例 | — | 机器校验 | [官方原文](<https://sthjt.nmg.gov.cn/sthjdt/ztzl/srgclbcjtl/jsmfzzq/202312/t20231204_2420699.html>) · [数据库线索](<https://flk.npc.gov.cn/detail?id=ff8081818c24df58018cae274c8475a4>) |

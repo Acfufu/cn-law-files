@@ -1,4 +1,7 @@
+import io
 import json
+import os
+import subprocess
 import unittest
 from unittest.mock import patch
 
@@ -17,6 +20,13 @@ class Official(unittest.TestCase):
 # 示例
 第一条 正文
 """
+
+    def setUp(self):
+        # Actions runner 恒定带 `GITHUB_ACTIONS=true`，身份闸在该语境整体跳过；
+        # 不钉住它，本地绿、CI 红（调用序号与放行结果都会错位）。
+        patcher = patch.dict(os.environ, {"GITHUB_ACTIONS": ""})
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def test_progress(self):
         for text in ("待拆目", "全文 1/2", "全文 1/1 · 独立文件 0/1"):
@@ -65,11 +75,13 @@ class Official(unittest.TestCase):
     @patch.object(auto, "run")
     def test_merge_only_checked_commit(self, run, eligible):
         pr = dict(draft=False, state="open", base=dict(ref="main", sha="a"),
-                  head=dict(sha="b"), changed_files=1, mergeable_state="clean")
+                  head=dict(sha="b"), changed_files=1, mergeable_state="clean",
+                  user=dict(login="laazy"))
         for result, head in [("failure", "b"), ("success", "c"), ("success", "b")]:
             checks = dict(check_runs=[dict(app=dict(id=15368), name="check",
                                            status="completed", conclusion=result)])
-            run.side_effect = [json.dumps(pr), "", "a", ":000000 100644 000 bbb A\0file\0",
+            run.side_effect = [json.dumps(pr), json.dumps(dict(login="Acfufu")), "", "a",
+                               f":000000 100644 000 bbb A\0{self.path}\0",
                                json.dumps(checks), json.dumps(dict(pr, head=dict(sha=head))), ""]
             if result == "success" and head == "b":
                 self.assertTrue(auto.merge(1))
@@ -79,21 +91,192 @@ class Official(unittest.TestCase):
                     auto.merge(1)
                 self.assertNotIn("merge", run.call_args.args)
 
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_merge_skips_pr_without_version_files(self, run, eligible):
+        pr = dict(draft=False, state="open", base=dict(ref="main", sha="a"),
+                  head=dict(sha="b"), changed_files=2, mergeable_state="clean",
+                  user=dict(login="laazy"))
+        run.side_effect = [json.dumps(pr), json.dumps(dict(login="Acfufu")), "", "a",
+                           ":000000 100644 000 bbb M\0scripts/check.py\0"
+                           ":000000 100644 000 bbb M\0README.md\0"]
+        self.assertFalse(auto.merge(1))
+        eligible.assert_not_called()
+        self.assertEqual(run.call_count, 5)
+
+    def pr_fixture(self, author="Acfufu"):
+        return dict(draft=False, state="open", base=dict(ref="main", sha="a"),
+                    head=dict(sha="b"), changed_files=1, mergeable_state="clean",
+                    user=dict(login=author))
+
+    def merge_calls(self, actor, author="Acfufu", with_actor=True):
+        """从取 PR 到落合并命令的完整桩数据；with_actor=False 用于 CI 语境。"""
+        pr = self.pr_fixture(author)
+        checks = dict(check_runs=[dict(app=dict(id=15368), name="check",
+                                       status="completed", conclusion="success")])
+        out = [json.dumps(pr)]
+        if with_actor:
+            out.append(json.dumps(dict(login=actor)))
+        out += ["", "a", f":000000 100644 000 bbb A\0{self.path}\0",
+                json.dumps(checks), json.dumps(pr), ""]
+        return out
+
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_author_cannot_merge_own_pr(self, run, eligible):
+        run.side_effect = [json.dumps(self.pr_fixture()), json.dumps(dict(login="Acfufu"))]
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(ValueError, "自开自合"):
+                auto.merge(1)
+        self.assertEqual(run.call_count, 2)  # 身份不符就早退，不付 git fetch 与逐份复核
+        eligible.assert_not_called()
+
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_login_case_insensitive_self_merge_still_refused(self, run, eligible):
+        run.side_effect = [json.dumps(self.pr_fixture("Acfufu")), json.dumps(dict(login="acfufu"))]
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(ValueError, "自开自合"):
+                auto.merge(1)
+
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_other_account_may_merge(self, run, eligible):
+        run.side_effect = self.merge_calls("laazy", author="Acfufu")
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertTrue(auto.merge(1))
+        self.assertIn("merge", run.call_args.args)
+
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_self_merge_escape_is_recorded(self, run, eligible):
+        run.side_effect = self.merge_calls("Acfufu", author="Acfufu")
+        with patch.dict(os.environ, {auto.ALLOW_SELF_MERGE: "1"}), \
+                patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertTrue(auto.merge(1))
+        self.assertIn("放行作者本人合并", out.getvalue())
+
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_actions_context_skips_identity_lookup(self, run, eligible):
+        """CI 凭据是 workflow bot，不是作者本人；取身份失败也不该停摆自动合并。"""
+        run.side_effect = self.merge_calls("github-actions", author="Acfufu", with_actor=False)
+        with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+            self.assertTrue(auto.merge(1))
+        for call in run.call_args_list:
+            self.assertNotIn("user", call.args)
+
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_unresolved_actor_blocks_local_merge(self, run, eligible):
+        run.side_effect = [json.dumps(self.pr_fixture()),
+                           subprocess.CalledProcessError(1, "gh")]
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaises(subprocess.CalledProcessError):
+                auto.merge(1)
+        eligible.assert_not_called()
+
+    @patch.object(auto, "merge", side_effect=[True, ValueError("路径不在白名单"), False])
+    @patch.object(auto, "pull_requests", return_value=[7, 8, 9])
+    def test_batch_records_each_pr_instead_of_aborting(self, pulls, merge):
+        with patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertEqual(auto.batch("0" * 40), [8])
+        log = out.getvalue()
+        self.assertEqual(merge.call_count, 3)
+        for marker in ("#7 已合并", "#8 拒：ValueError: 路径不在白名单", "#9 跳过"):
+            self.assertIn(marker, log)
+
+    @patch.object(auto, "merge",
+                  side_effect=[subprocess.CalledProcessError(1, "gh"), False])
+    @patch.object(auto, "pull_requests", return_value=[7, 8])
+    def test_batch_accounts_a_subprocess_failure(self, pulls, merge):
+        """CalledProcessError 不是 OSError：窄捕获会让整批在此处中断。"""
+        with patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertEqual(auto.batch("0" * 40), [7])
+        self.assertIn("CalledProcessError", out.getvalue())
+        self.assertEqual(merge.call_count, 2)
+
+    @patch.object(auto, "run")
+    def test_pull_requests_filters_stale_and_non_main(self, run):
+        """commits/<sha>/pulls 对 Fork 提交返回空，须从开启 PR 列表按 head.sha 过滤。"""
+        def pr(number, **over):
+            out = dict(number=number, state="open", base=dict(ref="main"), head=dict(sha="b"))
+            out.update(over)
+            return out
+        run.return_value = "\n".join(json.dumps(x) for x in [
+            pr(1), pr(2, state="closed"), pr(3, base=dict(ref="dev")), pr(4, head=dict(sha="a"))])
+        self.assertEqual(auto.pull_requests("b"), [1])
+        self.assertIn("pulls?state=open&base=main", run.call_args[0][-1])
+        self.assertIn("--paginate", run.call_args[0])
+
+    def test_cli_batch_exits_red_only_for_rejections(self):
+        with patch.object(auto, "batch", return_value=[]), patch("sys.stdout", new_callable=io.StringIO):
+            self.assertIsNone(auto.main(["--batch", "0" * 40]))
+        with patch.object(auto, "batch", return_value=[7, 9]), self.assertRaises(SystemExit) as caught:
+            auto.main(["--batch", "0" * 40])
+        self.assertIn("2 份被拒 7 9", str(caught.exception))
+
+    def test_cli_requires_exactly_one_target(self):
+        for argv in ([], ["7", "--batch", "0" * 40]):
+            with patch("sys.stderr", new_callable=io.StringIO):
+                with self.assertRaises(SystemExit) as caught:
+                    auto.main(argv)
+            self.assertEqual(caught.exception.code, 2)
+
+    @patch.object(auto, "merge", side_effect=ValueError("路径不在白名单"))
+    def test_cli_single_pr_reports_rejection(self, merge):
+        with self.assertRaises(SystemExit) as caught:
+            auto.main(["7", "--sha", "b"])
+        self.assertIn("路径不在白名单", str(caught.exception))
+
     def test_official_replacement(self):
         url = "https://flk.npc.gov.cn/detail?id=ab12"
         old = f'---\n名称: "示例"\n版本: "2020-01-01"\n官网链接: "{url}"\n来源: "旧稿"\n获取方式: "文本提取"\n校对状态: "待核验"\n---\n# 示例\n旧内容'
         new = old.replace('来源: "旧稿"', f'原来源: "旧稿"\n来源: "{url}"\n获取日期: "2026-12-14"')
         new = new.replace("文本提取", "官方原文").replace("待核验", "机器校验").replace("旧内容", "2020年1月1日通过\n第一条 正文")
-        with patch.object(auto, "npc_text", return_value="示例 2020年1月1日通过 第一条 正文"):
-            def check(text):
+
+        def source(text):
+            rest = text.split("\n---\n", 1)[1].strip().split("\n", 1)[1]
+            return "示例 " + auto.compact(rest)
+
+        def check(text, fetched=None):
+            with patch.object(auto, "npc_text", return_value=fetched or source(text)):
                 auto.eligible({self.path: "M"}, lambda _: old, lambda _: text)
-            check(new)
-            for x, y in [("正文", "片段"), ("2020年", "2019年"), ("旧稿", "无出处"),
-                         ("ab12", "abcd"), ("通过", "通过2024年1月1日修订")]:
-                with self.assertRaises(ValueError):
-                    check(new.replace(x, y))
+        check(new)
+        for x, y in [("2020年", "2019年"), ("旧稿", "无出处"),
+                     ("ab12", "abcd"), ("通过", "通过2024年1月1日修订")]:
             with self.assertRaises(ValueError):
-                auto.replacement(new, new)
+                check(new.replace(x, y))
+        with self.assertRaises(ValueError):
+            check(new.replace("正文", "片段"), fetched=source(new))
+        with self.assertRaises(ValueError):
+            auto.replacement(new, new)
+
+    def test_replacement_caption_dates(self):
+        url = "https://flk.npc.gov.cn/detail?id=ab12"
+        old = f'---\n名称: "示例"\n版本: "2008-12-27"\n官网链接: "{url}"\n来源: "旧稿"\n获取方式: "文本提取"\n校对状态: "待核验"\n---\n# 示例\n旧内容'
+        new = old.replace('来源: "旧稿"', f'原来源: "旧稿"\n来源: "{url}"\n获取日期: "2026-12-22"')
+        new = new.replace("文本提取", "官方原文").replace("待核验", "机器校验")
+        caption = "1984年3月12日通过 根据2008年12月27日决定第三次修正"
+        multi = new.replace("旧内容", caption + "\n第一条 正文")
+        auto.replacement(old, multi)
+
+        def broken(x, y):
+            return multi.replace(x, y)
+        for x, y in [("2008年12月27日决定第三次修正", "2008年11月27日决定第三次修正"),
+                     (caption, "2020年6月20日通过"),
+                     (caption, "无日期题注")]:
+            with self.assertRaises(ValueError):
+                auto.replacement(old, broken(x, y))
+
+    def test_replacement_caption_decision_rejected(self):
+        url = "https://flk.npc.gov.cn/detail?id=ab12"
+        old = f'---\n名称: "示例"\n版本: "2020-06-20"\n官网链接: "{url}"\n来源: "旧稿"\n获取方式: "文本提取"\n校对状态: "待核验"\n---\n# 示例\n旧内容'
+        new = old.replace('来源: "旧稿"', f'原来源: "旧稿"\n来源: "{url}"\n获取日期: "2026-12-22"')
+        new = new.replace("文本提取", "官方原文").replace("待核验", "机器校验")
+        new = new.replace("旧内容", "2020年6月20日通过 2020年6月28日公布\n第一条 正文")
+        with self.assertRaises(ValueError):
+            auto.replacement(old, new)
 
     def test_docx_preview(self):
         import official
@@ -125,6 +308,32 @@ class Official(unittest.TestCase):
         if corrupt:
             raw[raw.find(b"abc") + 1] ^= 0xFF
         return bytes(raw)
+
+    W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+
+    def test_docx_soft_break_keeps_line_heads(self):
+        """软换行 w:br / w:cr 必须成段：海南产品质量条例 51 个行首条号塌成 6 个就是这么来的。"""
+        body = (f'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                f'<w:p><w:r><w:t>第一条　甲</w:t></w:r><w:r><w:br/><w:t>第二条　乙</w:t></w:r>'
+                f'<w:r><w:cr/><w:t>第三条　丙</w:t></w:r></w:p></w:document>')
+        with patch.object(auto, "download", side_effect=[
+                b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}', self.docx(body)]):
+            self.assertEqual(auto.npc_text("ab12"), "第一条　甲\n\n第二条　乙\n\n第三条　丙")
+
+    def test_docx_soft_break_is_whitespace_only(self):
+        """换行只能是空白级差异：CI 的 verify() 比的是 compact()，改了断段也不能动判定。"""
+        joined = self.docx(f'<w:document {self.W}><w:p><w:r><w:t>第一条　甲</w:t></w:r>'
+                           f'<w:r><w:t>乙</w:t></w:r></w:p></w:document>')
+        broken = self.docx(f'<w:document {self.W}><w:p><w:r><w:t>第一条　甲</w:t></w:r>'
+                           f'<w:r><w:br/><w:t>乙</w:t></w:r></w:p></w:document>')
+        with patch.object(auto, "download", side_effect=[
+                b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}', joined]):
+            a = auto.npc_text("ab12")
+        with patch.object(auto, "download", side_effect=[
+                b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}', broken]):
+            b = auto.npc_text("ab12")
+        self.assertEqual(auto.compact(a), auto.compact(b))
+        self.assertNotEqual(a, b, "断段没生效")
 
     def test_docx_bad_crc(self):
         body = ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
@@ -202,4 +411,108 @@ class Official(unittest.TestCase):
 
     def test_docx_unknown_version(self):
         self.assertUnsupported(self.tampered(extract=99), NotImplementedError)
+
+
+class MergeGate(unittest.TestCase):
+    """最终闸三态：只有确认 clean 才允许 merge；unknown/null 有界重询且报错可区分原因。"""
+
+    path = "corpus/法律/示例/versions/2020-01-01.md"
+
+    def setUp(self):
+        self.pr = dict(draft=False, state="open", base=dict(ref="main", sha="a"),
+                       head=dict(sha="b"), changed_files=1, user=dict(login="contributor"))
+        self.checks = json.dumps(dict(check_runs=[dict(app=dict(id=15368), name="check",
+                                                        status="completed", conclusion="success")]))
+        self.endpoint = f"repos/{board.REPO}/pulls/1"
+
+    def make_run(self, finals):
+        """finals：最终闸各次 `gh api pulls/1` 重询返回的 PR dict（耗尽后重复最后一个）。"""
+        state = dict(pull_calls=0, finals=list(finals))
+
+        def fake_run(*args):
+            if args[:3] == ("gh", "pr", "merge"):
+                state["merged"] = True
+                return ""
+            if args[:3] == ("gh", "api", "user"):
+                # 身份闸：运行者是维护者而非作者，合并性用例走的是放行分支
+                state["actor_calls"] = state.get("actor_calls", 0) + 1
+                return json.dumps(dict(login="maintainer"))
+            if args[:3] == ("gh", "api", self.endpoint):
+                state["pull_calls"] += 1
+                if state["pull_calls"] == 1:
+                    return json.dumps(self.pr)
+                finals = state["finals"]
+                return json.dumps(finals[min(len(finals) - 1, state["pull_calls"] - 2)])
+            if args[:2] == ("gh", "api") and args[2].endswith("check-runs"):
+                return self.checks
+            if args[0] == "git":
+                if args[1] == "fetch":
+                    return ""
+                if args[1] == "merge-base":
+                    return "a"
+                return f":000000 100644 000 bbb A\0{self.path}\0"
+            raise AssertionError(f"未预期调用 {args}")
+        return fake_run, state
+
+    def call_merge(self, finals):
+        fake_run, state = self.make_run(finals)
+        with patch.object(auto, "run", side_effect=fake_run), \
+                patch.object(auto, "eligible"), \
+                patch.dict(os.environ, {"GITHUB_ACTIONS": ""}), \
+                patch.object(auto.time, "sleep") as sleep:
+            try:
+                result = auto.merge(1)
+            except ValueError as exc:
+                return exc, state, sleep
+            return result, state, sleep
+
+    def test_pending_then_clean_merges_after_bounded_retry(self):
+        pending = dict(self.pr, mergeable=None, mergeable_state="unknown")
+        clean = dict(self.pr, mergeable=True, mergeable_state="clean")
+        result, state, sleep = self.call_merge([pending, clean])
+        self.assertIs(result, True)
+        self.assertTrue(state.get("merged"))
+        self.assertEqual(sleep.call_count, 1)
+        self.assertEqual(state["pull_calls"], 3)  # 首查 + 2 次终查
+
+    def test_still_pending_times_out_with_dedicated_message(self):
+        pending = dict(self.pr, mergeable=None, mergeable_state=None)
+        exc, state, sleep = self.call_merge([pending])
+        self.assertIsInstance(exc, ValueError)
+        self.assertIn("合并性计算中超时", str(exc))
+        self.assertNotIn("状态有变", str(exc))
+        self.assertFalse(state.get("merged"))
+        # 有界重询：首查 + MERGEABILITY_RETRIES 次终查；末次判定后不再空等
+        self.assertEqual(state["pull_calls"], auto.MERGEABILITY_RETRIES + 1)
+        self.assertEqual(sleep.call_count, auto.MERGEABILITY_RETRIES - 1)
+
+    def test_conflict_raises_without_retry(self):
+        dirty = dict(self.pr, mergeable=False, mergeable_state="dirty")
+        exc, state, sleep = self.call_merge([dirty])
+        self.assertIsInstance(exc, ValueError)
+        self.assertIn("冲突", str(exc))
+        self.assertFalse(state.get("merged"))
+        self.assertEqual(sleep.call_count, 0)
+
+    def test_head_change_raises_without_retry(self):
+        moved = dict(self.pr, head=dict(sha="c"), mergeable=True, mergeable_state="clean")
+        exc, state, sleep = self.call_merge([moved])
+        self.assertIsInstance(exc, ValueError)
+        self.assertIn("状态有变", str(exc))
+        self.assertFalse(state.get("merged"))
+        self.assertEqual(sleep.call_count, 0)
+
+    def test_computed_but_not_clean_raises_without_retry(self):
+        blocked = dict(self.pr, mergeable=True, mergeable_state="blocked")
+        exc, state, sleep = self.call_merge([blocked])
+        self.assertIsInstance(exc, ValueError)
+        self.assertIn("blocked", str(exc))
+        self.assertFalse(state.get("merged"))
+        self.assertEqual(sleep.call_count, 0)
+
+    def test_clean_merges_immediately_without_sleep(self):
+        clean = dict(self.pr, mergeable=True, mergeable_state="clean")
+        result, state, sleep = self.call_merge([clean])
+        self.assertIs(result, True)
+        self.assertEqual(sleep.call_count, 0)
 
