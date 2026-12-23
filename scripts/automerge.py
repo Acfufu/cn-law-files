@@ -3,6 +3,7 @@ import argparse
 from html.parser import HTMLParser
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -17,6 +18,9 @@ from progress import START, END
 from versions import fields, require, strip_banner
 
 LIMIT = 16 * 1024 * 1024
+# 禁止自开自合：本地运行者若就是 PR 作者，拒绝由其本人合并；确需本人合并要显式放行并留痕。
+# Actions 里执行身份是 workflow 凭据而非作者本人，不比身份，避免官方原文自动合并被误伤停摆。
+ALLOW_SELF_MERGE = "CN_LAW_ALLOW_SELF_MERGE"
 
 
 def run(*args):
@@ -177,6 +181,24 @@ def eligible(changes, before, after):
         verify(text)
 
 
+def actor_login():
+    """当前 gh 凭据的账号名，用于判定运行者是否就是作者本人。"""
+    return json.loads(run("gh", "api", "user"))["login"]
+
+
+def guard_self_merge(number, pr):
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return
+    who = actor_login()
+    author = pr["user"]["login"]
+    if who.lower() != author.lower():
+        return
+    require(os.environ.get(ALLOW_SELF_MERGE) == "1",
+           f"拒绝自开自合：#{number} 的作者 {author} 正在以本人身份运行合并；"
+           f"确需本人合并请显式设 {ALLOW_SELF_MERGE}=1，并请优先交由他人合并")
+    print(f"警告：{ALLOW_SELF_MERGE}=1 放行作者本人合并 #{number}（作者 {author}）", flush=True)
+
+
 def merge(number, expected_sha=None):
     endpoint = f"repos/{REPO}/pulls/{number}"
     pr = json.loads(run("gh", "api", endpoint))
@@ -185,6 +207,7 @@ def merge(number, expected_sha=None):
     sha = pr["head"]["sha"]
     if expected_sha and sha != expected_sha:
         return False
+    guard_self_merge(number, pr)
     run("git", "fetch", "--no-tags", "origin", "main", f"refs/pull/{number}/head")
     base = run("git", "merge-base", pr["base"]["sha"], sha)
     diff = run("git", "diff", "--raw", "--no-renames", "-z", base, sha).rstrip("\0").split("\0")

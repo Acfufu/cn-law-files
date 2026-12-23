@@ -167,7 +167,7 @@ git switch -c work/B001/02
 
 ## 官方原文自动合并
 
-项目无需人工审批或独立复核。面向 main 的非草稿 PR 通过资料校验后，[GitHub Actions](.github/workflows/official-merge.yml) 自动比对来源并按核验的提交合并。直接在 GitHub 上提交也适用。已发布的 PR 在调整 base、更新提交或网络恢复后，可从最新 main 运行 `python3 scripts/automerge.py 123`，将 123 换成 PR 编号。合并后用 board.py update 更新对应卡片。
+项目无需人工审批或独立复核。面向 main 的非草稿 PR 通过资料校验后，[GitHub Actions](.github/workflows/official-merge.yml) 自动比对来源并按核验的提交合并。直接在 GitHub 上提交也适用。已发布的 PR 在调整 base、更新提交或网络恢复后，可从最新 main 运行 `python3 scripts/automerge.py 123`，将 123 换成 PR 编号。**该命令拒绝由 PR 作者本人运行**：运行账号与 PR 作者相同时直接报错退出，请交由他人合并；确需本人合并时显式设 `CN_LAW_ALLOW_SELF_MERGE=1`，日志会留下放行记录。合并后用 board.py update 更新对应卡片。
 
 自动合并支持新增官方原文及配套导航、元数据和书目映射。已有版本替换仅在原有官网线索指向国家法律法规数据库标准详情页、原出处已保留、身份和日期依据等字段不变、题注末日期等于版本日期、纯文本 DOCX 全文比对通过时进入自动合并。复杂排版、附件线索和其他替换由维护者处理。校对状态填“机器校验”，保留来源和获取日期。官网须能通过 HTTPS 读取。国家法律法规数据库的标准详情页按 DOCX 全文比对，其他受支持的网页检查标题和正文是否出现在网页中。网页匹配无法保证全文没有遗漏。草稿、未解决的疑点、来源不匹配、混合代码改动、OCR 和纠错 PR 不自动合并。修改 `registry/` 收集计划、上传 `rawdata/` 原件、仅复用已有版本、仍保留待核验状态的 PR 也不自动合并。维护者在 CI 通过后处理这些 PR。
 

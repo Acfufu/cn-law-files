@@ -6,5 +6,5 @@
 - 按指南「PR 模板与独立审查」选用 `.github/PULL_REQUEST_TEMPLATE/` 下对应子模板（`official.md` / `correction.md` / `tooling.md`，或直接采用 `community.py` 返回的 `推荐模板`），使用 `gh pr create --template <文件名>` 或按模板写好正文文件。
 - 已有 PR 更新原分支并回填卡片。新批次才用 stack.py，它会推送并更新看板。
 - 前序仍开启时，下一层指向前序分支。前序合并后先 fetch，核对差异并将下一层 base 改为 main。若有重复提交，按指南用前序合并前的准确 SHA 划分范围。缺少可靠分界或改写授权时保留远端历史。
-- 符合条件的官网原文由 CI 自动合并。若调整 base 或网络恢复后需要重试，查指南「官方原文自动合并」，获授权后从最新 main 运行 `python3 scripts/automerge.py <PR编号>`。该命令可能直接合并。
+- 符合条件的官网原文由 CI 自动合并。若调整 base 或网络恢复后需要重试，查指南「官方原文自动合并」，获授权后从最新 main 运行 `python3 scripts/automerge.py <PR编号>`。该命令可能直接合并，且拒绝由 PR 作者本人运行（运行账号与作者相同即报错，需他人合并；确需本人合并显式设 `CN_LAW_ALLOW_SELF_MERGE=1` 并留痕）。
 - 全部目标合入 main 后再标为已完成。仍缺版本且无法取得时记录阻塞原因。L 任务同步前确认版本清单链接指向已推送且含该清单的提交。

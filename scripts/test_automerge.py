@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import subprocess
 import unittest
 from unittest.mock import patch
@@ -67,11 +68,12 @@ class Official(unittest.TestCase):
     @patch.object(auto, "run")
     def test_merge_only_checked_commit(self, run, eligible):
         pr = dict(draft=False, state="open", base=dict(ref="main", sha="a"),
-                  head=dict(sha="b"), changed_files=1, mergeable_state="clean")
+                  head=dict(sha="b"), changed_files=1, mergeable_state="clean",
+                  user=dict(login="laazy"))
         for result, head in [("failure", "b"), ("success", "c"), ("success", "b")]:
             checks = dict(check_runs=[dict(app=dict(id=15368), name="check",
                                            status="completed", conclusion=result)])
-            run.side_effect = [json.dumps(pr), "", "a",
+            run.side_effect = [json.dumps(pr), json.dumps(dict(login="Acfufu")), "", "a",
                                f":000000 100644 000 bbb A\0{self.path}\0",
                                json.dumps(checks), json.dumps(dict(pr, head=dict(sha=head))), ""]
             if result == "success" and head == "b":
@@ -86,13 +88,86 @@ class Official(unittest.TestCase):
     @patch.object(auto, "run")
     def test_merge_skips_pr_without_version_files(self, run, eligible):
         pr = dict(draft=False, state="open", base=dict(ref="main", sha="a"),
-                  head=dict(sha="b"), changed_files=2, mergeable_state="clean")
-        run.side_effect = [json.dumps(pr), "", "a",
+                  head=dict(sha="b"), changed_files=2, mergeable_state="clean",
+                  user=dict(login="laazy"))
+        run.side_effect = [json.dumps(pr), json.dumps(dict(login="Acfufu")), "", "a",
                            ":000000 100644 000 bbb M\0scripts/check.py\0"
                            ":000000 100644 000 bbb M\0README.md\0"]
         self.assertFalse(auto.merge(1))
         eligible.assert_not_called()
-        self.assertEqual(run.call_count, 4)
+        self.assertEqual(run.call_count, 5)
+
+    def pr_fixture(self, author="Acfufu"):
+        return dict(draft=False, state="open", base=dict(ref="main", sha="a"),
+                    head=dict(sha="b"), changed_files=1, mergeable_state="clean",
+                    user=dict(login=author))
+
+    def merge_calls(self, actor, author="Acfufu", with_actor=True):
+        """从取 PR 到落合并命令的完整桩数据；with_actor=False 用于 CI 语境。"""
+        pr = self.pr_fixture(author)
+        checks = dict(check_runs=[dict(app=dict(id=15368), name="check",
+                                       status="completed", conclusion="success")])
+        out = [json.dumps(pr)]
+        if with_actor:
+            out.append(json.dumps(dict(login=actor)))
+        out += ["", "a", f":000000 100644 000 bbb A\0{self.path}\0",
+                json.dumps(checks), json.dumps(pr), ""]
+        return out
+
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_author_cannot_merge_own_pr(self, run, eligible):
+        run.side_effect = [json.dumps(self.pr_fixture()), json.dumps(dict(login="Acfufu"))]
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(ValueError, "自开自合"):
+                auto.merge(1)
+        self.assertEqual(run.call_count, 2)  # 身份不符就早退，不付 git fetch 与逐份复核
+        eligible.assert_not_called()
+
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_login_case_insensitive_self_merge_still_refused(self, run, eligible):
+        run.side_effect = [json.dumps(self.pr_fixture("Acfufu")), json.dumps(dict(login="acfufu"))]
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaisesRegex(ValueError, "自开自合"):
+                auto.merge(1)
+
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_other_account_may_merge(self, run, eligible):
+        run.side_effect = self.merge_calls("laazy", author="Acfufu")
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertTrue(auto.merge(1))
+        self.assertIn("merge", run.call_args.args)
+
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_self_merge_escape_is_recorded(self, run, eligible):
+        run.side_effect = self.merge_calls("Acfufu", author="Acfufu")
+        with patch.dict(os.environ, {auto.ALLOW_SELF_MERGE: "1"}), \
+                patch("sys.stdout", new_callable=io.StringIO) as out:
+            self.assertTrue(auto.merge(1))
+        self.assertIn("放行作者本人合并", out.getvalue())
+
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_actions_context_skips_identity_lookup(self, run, eligible):
+        """CI 凭据是 workflow bot，不是作者本人；取身份失败也不该停摆自动合并。"""
+        run.side_effect = self.merge_calls("github-actions", author="Acfufu", with_actor=False)
+        with patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}):
+            self.assertTrue(auto.merge(1))
+        for call in run.call_args_list:
+            self.assertNotIn("user", call.args)
+
+    @patch.object(auto, "eligible")
+    @patch.object(auto, "run")
+    def test_unresolved_actor_blocks_local_merge(self, run, eligible):
+        run.side_effect = [json.dumps(self.pr_fixture()),
+                           subprocess.CalledProcessError(1, "gh")]
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaises(subprocess.CalledProcessError):
+                auto.merge(1)
+        eligible.assert_not_called()
 
     @patch.object(auto, "merge", side_effect=[True, ValueError("路径不在白名单"), False])
     @patch.object(auto, "pull_requests", return_value=[7, 8, 9])
