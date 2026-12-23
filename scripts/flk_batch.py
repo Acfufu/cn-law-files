@@ -158,7 +158,9 @@ def rewrite(header_text, updates):
             out.append(line)
     out.extend(f'{key}: {json.dumps(value, ensure_ascii=False)}'
                for key, value in updates.items() if key not in applied)
-    return "\n".join(out) + "\n"
+    # 不带结尾换行：调用方以 `字段文本 + "\n---\n"` 收尾，多一个换行会在闭合分隔符前留空行，
+    # `law/body.py` 的严格解析随即报「元数据键无效」，条目进不了条号索引。
+    return "\n".join(out)
 
 
 HEAD_NUM = re.compile(r"(?m)^第[一二三四五六七八九十百千万零〇]+[\s　]*条")

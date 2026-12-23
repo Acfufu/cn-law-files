@@ -108,6 +108,18 @@ class Rewrite(unittest.TestCase):
         self.assertIn('获取方式: "官方原文"', text)
         self.assertTrue(text.rstrip().endswith('新字段: "值"'))
 
+    def test_draft_header_parses_strictly(self):
+        """`law/body.py` 要求闭合 `---` 前无空行，否则条目进不了条号索引。"""
+        from law.body import Document
+        old = file_text("2020-01-01")
+        new, _ = flk_batch.draft(old, flk_batch.fields(old.split("\n---\n", 1)[0][4:]),
+                                 "ab" * 16, "2026-12-16", 3,
+                                 lambda _id: "\n\n".join([NAME, CAPTION, ARTICLE]))
+        self.assertFalse(new.partition("\n---\n")[0].endswith("\n"))
+        Document.parse(new.encode("utf-8"))
+        promoted = flk_batch.apply_basis(new, "公布日期", "2020-01-01")
+        self.assertFalse(promoted.partition("\n---\n")[0].endswith("\n"))
+
     def test_rejects_non_chinese_key(self):
         with self.assertRaises(ValueError):
             flk_batch.fields("bad-key: 1\n")
