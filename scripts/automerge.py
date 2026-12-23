@@ -86,8 +86,18 @@ def npc_text(identifier):
     complex_tags = {"tbl", "drawing", "object", "pict", "footnoteReference", "endnoteReference",
                     "altChunk", "numPr", "del", "ins", "sym", "fldSimple", "instrText", "oMath"}
     require(not any(el.tag.split("}")[-1] in complex_tags for el in xml.iter()), "复杂排版需另行处理")
-    paragraphs = ["".join(t.text or "" for t in p.iter(ns + "t")) for p in xml.iter(ns + "p")]
-    text = "\n\n".join(p.strip() for p in paragraphs if p.strip())
+    paragraphs = []
+    for p in xml.iter(ns + "p"):
+        buf = []
+        for el in p.iter():
+            tag = el.tag.split("}")[-1]
+            if tag == "t":
+                buf.append(el.text or "")
+            elif tag in ("br", "cr"):
+                buf.append("\n")
+        paragraphs.append("".join(buf))
+    lines = [chunk.strip() for para in paragraphs for chunk in para.split("\n") if chunk.strip()]
+    text = "\n\n".join(lines)
     require(text and "附件" not in text, "空文档或含附件线索")
     return text
 
