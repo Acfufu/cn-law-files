@@ -147,6 +147,7 @@ def summarize_queue(pulls, details=None, *, now=None, stale_days=DEFAULT_STALE_D
 
     stacks = build_stacks(ordered)
     conflicting = []
+    pending_mergeability = []
     stale_drafts = []
     missing_labels = []
     high_impact = []
@@ -176,8 +177,15 @@ def summarize_queue(pulls, details=None, *, now=None, stale_days=DEFAULT_STALE_D
             "labels": labels,
         }
 
-        if full_pr.get("mergeable") is False or full_pr.get("mergeable_state") == "dirty":
-            conflicting.append(brief)
+        # 三态口径（复用 prereview.mergeability）：False/dirty 为「不可合」；
+        # mergeable=null（GitHub 计算中）单列，不得默认视为「可合」。
+        # 列表 API 无 mergeable 字段（--fast / 详情失败回退）时字段缺失，不判定、不误报。
+        if "mergeable" in full_pr or "mergeable_state" in full_pr:
+            mstate = prereview.mergeability(full_pr)
+            if mstate == "不可合":
+                conflicting.append(brief)
+            elif mstate == "计算中":
+                pending_mergeability.append(brief)
         if brief["draft"] and age_days >= stale_days:
             stale_drafts.append(brief)
         if not labels:
@@ -216,6 +224,7 @@ def summarize_queue(pulls, details=None, *, now=None, stale_days=DEFAULT_STALE_D
         "detail_errors": dict(sorted(errors.items())),
         "stacks": stacks,
         "conflicting": conflicting,
+        "mergeability_pending": pending_mergeability,
         "stale_drafts": stale_drafts,
         "missing_labels": missing_labels,
         "high_impact": high_impact,
@@ -285,12 +294,15 @@ def render_markdown(digest):
     state = digest["details_state"]
     hi_complete = digest.get("high_impact_complete", state in ("full", "empty"))
     hi_mark = "" if hi_complete else "（未完整检查）"
+    pending_list = digest.get("mergeability_pending", [])
+    pending_note = f" · 合并性计算中 **{len(pending_list)}**" if pending_list else ""
     lines = [
         "## 开放 PR 队列巡检摘要（只读）",
         "",
         (f"快照时间：`{digest['generated_at']}` · 开放 PR 共 **{digest['total_open']}** 个"
          f"（Ready **{digest['ready_open']}** / Draft **{digest['draft_open']}**）"
-         f" · 冲突 **{len(digest['conflicting'])}** · 滞留 Draft（≥{digest['stale_days']}天）**{len(digest['stale_drafts'])}**"
+         f" · 冲突 **{len(digest['conflicting'])}**{pending_note}"
+         f" · 滞留 Draft（≥{digest['stale_days']}天）**{len(digest['stale_drafts'])}**"
          f" · 零标签 **{len(digest['missing_labels'])}** · 高影响基建 **{len(digest['high_impact'])}**{hi_mark}"),
         "",
         "### 1. 堆叠 PR 拓扑",
@@ -310,6 +322,12 @@ def render_markdown(digest):
         lines.append("- 合并冲突：0")
     else:
         lines.append(f"- 合并冲突：未完整检查（{_incomplete_note(digest)}）")
+
+    if pending_list:
+        lines.append(f"**合并性计算中（{len(pending_list)}）**"
+                     "（`mergeable` 为空，GitHub 可能仍在计算，勿视为已确认可合）")
+        lines.extend(_fmt_pr_list(
+            pending_list, extra=lambda x: f"base `{prereview.sanitize_inline(x['base'])}`"))
 
     if digest["high_impact"]:
         head = f"**高影响基建（{len(digest['high_impact'])}"

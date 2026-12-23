@@ -303,5 +303,43 @@ class SummarizeAndRender(unittest.TestCase):
         self.assertEqual(lines[-1], "- … 其余 2 个未展开")
 
 
+class MergeabilityTriState(unittest.TestCase):
+    """mergeable=null（GitHub 计算中）不得混入「不可合」，也不得被默认视为「可合」。"""
+
+    def test_pending_mergeability_split_from_conflicting(self):
+        p_pending = make_pr(7, title="补全官方原文", labels=("官方原文",),
+                            mergeable=None, mergeable_state="unknown")
+        p_ok = make_pr(8, title="补全官方原文2", labels=("官方原文",))
+        details = {7: (p_pending, {"corpus/法律/示例7/versions/2020-01-01.md": "A"}),
+                   8: (p_ok, {"corpus/法律/示例8/versions/2020-01-01.md": "A"})}
+        digest = qd.summarize_queue([p_pending, p_ok], details, now=NOW)
+        self.assertEqual(digest["conflicting"], [])
+        self.assertEqual([x["number"] for x in digest["mergeability_pending"]], [7])
+        # 漏斗是纯结构口径（diagnose_automerge 不看 mergeable），保持既有行为
+        self.assertEqual([x["number"] for x in
+                          digest["automerge_funnel"]["path_eligible"]], [7, 8])
+        md = qd.render_markdown(digest)
+        self.assertIn("- 合并冲突：0", md)
+        self.assertIn("**合并性计算中（1）**", md)
+        self.assertIn("合并性计算中 **1**", md)  # 头部一行速览
+
+    def test_null_mergeable_with_dirty_state_still_conflict(self):
+        p = make_pr(9, mergeable=None, mergeable_state="dirty")
+        digest = qd.summarize_queue([p], {9: (p, {})}, now=NOW)
+        self.assertEqual([x["number"] for x in digest["conflicting"]], [9])
+        self.assertEqual(digest["mergeability_pending"], [])
+
+    def test_missing_mergeable_keys_not_reported_as_pending(self):
+        # 列表 API 不含 mergeable 字段：无详情（--fast / 详情失败）时不得把每个 PR 误标「计算中」
+        listed = make_pr(10, mergeable=None, mergeable_state="unknown")
+        listed.pop("mergeable")
+        listed.pop("mergeable_state")
+        digest = qd.summarize_queue([listed], {}, now=NOW, fast=True)
+        self.assertEqual(digest["conflicting"], [])
+        self.assertEqual(digest["mergeability_pending"], [])
+        md = qd.render_markdown(digest)
+        self.assertNotIn("合并性计算中", md)
+
+
 if __name__ == "__main__":
     unittest.main()
