@@ -227,6 +227,32 @@ class Official(unittest.TestCase):
             raw[raw.find(b"abc") + 1] ^= 0xFF
         return bytes(raw)
 
+    W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+
+    def test_docx_soft_break_keeps_line_heads(self):
+        """软换行 w:br / w:cr 必须成段：海南产品质量条例 51 个行首条号塌成 6 个就是这么来的。"""
+        body = (f'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                f'<w:p><w:r><w:t>第一条　甲</w:t></w:r><w:r><w:br/><w:t>第二条　乙</w:t></w:r>'
+                f'<w:r><w:cr/><w:t>第三条　丙</w:t></w:r></w:p></w:document>')
+        with patch.object(auto, "download", side_effect=[
+                b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}', self.docx(body)]):
+            self.assertEqual(auto.npc_text("ab12"), "第一条　甲\n\n第二条　乙\n\n第三条　丙")
+
+    def test_docx_soft_break_is_whitespace_only(self):
+        """换行只能是空白级差异：CI 的 verify() 比的是 compact()，改了断段也不能动判定。"""
+        joined = self.docx(f'<w:document {self.W}><w:p><w:r><w:t>第一条　甲</w:t></w:r>'
+                           f'<w:r><w:t>乙</w:t></w:r></w:p></w:document>')
+        broken = self.docx(f'<w:document {self.W}><w:p><w:r><w:t>第一条　甲</w:t></w:r>'
+                           f'<w:r><w:br/><w:t>乙</w:t></w:r></w:p></w:document>')
+        with patch.object(auto, "download", side_effect=[
+                b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}', joined]):
+            a = auto.npc_text("ab12")
+        with patch.object(auto, "download", side_effect=[
+                b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}', broken]):
+            b = auto.npc_text("ab12")
+        self.assertEqual(auto.compact(a), auto.compact(b))
+        self.assertNotEqual(a, b, "断段没生效")
+
     def test_docx_bad_crc(self):
         body = ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
                 '<w:p><w:t>abc</w:t></w:p></w:document>')
