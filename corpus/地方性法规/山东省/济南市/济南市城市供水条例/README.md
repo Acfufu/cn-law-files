@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-07-24](versions/2026-07-24.md) | 文件名日期 | 济南市城市供水条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a022a3a1f34ee3>) |
 | [2018-07-27](versions/2018-07-27.md) | 文件名日期 | 济南市城市供水条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0dba988147f>) |
-| [2012-01-13](versions/2012-01-13.md) | 批准日期 | 济南市城市供水条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eed9252ea7>) |
+| [2012-01-13](versions/2012-01-13.md) | 批准日期 | 济南市城市供水条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eed9252ea7>) |
