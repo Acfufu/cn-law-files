@@ -21,6 +21,13 @@ class Official(unittest.TestCase):
 第一条 正文
 """
 
+    def setUp(self):
+        # Actions runner 恒定带 `GITHUB_ACTIONS=true`，身份闸在该语境整体跳过；
+        # 不钉住它，本地绿、CI 红（调用序号与放行结果都会错位）。
+        patcher = patch.dict(os.environ, {"GITHUB_ACTIONS": ""})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_progress(self):
         for text in ("待拆目", "全文 1/2", "全文 1/1 · 独立文件 0/1"):
             self.assertFalse(board.complete(text))
