@@ -386,3 +386,107 @@ class Official(unittest.TestCase):
     def test_docx_unknown_version(self):
         self.assertUnsupported(self.tampered(extract=99), NotImplementedError)
 
+
+class MergeGate(unittest.TestCase):
+    """最终闸三态：只有确认 clean 才允许 merge；unknown/null 有界重询且报错可区分原因。"""
+
+    path = "corpus/法律/示例/versions/2020-01-01.md"
+
+    def setUp(self):
+        self.pr = dict(draft=False, state="open", base=dict(ref="main", sha="a"),
+                       head=dict(sha="b"), changed_files=1, user=dict(login="contributor"))
+        self.checks = json.dumps(dict(check_runs=[dict(app=dict(id=15368), name="check",
+                                                        status="completed", conclusion="success")]))
+        self.endpoint = f"repos/{board.REPO}/pulls/1"
+
+    def make_run(self, finals):
+        """finals：最终闸各次 `gh api pulls/1` 重询返回的 PR dict（耗尽后重复最后一个）。"""
+        state = dict(pull_calls=0, finals=list(finals))
+
+        def fake_run(*args):
+            if args[:3] == ("gh", "pr", "merge"):
+                state["merged"] = True
+                return ""
+            if args[:3] == ("gh", "api", "user"):
+                # 身份闸：运行者是维护者而非作者，合并性用例走的是放行分支
+                state["actor_calls"] = state.get("actor_calls", 0) + 1
+                return json.dumps(dict(login="maintainer"))
+            if args[:3] == ("gh", "api", self.endpoint):
+                state["pull_calls"] += 1
+                if state["pull_calls"] == 1:
+                    return json.dumps(self.pr)
+                finals = state["finals"]
+                return json.dumps(finals[min(len(finals) - 1, state["pull_calls"] - 2)])
+            if args[:2] == ("gh", "api") and args[2].endswith("check-runs"):
+                return self.checks
+            if args[0] == "git":
+                if args[1] == "fetch":
+                    return ""
+                if args[1] == "merge-base":
+                    return "a"
+                return f":000000 100644 000 bbb A\0{self.path}\0"
+            raise AssertionError(f"未预期调用 {args}")
+        return fake_run, state
+
+    def call_merge(self, finals):
+        fake_run, state = self.make_run(finals)
+        with patch.object(auto, "run", side_effect=fake_run), \
+                patch.object(auto, "eligible"), \
+                patch.dict(os.environ, {"GITHUB_ACTIONS": ""}), \
+                patch.object(auto.time, "sleep") as sleep:
+            try:
+                result = auto.merge(1)
+            except ValueError as exc:
+                return exc, state, sleep
+            return result, state, sleep
+
+    def test_pending_then_clean_merges_after_bounded_retry(self):
+        pending = dict(self.pr, mergeable=None, mergeable_state="unknown")
+        clean = dict(self.pr, mergeable=True, mergeable_state="clean")
+        result, state, sleep = self.call_merge([pending, clean])
+        self.assertIs(result, True)
+        self.assertTrue(state.get("merged"))
+        self.assertEqual(sleep.call_count, 1)
+        self.assertEqual(state["pull_calls"], 3)  # 首查 + 2 次终查
+
+    def test_still_pending_times_out_with_dedicated_message(self):
+        pending = dict(self.pr, mergeable=None, mergeable_state=None)
+        exc, state, sleep = self.call_merge([pending])
+        self.assertIsInstance(exc, ValueError)
+        self.assertIn("合并性计算中超时", str(exc))
+        self.assertNotIn("状态有变", str(exc))
+        self.assertFalse(state.get("merged"))
+        # 有界重询：首查 + MERGEABILITY_RETRIES 次终查；末次判定后不再空等
+        self.assertEqual(state["pull_calls"], auto.MERGEABILITY_RETRIES + 1)
+        self.assertEqual(sleep.call_count, auto.MERGEABILITY_RETRIES - 1)
+
+    def test_conflict_raises_without_retry(self):
+        dirty = dict(self.pr, mergeable=False, mergeable_state="dirty")
+        exc, state, sleep = self.call_merge([dirty])
+        self.assertIsInstance(exc, ValueError)
+        self.assertIn("冲突", str(exc))
+        self.assertFalse(state.get("merged"))
+        self.assertEqual(sleep.call_count, 0)
+
+    def test_head_change_raises_without_retry(self):
+        moved = dict(self.pr, head=dict(sha="c"), mergeable=True, mergeable_state="clean")
+        exc, state, sleep = self.call_merge([moved])
+        self.assertIsInstance(exc, ValueError)
+        self.assertIn("状态有变", str(exc))
+        self.assertFalse(state.get("merged"))
+        self.assertEqual(sleep.call_count, 0)
+
+    def test_computed_but_not_clean_raises_without_retry(self):
+        blocked = dict(self.pr, mergeable=True, mergeable_state="blocked")
+        exc, state, sleep = self.call_merge([blocked])
+        self.assertIsInstance(exc, ValueError)
+        self.assertIn("blocked", str(exc))
+        self.assertFalse(state.get("merged"))
+        self.assertEqual(sleep.call_count, 0)
+
+    def test_clean_merges_immediately_without_sleep(self):
+        clean = dict(self.pr, mergeable=True, mergeable_state="clean")
+        result, state, sleep = self.call_merge([clean])
+        self.assertIs(result, True)
+        self.assertEqual(sleep.call_count, 0)
+

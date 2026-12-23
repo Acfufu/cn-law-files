@@ -199,6 +199,31 @@ def guard_self_merge(number, pr):
     print(f"警告：{ALLOW_SELF_MERGE}=1 放行作者本人合并 #{number}（作者 {author}）", flush=True)
 
 
+# 最终闸对「合并性计算中」的有界重询参数（与 prereview.mergeability 的三态口径对齐；
+# automerge 是被 prereview 依赖的底层模块，为避免循环导入，此处独立实现且不放宽放行条件）。
+MERGEABILITY_RETRIES = 13
+MERGEABILITY_POLL_SECONDS = 5
+
+
+def merge_gate(pr):
+    """写路径专用的三态合并性判定。仅「clean」允许合并——与旧闸放行口径一致，不放宽。
+
+    - clean  ：mergeable_state 已确认 clean，可合并；
+    - 不可合 ：mergeable 为 False 或确认 dirty（真实冲突，应 rebase 后重跑）；
+    - 计算中 ：GitHub 尚未给出结论（mergeable 为 null / state 为 unknown、pending 或缺失），
+              只能有界重询，不得冒充「已确认可合」；
+    - 未就绪 ：已给出结论但非 clean（如 blocked、behind），本来就不该合并。
+    """
+    state = pr.get("mergeable_state")
+    if state == "clean":
+        return "clean"
+    if pr.get("mergeable") is False or state == "dirty":
+        return "不可合"
+    if pr.get("mergeable") is None or state in (None, "unknown", "pending"):
+        return "计算中"
+    return "未就绪"
+
+
 def merge(number, expected_sha=None):
     endpoint = f"repos/{REPO}/pulls/{number}"
     pr = json.loads(run("gh", "api", endpoint))
@@ -229,9 +254,22 @@ def merge(number, expected_sha=None):
         time.sleep(10)
     else:
         raise ValueError("等待 check 超时")
-    current = json.loads(run("gh", "api", endpoint))
-    require(current["base"]["ref"] == "main" and not current["draft"] and
-            current["head"]["sha"] == sha and current["mergeable_state"] == "clean", "PR 状态有变或尚不可合并")
+    for attempt in range(MERGEABILITY_RETRIES):
+        current = json.loads(run("gh", "api", endpoint))
+        require(current["base"]["ref"] == "main" and not current["draft"] and
+                current["head"]["sha"] == sha, "PR 状态有变（base/draft/head 已变），放弃合并")
+        gate = merge_gate(current)
+        if gate == "clean":
+            break
+        if gate == "不可合":
+            raise ValueError("PR 存在合并冲突，无法自动合并（请先 rebase 解决冲突后重跑）")
+        if gate == "未就绪":
+            raise ValueError(f"PR 尚不可合并（mergeable_state={current.get('mergeable_state')!r}）")
+        if attempt < MERGEABILITY_RETRIES - 1:
+            time.sleep(MERGEABILITY_POLL_SECONDS)
+    else:
+        raise ValueError("合并性计算中超时：GitHub 持续未给出 mergeable，"
+                         "PR 未合并，可稍后重跑 automerge")
     run("gh", "pr", "merge", str(number), "--repo", REPO, "--merge", "--match-head-commit", sha)
     return True
 

@@ -261,6 +261,24 @@ def diagnose_automerge(pr, file_statuses, before_blob=None, after_blob=None):
     }
 
 
+def mergeability(pr):
+    """三态合并性：False/dirty 为「不可合」；mergeable 为 null 且未确认 dirty
+    为「计算中」（GitHub 可能仍在算，宽容不阻断，但不得冒充已确认可合）。"""
+    if pr.get("mergeable") is False or pr.get("mergeable_state") == "dirty":
+        return "不可合"
+    if pr.get("mergeable") is None:
+        return "计算中"
+    return "可合"
+
+
+def summarize_pending(results):
+    pending = sum(1 for r in results if r.get("可合性") == "计算中")
+    if not pending:
+        return None
+    return (f"告警: 合并性计算中 {pending} 个"
+            "（`mergeable` 为空，GitHub 可能仍在计算；本轮未阻断，勿视为已确认可合）")
+
+
 def check_hygiene(pr, files, tracks, high_impact, child_prs):
     """Advisory PR form, conflict, and stacked-branch hints. Never blocks merge."""
     notes = []
@@ -278,6 +296,9 @@ def check_hygiene(pr, files, tracks, high_impact, child_prs):
 
     if pr.get("mergeable") is False or pr.get("mergeable_state") == "dirty":
         notes.append("当前与目标分支存在合并冲突（`dirty`），建议同步目标分支并解决冲突")
+    elif pr.get("mergeable") is None:
+        notes.append("合并性计算中（`mergeable` 为空，GitHub 可能尚未算完），"
+                     "本轮按宽容放行并单独计数，勿视为已确认可合")
 
     base_ref = (pr.get("base") or {}).get("ref", "")
     if base_ref and base_ref != "main":
@@ -315,6 +336,7 @@ def build_meta(pr, child_prs):
         "base": base_digest,
         "draft": bool(pr.get("draft")),
         "mergeable": pr.get("mergeable"),
+        "可合性": mergeability(pr),
         "children": child_prs,
         "body": body_digest,
     }
@@ -475,6 +497,7 @@ def inspect_pr(number, all_open, *, dry_run=False, allow_comment=True, skip_unch
         print(f"#{number} 提交与状态未变，跳过重复预检")
         return {
             "number": number,
+            "可合性": mergeability(pr),
             "tracks": [],
             "high_impact": False,
             "automerge": None,
@@ -508,6 +531,7 @@ def inspect_pr(number, all_open, *, dry_run=False, allow_comment=True, skip_unch
 
     return {
         "number": number,
+        "可合性": mergeability(pr),
         "tracks": tracks,
         "high_impact": high_impact,
         "automerge": automerge_diag,
@@ -520,12 +544,12 @@ def format_step_summary(results):
     lines = [
         "## PR 离线预审摘要",
         "",
-        "| PR | 命中轨道 | 高影响基建 | 自动合并离线预检 | 协作/表单提示 | 评论动作 |",
-        "| --- | --- | --- | --- | --- | --- |",
+        "| PR | 合并性 | 命中轨道 | 高影响基建 | 自动合并离线预检 | 协作/表单提示 | 评论动作 |",
+        "| --- | --- | --- | --- | --- | --- | --- |",
     ]
     for item in results:
         if item.get("error"):
-            lines.append(f"| #{item['number']} | — | — | 异常：{sanitize_inline(item['error'])} | — | error |")
+            lines.append(f"| #{item['number']} | — | — | — | 异常：{sanitize_inline(item['error'])} | — | error |")
             continue
         tracks = "、".join(item["tracks"]) or "—"
         hi = "是" if item["high_impact"] else "—"
@@ -539,7 +563,10 @@ def format_step_summary(results):
         else:
             am_text = "未读正文"
         hygiene = f"{len(item['hygiene'])} 项" if item["hygiene"] else "—"
-        lines.append(f"| #{item['number']} | {tracks} | {hi} | {am_text} | {hygiene} | `{item['comment_action']}` |")
+        lines.append(f"| #{item['number']} | {item.get('可合性') or '—'} | {tracks} | {hi} | {am_text} | {hygiene} | `{item['comment_action']}` |")
+    pending_line = summarize_pending(results)
+    if pending_line:
+        lines.extend(["", f"> {pending_line}"])
     return "\n".join(lines) + "\n"
 
 
@@ -583,6 +610,9 @@ def main():
     if args.summary_file and results:
         with args.summary_file.open("a", encoding="utf-8") as stream:
             stream.write(format_step_summary(results))
+    pending_line = summarize_pending(results)
+    if pending_line:
+        print(pending_line)
 
 
 if __name__ == "__main__":

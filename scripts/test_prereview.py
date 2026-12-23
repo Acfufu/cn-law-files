@@ -322,5 +322,91 @@ class CommentLifecycle(unittest.TestCase):
             self.assertIn("dry-run:create", text)
 
 
+class MergeabilityTriState(unittest.TestCase):
+    """债务⑤：mergeable=null（GitHub 计算中）须显式化为「计算中」，宽容不阻断、留痕告警。"""
+
+    path = "corpus/法律/示例法/versions/2020-01-01.md"
+    files = {path: "added",
+             "corpus/法律/示例法/README.md": "added",
+             "corpus/法律/示例法/metadata.yaml": "added",
+             "corpus/INDEX.md": "modified",
+             "DASHBOARD.md": "modified",
+             "history/馆藏版本.tsv": "modified",
+             "dist/article_index.jsonl": "modified"}
+
+    def test_true_clean_is_confirmed_mergeable(self):
+        pr = make_pr()
+        self.assertEqual(pre.mergeability(pr), "可合")
+        notes = pre.check_hygiene(pr, ["corpus/a.md"], [], False, [])
+        self.assertFalse(any("计算中" in n or "合并冲突" in n for n in notes))
+
+    def test_false_or_dirty_blocks_and_reports_conflict(self):
+        self.assertEqual(pre.mergeability(make_pr(mergeable=False, mergeable_state="dirty")), "不可合")
+        self.assertEqual(pre.mergeability(make_pr(mergeable=True, mergeable_state="dirty")), "不可合")
+        joined = "\n".join(pre.check_hygiene(
+            make_pr(mergeable=False, mergeable_state="dirty"), [], [], False, []))
+        self.assertIn("合并冲突", joined)
+        self.assertNotIn("计算中", joined)
+
+    def test_null_marks_pending_with_warn_and_count(self):
+        for state in ("unknown", "blocked", "clean"):
+            with self.subTest(state=state):
+                pr = make_pr(mergeable=None, mergeable_state=state)
+                self.assertEqual(pre.mergeability(pr), "计算中")
+                notes = pre.check_hygiene(pr, ["corpus/a.md"], [], False, [])
+                joined = "\n".join(notes)
+                self.assertIn("计算中", joined)
+                self.assertNotIn("合并冲突", joined)
+                meta = pre.build_meta(pr, [])
+                self.assertIsNone(meta["mergeable"])
+                self.assertEqual(meta["可合性"], "计算中")
+        results = [{"number": 1, "可合性": "计算中"}, {"number": 2, "可合性": "可合"}]
+        warn = pre.summarize_pending(results)
+        self.assertIsNotNone(warn)
+        self.assertIn("告警", warn)
+        self.assertIn("计算中 1 个", warn)
+        summary = pre.format_step_summary([
+            {**results[0], "tracks": [], "high_impact": False, "automerge": None,
+             "hygiene": [], "comment_action": "silent"},
+            {**results[1], "tracks": [], "high_impact": False, "automerge": None,
+             "hygiene": [], "comment_action": "silent"},
+        ])
+        self.assertIn("| #1 | 计算中 |", summary)
+        self.assertIn("告警: 合并性计算中 1 个", summary)
+
+    def test_null_dirty_still_blocks_as_confirmed_dirty(self):
+        pr = make_pr(mergeable=None, mergeable_state="dirty")
+        self.assertEqual(pre.mergeability(pr), "不可合")
+        joined = "\n".join(pre.check_hygiene(pr, [], [], False, []))
+        self.assertIn("合并冲突", joined)
+        self.assertNotIn("计算中", joined)
+        self.assertEqual(pre.summarize_pending([{"可合性": "不可合"}]), None)
+
+    def test_null_pending_does_not_change_offline_eligibility(self):
+        pr = make_pr(mergeable=None, mergeable_state="unknown")
+        diag = pre.diagnose_automerge(pr, self.files, lambda _: "", lambda _: SAMPLE_OFFICIAL)
+        self.assertTrue(diag["eligible_offline"])
+        self.assertEqual(diag["reasons"], [])
+
+    def test_inspect_pr_null_pending_warns_end_to_end(self):
+        pr = make_pr(mergeable=None, mergeable_state="unknown")
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = Path(tmp) / "summary.md"
+            with patch.object(pre, "open_pulls", return_value=[pr]), \
+                 patch.object(pre, "run", side_effect=[
+                     json.dumps(pr),
+                     json.dumps([[]]),
+                     json.dumps([[{"filename": self.path, "status": "added"}]]),
+                 ]), \
+                 patch.object(pre, "fetch_pr_blobs",
+                              return_value=(lambda _: "", lambda _: SAMPLE_OFFICIAL)), \
+                 patch("sys.argv", ["prereview.py", "--all-open", "--dry-run",
+                                    "--summary-file", str(summary)]):
+                pre.main()
+            text = summary.read_text(encoding="utf-8")
+        self.assertIn("| 计算中 |", text)
+        self.assertIn("告警: 合并性计算中 1 个", text)
+
+
 if __name__ == "__main__":
     unittest.main()
