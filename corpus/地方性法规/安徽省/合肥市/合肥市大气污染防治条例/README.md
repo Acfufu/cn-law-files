@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-08-10](versions/2026-08-10.md) | 文件名日期 | 合肥市大气污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a084f91b561006>) |
 | [2018-12-06](versions/2018-12-06.md) | 文件名日期 | 合肥市大气污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167e2ffe4f644b3>) |
-| [2004-10-19](versions/2004-10-19.md) | 批准日期 | 合肥市大气污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dd2a261bee>) |
+| [2004-10-19](versions/2004-10-19.md) | 批准日期 | 合肥市大气污染防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127dd2a261bee>) |
