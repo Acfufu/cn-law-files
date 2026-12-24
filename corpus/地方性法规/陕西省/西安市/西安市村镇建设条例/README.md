@@ -8,4 +8,4 @@
 | [2024-10-30](versions/2024-10-30.md) | 文件名日期 | 西安市村镇建设条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01944f1f98c41cab>) |
 | [2021-01-18](versions/2021-01-18.md) | 文件名日期 | 西安市村镇建设条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808177e75f88017863e705b21154>) |
 | [2017-05-09](versions/2017-05-09.md) | 文件名日期 | 西安市村镇建设条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f796523f17d4f>) |
-| [2011-11-24](versions/2011-11-24.md) | 批准日期 | 西安市村镇建设条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e14ae72034>) |
+| [2011-11-24](versions/2011-11-24.md) | 批准日期 | 西安市村镇建设条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e14ae72034>) |
