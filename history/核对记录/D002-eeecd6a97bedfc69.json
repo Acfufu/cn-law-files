@@ -1,0 +1,7 @@
+{
+ "任务号": "D002-eeecd6a97bedfc69",
+ "核对对象": "2c90e5bb65c68cfd0167f3a85eec50a8",
+ "依据": "lawtext/laws 固定快照 3a1e178ea06a202cb6f50acc904fba85228dd7a6 content/司法解释/2c90e5bb65c68cfd0167f3a85eec50a8.md；官网线索 https://flk.npc.gov.cn/detail?id=2c90e5bb65c68cfd0167f3a85eec50a8；任务线索 history/交叉核对.md",
+ "定位": "corpus/司法解释/最高人民法院、最高人民检察院关于执行《中华人民共和国刑法》确定罪名的补充规定（三）/versions/2007-10-25.md ↔ 快照 content/司法解释/2c90e5bb65c68cfd0167f3a85eec50a8.md（附件/表格 token 与归一化正文比对）",
+ "结论": "罪名表（法条编号+罪名）馆藏与快照字符内容一致，快照表格压平差异不影响收录；馆藏差异仅为正文首行重复题名及书名号<>与《》等标点变体，无附件文字缺漏。"
+}

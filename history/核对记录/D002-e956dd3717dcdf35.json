@@ -1,0 +1,7 @@
+{
+ "任务号": "D002-e956dd3717dcdf35",
+ "核对对象": "2d24100e20fa46408daa098e994e984d",
+ "依据": "lawtext/laws 固定快照 3a1e178ea06a202cb6f50acc904fba85228dd7a6 content/行政法规/2d24100e20fa46408daa098e994e984d.md；官网线索 https://flk.npc.gov.cn/detail?id=2d24100e20fa46408daa098e994e984d；任务线索 history/交叉核对.md",
+ "定位": "corpus/行政法规/国务院关于修改和废止部分行政法规的决定/versions/2026-01-30.md ↔ 快照 content/行政法规/2d24100e20fa46408daa098e994e984d.md（附件/表格 token 与归一化正文比对）",
+ "结论": "归一化后馆藏与快照逐字符完全一致（2259=2259），末行均止于 Degree Regulations 表行；比对结果标记源于表格/空白字符排版差异，无附件缺漏。"
+}

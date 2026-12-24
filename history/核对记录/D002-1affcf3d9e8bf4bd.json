@@ -1,0 +1,7 @@
+{
+ "任务号": "D002-1affcf3d9e8bf4bd",
+ "核对对象": "2c909fdd678bf17901678bf6fec40537",
+ "依据": "lawtext/laws 固定快照 3a1e178ea06a202cb6f50acc904fba85228dd7a6 content/法律/2c909fdd678bf17901678bf6fec40537.md；官网线索 https://flk.npc.gov.cn/detail?id=2c909fdd678bf17901678bf6fec40537；任务线索 history/交叉核对.md",
+ "定位": "corpus/法律/中华人民共和国国旗法/versions/2009-08-27.md ↔ 快照 content/法律/2c909fdd678bf17901678bf6fec40537.md（附件/表格 token 与归一化正文比对）",
+ "结论": "快照附件国旗制法图案为图片 image_01.jpg，馆藏未内嵌图形但保留「国旗制法图案」说明行与制法说明全文，属附件以说明保留；归一化后馆藏与快照逐字符一致（2196=2196），差异仅图片引用与排版。"
+}

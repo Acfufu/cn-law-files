@@ -1,0 +1,7 @@
+{
+ "任务号": "V101-9cb12ee6f68ea637",
+ "核对对象": "402881e45ffbbe41015ffc6d6d180cfc",
+ "依据": "lawtext/laws 固定快照 3a1e178ea06a202cb6f50acc904fba85228dd7a6 content/司法解释/402881e45ffbbe41015ffc6d6d180cfc.md；官网线索 https://flk.npc.gov.cn/detail?id=402881e45ffbbe41015ffc6d6d180cfc",
+ "定位": "corpus/司法解释/最高人民法院印发《关于审理行政赔偿案件若干问题的规定》的通知/versions/1997-04-29.md ↔ 快照 content/司法解释/402881e45ffbbe41015ffc6d6d180cfc.md 全文",
+ "结论": "核对题名、日期、制定机关：馆藏名称与快照 title 一致，馆藏版本与快照 publication_date（去引号）一致，馆藏制定机关与快照 author 一致。归一化 compare() 重算为文字一致；差异仅馆藏 Markdown 标题后题头重复一行及正文末「<!-- 定位：…-->」注释（快照无此 token，属排版痕迹）。有第X条结构，末条第四十条「最高人民法院以前所作的有关司法解释与本规定不一致的，按本规定执行。」与快照末行一致；无附件/表格 token。判定同版文字一致，机器校验口径，结项。"
+}

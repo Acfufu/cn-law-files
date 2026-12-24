@@ -1,0 +1,7 @@
+{
+ "任务号": "D002-9e17dcc9e1cfb0e4",
+ "核对对象": "402881e45ffbbe41015ffc3f92dc07f5",
+ "依据": "lawtext/laws 固定快照 3a1e178ea06a202cb6f50acc904fba85228dd7a6 content/司法解释/402881e45ffbbe41015ffc3f92dc07f5.md；官网线索 https://flk.npc.gov.cn/detail?id=402881e45ffbbe41015ffc3f92dc07f5；任务线索 history/交叉核对.md",
+ "定位": "corpus/司法解释/最高人民法院研究室关于对在绑架勒索犯罪过程中对同一受害人又有抢劫行为应如何定罪问题的答复/versions/1995-05-30.md ↔ 快照 content/司法解释/402881e45ffbbe41015ffc3f92dc07f5.md（附件/表格 token 与归一化正文比对）",
+ "结论": "归一化后快照字符馆藏全在，馆藏仅多正文首行重复题名；答复正文与落款（1995年5月30日）一致，属排版差异。"
+}

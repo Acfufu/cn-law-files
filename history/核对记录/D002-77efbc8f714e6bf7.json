@@ -1,0 +1,7 @@
+{
+ "任务号": "D002-77efbc8f714e6bf7",
+ "核对对象": "3a2e6b45dfac4d298b596153ea861083",
+ "依据": "lawtext/laws 固定快照 3a1e178ea06a202cb6f50acc904fba85228dd7a6 content/行政法规/3a2e6b45dfac4d298b596153ea861083.md；官网线索 https://flk.npc.gov.cn/detail?id=3a2e6b45dfac4d298b596153ea861083；任务线索 history/交叉核对.md",
+ "定位": "corpus/行政法规/国务院关于修改部分行政法规和国务院决定的决定/versions/2024-01-13.md ↔ 快照 content/行政法规/3a2e6b45dfac4d298b596153ea861083.md（附件/表格 token 与归一化正文比对）",
+ "结论": "快照正文表格「机关名称;住所;邮政编码;联系人」四列字符馆藏全部包含，归一化后馆藏仅多正文首行重复题名，无文字缺漏，属表格转文字与排版差异。"
+}
