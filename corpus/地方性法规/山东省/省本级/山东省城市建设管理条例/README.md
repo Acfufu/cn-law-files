@@ -7,4 +7,4 @@
 | [2026-07-23](versions/2026-07-23.md) | 文件名日期 | 山东省城市建设管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a01eb717715792>) |
 | [2020-07-24](versions/2020-07-24.md) | 文件名日期 | 山东省城市建设管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808081736ba742017424932a6b7060>) |
 | [2018-09-21](versions/2018-09-21.md) | 文件名日期 | 山东省城市建设管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbd908312ae1>) |
-| [2010-09-29](versions/2010-09-29.md) | 修正日期 | 山东省城市建设管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161284afb1909d2>) |
+| [2010-09-29](versions/2010-09-29.md) | 修正日期 | 山东省城市建设管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161284afb1909d2>) |

@@ -7,4 +7,4 @@
 | [2026-10-16](versions/2026-10-16.md) | 文件名日期 | 苏州市阳澄湖水源水质保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a19a1ce82f7c95>) |
 | [2018-11-28](versions/2018-11-28.md) | 文件名日期 | 苏州市阳澄湖水源水质保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfb07b59578a>) |
 | [2018-01-24](versions/2018-01-24.md) | 文件名日期 | 苏州市阳澄湖水源水质保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5bb617a3f0f0161c6b2ba080678>) |
-| [2012-01-12](versions/2012-01-12.md) | 批准日期 | 苏州市阳澄湖水源水质保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161288a8d354148>) |
+| [2012-01-12](versions/2012-01-12.md) | 批准日期 | 苏州市阳澄湖水源水质保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161288a8d354148>) |
