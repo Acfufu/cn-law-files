@@ -7,4 +7,4 @@
 | [2023-11-30](versions/2023-11-30.md) | 文件名日期 | 江西省科技创新促进条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818d170a71018d1a5d4e120877>) |
 | [2020-11-25](versions/2020-11-25.md) | 文件名日期 | 江西省科技创新促进条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80818191d62db001920ac86fb9249b>) |
 | [2018-05-31](versions/2018-05-31.md) | 文件名日期 | 江西省科技创新促进条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5b96214c50101644efe4ba161b8>) |
-| [2013-09-26](versions/2013-09-26.md) | 通过日期 | 江西省科技创新促进条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fcfd643dfd>) |
+| [2013-09-26](versions/2013-09-26.md) | 通过日期 | 江西省科技创新促进条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fcfd643dfd>) |

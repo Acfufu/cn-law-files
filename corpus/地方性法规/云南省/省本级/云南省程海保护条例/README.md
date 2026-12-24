@@ -7,4 +7,4 @@
 | [2026-09-18](versions/2026-09-18.md) | 文件名日期 | 云南省程海保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a13459d1d47fae>) |
 | [2023-09-23](versions/2023-09-23.md) | 文件名日期 | 云南省程海保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818bd27b26018bef70edb57300>) |
 | [2019-07-25](versions/2019-07-25.md) | 文件名日期 | 云南省程海保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016cf507a47c53cb>) |
-| [2006-09-28](versions/2006-09-28.md) | 通过日期 | 云南省程海保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c3b2110498>) |
+| [2006-09-28](versions/2006-09-28.md) | 通过日期 | 云南省程海保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c3b2110498>) |

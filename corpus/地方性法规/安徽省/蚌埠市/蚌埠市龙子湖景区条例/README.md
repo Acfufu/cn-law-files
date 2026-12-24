@@ -7,4 +7,4 @@
 | [2026-08-12](versions/2026-08-12.md) | 文件名日期 | 蚌埠市龙子湖景区条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0853cafb23a2d>) |
 | [2020-04-09](versions/2020-04-09.md) | 文件名日期 | 蚌埠市龙子湖景区条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808081713927d1017185f8d7865e6a>) |
 | [2018-07-02](versions/2018-07-02.md) | 文件名日期 | 蚌埠市龙子湖景区条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0eeabef1818>) |
-| [2016-03-31](versions/2016-03-31.md) | 批准日期 | 蚌埠市龙子湖景区条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e5d6a824f2>) |
+| [2016-03-31](versions/2016-03-31.md) | 批准日期 | 蚌埠市龙子湖景区条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e5d6a824f2>) |
