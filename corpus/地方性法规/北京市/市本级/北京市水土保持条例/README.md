@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2025-05-30](versions/2025-05-30.md) | 文件名日期 | 北京市水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181971b897301978c3e7cb93808>) |
 | [2019-07-26](versions/2019-07-26.md) | 文件名日期 | 北京市水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016eee4a7b09068f>) |
-| [2015-05-29](versions/2015-05-29.md) | 通过日期 | 北京市水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127faf57a3bd9>) |
+| [2015-05-29](versions/2015-05-29.md) | 通过日期 | 北京市水土保持条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127faf57a3bd9>) |

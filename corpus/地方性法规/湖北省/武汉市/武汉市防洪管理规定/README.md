@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2019-08-14](versions/2019-08-14.md) | 文件名日期 | 武汉市防洪管理规定 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb60fab1935a2>) |
 | [2018-05-11](versions/2018-05-11.md) | 文件名日期 | 武汉市防洪管理规定 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba2ecbf361e3>) |
-| [2001-01-14](versions/2001-01-14.md) | 批准日期 | 武汉市防洪管理规定 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161280e463c4eae>) |
+| [2001-01-14](versions/2001-01-14.md) | 批准日期 | 武汉市防洪管理规定 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161280e463c4eae>) |
