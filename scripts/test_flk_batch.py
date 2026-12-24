@@ -298,6 +298,52 @@ class Assess(unittest.TestCase):
         self.assertIn('日期依据: "公布日期"', text)
         self.assertNotIn("修订日期", text)
 
+    def basis_on(self, version, caption, basis="文件名日期"):
+        old = file_text(version, basis=basis)
+        self.path.write_text(old)
+        self.meta = flk_batch.fields(old.split("\n---\n", 1)[0][4:])
+        return self.assess("\n\n".join([NAME, caption, ARTICLE]))
+
+    def test_soft_wrapped_caption_across_paragraphs_still_finds_verb(self):
+        """真实形态（上海口岸服务条例）：题注被软换行劈成两段，动词在第二段。"""
+        record, text = self.basis_on(
+            "2011-11-17",
+            "（2011年11月17日上海市第十三届人民代表大会\n\n常务委员会第三十次会议通过）")
+        self.assertEqual((record["结果"], record["阶段"], record["晋升依据"]),
+                         ("PASS", "复核", "通过日期"))
+        self.assertIn('日期依据: "通过日期"', text)
+        self.assertIn('通过日期: "2011-11-17"', text)
+        self.assertIn('文件名日期: "2011-11-17"', text)
+        self.assertIn('版本: "2011-11-17"', text)
+        self.assertEqual(record["题注依据原文"],
+                         "2011年11月17日上海市第十三届人民代表大会常务委员会第三十次会议通过")
+
+    def test_soft_break_inside_the_date_itself(self):
+        record, text = self.basis_on(
+            "2020-01-01", "（2020年1\n\n月1日全国人民代表大会常务委员会通\n过）")
+        self.assertEqual((record["结果"], record["晋升依据"]), ("PASS", "通过日期"))
+        self.assertIn('日期依据: "通过日期"', text)
+
+    def test_soft_wrapped_multi_date_caption_uses_version_dates_verb(self):
+        record, text = self.basis_on(
+            "2018-11-05", "（2005年6月1日\n\n通过，2018年11月5日\n\n修正）")
+        self.assertEqual((record["结果"], record["晋升依据"]), ("PASS", "修正日期"))
+        self.assertIn('日期依据: "修正日期"', text)
+        self.assertEqual(record["末日期等于版本"], True)
+
+    def test_verb_of_another_date_is_never_borrowed(self):
+        """边界：相邻日期的事件动词不属于本日期，借来贴标签就按口径 A′ 拒。"""
+        for caption in ("（2015年3月1日通过，2020年1月1日）",
+                        "（2015年3月1日修正，2020年1月1日）"):
+            record, text = self.basis_on("2020-01-01", caption)
+            self.assertEqual((record["结果"], record["阶段"]), ("拒", "依据门"))
+            self.assertIsNone(text)
+
+    def test_caption_window_is_identical_to_replacement_window(self):
+        text = ("---\n版本: \"2020-01-01\"\n---\n\n# 题\n\n"
+                "（2019年1月1日修订，\n\n2020年1月1日修正）\n\n第一条　正文里的公布日期2021年1月1日\n")
+        self.assertEqual(flk_batch.caption_window(text), "（2019年1月1日修订，2020年1月1日修正）")
+
 
 class CommandLine(unittest.TestCase):
     def setUp(self):
