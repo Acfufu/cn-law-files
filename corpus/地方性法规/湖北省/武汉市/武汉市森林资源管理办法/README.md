@@ -7,4 +7,4 @@
 | [2025-06-23](versions/2025-06-23.md) | 文件名日期 | 武汉市森林资源管理办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181981cf0ec019830001feb531c>) |
 | [2021-02-25](versions/2021-02-25.md) | 文件名日期 | 武汉市森林资源管理办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808177e75f880178620bf17d06be>) |
 | [2018-05-11](versions/2018-05-11.md) | 文件名日期 | 武汉市森林资源管理办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb8ccbd91887>) |
-| [2010-12-04](versions/2010-12-04.md) | 批准日期 | 武汉市森林资源管理办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b790829f5>) |
+| [2010-12-04](versions/2010-12-04.md) | 批准日期 | 武汉市森林资源管理办法 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b790829f5>) |
