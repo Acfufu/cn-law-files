@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2019-09-28](versions/2019-09-28.md) | 文件名日期 | 江西省文物保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80818191d60d410191d9ad1b2a098a>) |
 | [2018-07-27](versions/2018-07-27.md) | 文件名日期 | 江西省文物保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb8c39ac185b>) |
-| [2016-04-01](versions/2016-04-01.md) | 修正日期 | 江西省文物保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612856cf6c161d>) |
+| [2016-04-01](versions/2016-04-01.md) | 修正日期 | 江西省文物保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612856cf6c161d>) |
