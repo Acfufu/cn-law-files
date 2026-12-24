@@ -8,4 +8,4 @@
 | [2024-10-30](versions/2024-10-30.md) | 文件名日期 | 西安市城市绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f093101944efeca4e387d>) |
 | [2021-01-18](versions/2021-01-18.md) | 文件名日期 | 西安市城市绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f093101944a50b1fe1518>) |
 | [2017-05-09](versions/2017-05-09.md) | 文件名日期 | 西安市城市绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f7953e02b7a62>) |
-| [2014-03-27](versions/2014-03-27.md) | 批准日期 | 西安市城市绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e19c9f208a>) |
+| [2014-03-27](versions/2014-03-27.md) | 批准日期 | 西安市城市绿化条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e19c9f208a>) |

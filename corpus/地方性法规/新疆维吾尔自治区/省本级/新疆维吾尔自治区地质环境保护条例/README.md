@@ -7,4 +7,4 @@
 | [2026-07-29](versions/2026-07-29.md) | 文件名日期 | 新疆维吾尔自治区地质环境保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819fad31e2019fd143d1991ee9>) |
 | [2020-11-25](versions/2020-11-25.md) | 文件名日期 | 新疆维吾尔自治区地质环境保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808081773f35b5017743861b7f0718>) |
 | [2012-03-28](versions/2012-03-28.md) | 文件名日期 | 新疆维吾尔自治区地质环境保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808081777d07c5017785d70fa60d21>) |
-| [2004-11-26](versions/2004-11-26.md) | 修正日期 | 新疆维吾尔自治区地质环境保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d713aa2a361ea>) |
+| [2004-11-26](versions/2004-11-26.md) | 修正日期 | 新疆维吾尔自治区地质环境保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016d713aa2a361ea>) |
