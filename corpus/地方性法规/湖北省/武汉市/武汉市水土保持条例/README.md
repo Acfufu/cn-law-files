@@ -7,4 +7,4 @@
 | [2022-06-23](versions/2022-06-23.md) | 文件名日期 | 武汉市水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181821b26290182237298e623c8>) |
 | [2019-08-14](versions/2019-08-14.md) | 文件名日期 | 武汉市水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbad1fb7203d>) |
 | [2018-05-11](versions/2018-05-11.md) | 文件名日期 | 武汉市水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb76ef1c108f>) |
-| [2009-03-26](versions/2009-03-26.md) | 批准日期 | 武汉市水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161280474064614>) |
+| [2009-03-26](versions/2009-03-26.md) | 批准日期 | 武汉市水土保持条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161280474064614>) |

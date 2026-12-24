@@ -7,4 +7,4 @@
 | [2026-09-18](versions/2026-09-18.md) | 文件名日期 | 云南省杞麓湖保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a13457a065787d>) |
 | [2023-09-23](versions/2023-09-23.md) | 文件名日期 | 云南省杞麓湖保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818b1e3847018b26b10050165d>) |
 | [2018-11-29](versions/2018-11-29.md) | 文件名日期 | 云南省杞麓湖保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5ba67fb093a01681166247a00f1>) |
-| [2007-11-29](versions/2007-11-29.md) | 通过日期 | 云南省杞麓湖保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e7b9b226ea>) |
+| [2007-11-29](versions/2007-11-29.md) | 通过日期 | 云南省杞麓湖保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e7b9b226ea>) |

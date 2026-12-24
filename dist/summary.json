@@ -77,18 +77,18 @@
         "units": 462066
       },
       "enumerated": {
-        "versions": 1012,
-        "units": 7517
+        "versions": 1062,
+        "units": 7863
       },
       "unnumbered": {
-        "versions": 450,
-        "units": 450
+        "versions": 473,
+        "units": 473
       }
     },
     "units": 470033,
     "duplicate_labels": {
-      "versions": 43,
-      "extra_units": 2195
+      "versions": 46,
+      "extra_units": 2198
     }
   },
   "tiers": {

@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-09-23](versions/2026-09-23.md) | 文件名日期 | 陕西省地下水条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181a1440bbc01a15dd2041f778a>) |
 | [2024-03-26](versions/2024-03-26.md) | 文件名日期 | 陕西省地下水条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818e750aac018eb66a4e0247b8>) |
-| [2015-11-19](versions/2015-11-19.md) | 通过日期 | 陕西省地下水条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e919ed286d>) |
+| [2015-11-19](versions/2015-11-19.md) | 通过日期 | 陕西省地下水条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e919ed286d>) |

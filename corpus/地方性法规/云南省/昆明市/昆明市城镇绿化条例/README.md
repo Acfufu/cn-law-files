@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-09-30](versions/2026-09-30.md) | 文件名日期 | 昆明市城镇绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a13d22b5222a1c>) |
 | [2019-05-31](versions/2019-05-31.md) | 文件名日期 | 昆明市城镇绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5ba6a291d8f016b918c6d1a2741>) |
-| [2012-03-31](versions/2012-03-31.md) | 批准日期 | 昆明市城镇绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127de13c21cd8>) |
+| [2012-03-31](versions/2012-03-31.md) | 批准日期 | 昆明市城镇绿化条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127de13c21cd8>) |

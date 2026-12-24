@@ -7,4 +7,4 @@
 | [2026-07-30](versions/2026-07-30.md) | 文件名日期 | 湖北省安全生产条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a040cf1be0516e>) |
 | [2022-11-25](versions/2022-11-25.md) | 文件名日期 | 湖北省安全生产条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181844230ec0185529b00515114>) |
 | [2017-05-24](versions/2017-05-24.md) | 文件名日期 | 湖北省安全生产条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161288e5ca144b3>) |
-| [2014-09-25](versions/2014-09-25.md) | 修正日期 | 湖北省安全生产条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016128682dfe26df>) |
+| [2014-09-25](versions/2014-09-25.md) | 修正日期 | 湖北省安全生产条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016128682dfe26df>) |

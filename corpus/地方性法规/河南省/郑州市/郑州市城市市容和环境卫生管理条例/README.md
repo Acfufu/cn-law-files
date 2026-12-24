@@ -7,4 +7,4 @@
 | [2026-08-13](versions/2026-08-13.md) | 文件名日期 | 郑州市城市市容和环境卫生管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a080accc751ff6>) |
 | [2020-08-05](versions/2020-08-05.md) | 文件名日期 | 郑州市城市市容和环境卫生管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808174bf92f10174c343a87e0196>) |
 | [2019-01-22](versions/2019-01-22.md) | 文件名日期 | 郑州市城市市容和环境卫生管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0ddbe0914e5>) |
-| [2014-05-29](versions/2014-05-29.md) | 批准日期 | 郑州市城市市容和环境卫生管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612838bffc783a>) |
+| [2014-05-29](versions/2014-05-29.md) | 批准日期 | 郑州市城市市容和环境卫生管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612838bffc783a>) |

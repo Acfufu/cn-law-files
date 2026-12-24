@@ -7,4 +7,4 @@
 | [2026-08-14](versions/2026-08-14.md) | 文件名日期 | 无锡市排水管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a0805f487d0ec7>) |
 | [2020-08-11](versions/2020-08-11.md) | 文件名日期 | 无锡市排水管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808174a08a160174a0c01e6f0094>) |
 | [2018-09-21](versions/2018-09-21.md) | 文件名日期 | 无锡市排水管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf32dd7742f7>) |
-| [2009-11-23](versions/2009-11-23.md) | 批准日期 | 无锡市排水管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cd805c0d96>) |
+| [2009-11-23](versions/2009-11-23.md) | 批准日期 | 无锡市排水管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cd805c0d96>) |

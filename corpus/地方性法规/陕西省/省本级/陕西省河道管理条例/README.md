@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2024-05-30](versions/2024-05-30.md) | 文件名日期 | 陕西省河道管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819014efb401905cfbd164515d>) |
 | [2018-05-31](versions/2018-05-31.md) | 文件名日期 | 陕西省河道管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5bb64fa83130165b1c1de98122d>) |
-| [2010-03-26](versions/2010-03-26.md) | 修正日期 | 陕西省河道管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161283e30aa7dad>) |
+| [2010-03-26](versions/2010-03-26.md) | 修正日期 | 陕西省河道管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161283e30aa7dad>) |
