@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-09-30](versions/2026-09-30.md) | 文件名日期 | 昆明市清水海保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181a0bc9b0a01a13d1d58d629c8>) |
 | [2019-08-07](versions/2019-08-07.md) | 文件名日期 | 昆明市清水海保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaddbdb26e18>) |
-| [2012-11-29](versions/2012-11-29.md) | 批准日期 | 昆明市清水海保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e80fdb2747>) |
+| [2012-11-29](versions/2012-11-29.md) | 批准日期 | 昆明市清水海保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e80fdb2747>) |
