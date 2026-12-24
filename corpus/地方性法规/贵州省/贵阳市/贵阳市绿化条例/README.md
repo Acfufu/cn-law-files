@@ -8,4 +8,4 @@
 | [2021-06-07](versions/2021-06-07.md) | 文件名日期 | 贵阳市绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f1276019305f0546b58f6>) |
 | [2019-12-10](versions/2019-12-10.md) | 文件名日期 | 贵阳市绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f093101931f92a81a506a>) |
 | [2017-06-29](versions/2017-06-29.md) | 文件名日期 | 贵阳市绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efd51c9eb3ebc>) |
-| [2011-01-07](versions/2011-01-07.md) | 批准日期 | 贵阳市绿化条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016128934c6349e2>) |
+| [2011-01-07](versions/2011-01-07.md) | 批准日期 | 贵阳市绿化条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016128934c6349e2>) |

@@ -7,4 +7,4 @@
 | [2021-03-26](versions/2021-03-26.md) | 文件名日期 | 浙江省发展新型墙体材料条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808177e75f880178d84ab3b31b90>) |
 | [2018-11-30](versions/2018-11-30.md) | 文件名日期 | 浙江省发展新型墙体材料条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb5244ad05a9>) |
 | [2017-11-30](versions/2017-11-30.md) | 文件名日期 | 浙江省发展新型墙体材料条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbbe7ab82426>) |
-| [2014-11-28](versions/2014-11-28.md) | 修正日期 | 浙江省发展新型墙体材料条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859491118ac>) |
+| [2014-11-28](versions/2014-11-28.md) | 修正日期 | 浙江省发展新型墙体材料条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612859491118ac>) |
