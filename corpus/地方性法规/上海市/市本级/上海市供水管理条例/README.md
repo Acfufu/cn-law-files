@@ -4,7 +4,7 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2021-10-28](versions/2021-10-28.md) | 文件名日期 | 上海市供水管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4f61691001f0>) |
-| [2018-12-20](versions/2018-12-20.md) | 文件名日期 | 上海市供水管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba530c6264f4>) |
-| [2017-12-28](versions/2017-12-28.md) | 文件名日期 | 上海市供水管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbadcc29206a>) |
-| [2010-09-17](versions/2010-09-17.md) | 文件名日期 | 上海市供水管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c830f1bc4>) |
+| [2021-10-28](versions/2021-10-28.md) | 修正日期 | 上海市供水管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f4f61691001f0>) |
+| [2018-12-20](versions/2018-12-20.md) | 修正日期 | 上海市供水管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba530c6264f4>) |
+| [2017-12-28](versions/2017-12-28.md) | 修正日期 | 上海市供水管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbadcc29206a>) |
+| [2010-09-17](versions/2010-09-17.md) | 修正日期 | 上海市供水管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c830f1bc4>) |

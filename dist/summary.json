@@ -20,19 +20,19 @@
     "docs": 34587,
     "versions": 44146,
     "by_method": {
-      "文本提取": 27009,
-      "官方原文": 16193,
+      "文本提取": 26642,
+      "官方原文": 16560,
       "规章库摘录": 618,
       "上游整理": 326
     },
     "by_verification": {
-      "待核验": 27953,
-      "机器校验": 16193
+      "待核验": 27586,
+      "机器校验": 16560
     }
   },
   "pool": {
-    "docs": 15505,
-    "versions": 16193,
+    "docs": 15731,
+    "versions": 16560,
     "by_category": {
       "宪法": {
         "docs": 4,
@@ -51,8 +51,8 @@
         "versions": 3
       },
       "地方性法规": {
-        "docs": 2786,
-        "versions": 2864
+        "docs": 3012,
+        "versions": 3231
       },
       "司法解释": {
         "docs": 565,
@@ -73,19 +73,19 @@
     },
     "layers": {
       "article": {
-        "versions": 14651,
-        "units": 540551
+        "versions": 14997,
+        "units": 556251
       },
       "enumerated": {
-        "versions": 1066,
-        "units": 7911
+        "versions": 1086,
+        "units": 8259
       },
       "unnumbered": {
-        "versions": 476,
-        "units": 476
+        "versions": 477,
+        "units": 477
       }
     },
-    "units": 548938,
+    "units": 564987,
     "duplicate_labels": {
       "versions": 46,
       "extra_units": 2198
@@ -93,9 +93,9 @@
   },
   "tiers": {
     "detail": {
-      "docs": 5780,
-      "versions": 6265,
-      "units": 216722,
+      "docs": 6006,
+      "versions": 6632,
+      "units": 232771,
       "categories": [
         "司法解释",
         "地方性法规",
@@ -129,8 +129,8 @@
       "versions": 107
     },
     "unmatched_docs": {
-      "exact": 15420,
-      "normalized": 15418
+      "exact": 15646,
+      "normalized": 15644
     }
   }
 }
