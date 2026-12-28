@@ -10,11 +10,13 @@ PASS 的每一份，CI 的 `automerge.py` 走的是同一份代码，不存在�
 - 默认只读：仅 `--write` 才改语料；
 - 只动 `replacement()` 允许的可变集（获取方式/获取日期/来源/校对状态/原来源）；
   题名首段对不上、含附件或复杂排版的件一律计入拒因。
-  `日期依据` 为 文件名日期/上游标注日期 的件走「依据门」（口径 A′，2026-12-23 定）：`check.py` 禁止
-  「官方原文 × 弱依据」共存（HEAD 上 12,173 份官方件零命中），所以晋升必须改写 日期依据 并补同名
-  日期字段；本脚本按**官方题注里字面出现的动词**定标签（公布/发布→公布日期，修订→修订日期，
-  修正→修正日期，批准→批准日期，通过→通过日期），不预测维护者历史写法。推不出、一段小句里
-  多个动词、或已有同名日期字段但取值不等于版本的，记「拒·依据门」交人工，且挡在 `verify()` 之前（省一半出站）。
+  `日期依据` 为 文件名日期/上游标注日期 的件走「依据门」（口径 A′，用户定）：`check.py` 禁止
+  「官方原文 × 弱依据」共存，所以晋升必须改写 日期依据 并补同名日期字段；本脚本按**官方题注里
+  字面出现的动词**定标签（公布/发布→公布日期，修订→修订日期，修正→修正日期，批准→批准日期，
+  通过→通过日期），不预测维护者历史写法。题注窗口与 `replacement()` 同源（去空白后取首条之前），
+  事件片段止于下一个日期或括号/句读；推不出、片段里多个动词、或已有同名日期字段但取值不等于
+  版本的，记「拒·依据门」交人工，且挡在 `verify()` 之前（省一半出站）。注意依据门改写的件过不了
+  `replacement()` 的可变集白名单，不会进自动合并通道。
 
 出站成本：抓取 2 请求/份，`verify()` 复核再 2 请求/份；`--no-verify` 只用于
 摸底，PASS 集入库前必须带复核。
@@ -45,7 +47,7 @@ FLK = re.compile(r"https://flk\.npc\.gov\.cn/detail\?id=([a-fA-F0-9]{32})")
 RETRYABLE = (OSError, KeyError, TimeoutError)
 CATEGORIES = ("宪法", "法律", "行政法规", "监察法规", "司法解释", "地方性法规",
               "部门规章", "规范性文件")
-LEDGER_KEYS = ("路径", "类别", "题名", "版本", "编号", "结果", "阶段", "拒因", "日期依据", "晋升依据",
+LEDGER_KEYS = ("路径", "类别", "题名", "版本", "编号", "结果", "阶段", "拒因", "日期依据", "晋升依据", "题注依据原文",
                "题注日期数", "严格", "包含版本日期", "首日期等于版本", "末日期等于版本", "段数", "旧条号", "新条号", "时延",
                "出站请求", "缓存命中")
 
@@ -173,13 +175,18 @@ def head_count(old_text, new_text):
     return count(old_text), count(new_text)
 
 
+def caption_window(text):
+    """与 `replacement()` 逐字同源的题注窗口：去空白、截到首条前、限 1500 字。"""
+    body = strip_banner(text.split("\n---\n", 1)[1])
+    heading = automerge.compact(body.strip().split("\n", 1)[-1])
+    return heading.split("第一条", 1)[0][:1500]
+
+
 def caption_flags(new_text, version):
     """题注日期形态诊断位；判据以 `replacement()` 为准，不在此处复刻。"""
     day = version.split("-")
     wanted = f"{day[0]}年{int(day[1])}月{int(day[2])}日"
-    heading = strip_banner(new_text.split("\n---\n", 1)[1]).strip().split("\n", 1)[-1]
-    dates = re.findall(r"\d{4}年\d{1,2}月\d{1,2}日",
-                       re.sub(r"\s+", "", heading).split("第一条", 1)[0][:1500])
+    dates = re.findall(r"\d{4}年\d{1,2}月\d{1,2}日", caption_window(new_text))
     return {"题注日期数": len(dates), "严格": dates == [wanted],
             "包含版本日期": wanted in dates, "首日期等于版本": dates[:1] == [wanted],
             "末日期等于版本": dates[-1:] == [wanted]}
@@ -193,22 +200,22 @@ TRANSPORT_RE = re.compile(r"^(URLError|TimeoutError|ConnectionResetError|RemoteD
 CONFLICTING_DATE_BASES = ("文件名日期", "上游标注日期")
 BASIS_VERBS = (("公布", "公布日期"), ("发布", "公布日期"), ("修订", "修订日期"),
                ("修正", "修正日期"), ("批准", "批准日期"), ("通过", "通过日期"))
+# 片段止于下一个日期或括号/句读，避免把后一日期的动词算到本日期头上。
+CAPTION_STOP_RE = re.compile(r"\d{4}年\d{1,2}月\d{1,2}日|[。；;）)]")
 
 
 def caption_clause(text, version):
-    """官方正文里含版本日的那段题注小句（跳过标题与线索行，遇首条正文即止）。"""
+    """题注窗口内版本日所属事件片段；与题注门同窗口，软换行折行不挡动词。"""
+    heading = caption_window(text)
     day = version.split("-")
     wanted = f"{day[0]}年{int(day[1])}月{int(day[2])}日"
-    body = strip_banner(text.split("\n---\n", 1)[1])
-    for para in (p.strip() for p in body.split("\n\n")):
-        if not para or para.startswith(("#", ">")):
-            continue
-        if re.match(r"^第[一1]条", para):
-            break
-        for clause in re.split(r"[　\s。；;，,\n]+", para):
-            if wanted in clause:
-                return clause, wanted
-    return "", wanted
+    if wanted not in heading:
+        return "", wanted
+    start = heading.index(wanted)
+    rest = heading[start + len(wanted):]
+    boundary = CAPTION_STOP_RE.search(rest)
+    stop = start + len(wanted) + (boundary.start() if boundary else len(rest))
+    return heading[start:stop], wanted
 
 
 def promote_basis(new_text, meta):
@@ -216,10 +223,7 @@ def promote_basis(new_text, meta):
     clause, wanted = caption_clause(new_text, meta["版本"])
     if not clause:
         return None, f"题注内找不到版本日 {wanted}，需人工定日期依据"
-    after = clause[clause.index(wanted) + len(wanted):]
-    labels = {label for verb, label in BASIS_VERBS if verb in after}
-    if not labels:
-        labels = {label for verb, label in BASIS_VERBS if verb in clause}
+    labels = {label for verb, label in BASIS_VERBS if verb in clause}
     if not labels:
         return None, f"题注小句无公布/修订/修正/通过/批准字样，需人工定日期依据：{clause[:60]}"
     if len(labels) > 1:
@@ -244,7 +248,7 @@ def retryable(row):
 def assess(path, meta, identifier, today, merge_lines, get_text, check):
     record = {"路径": str(path), "类别": meta["类别"], "题名": meta["名称"], "版本": meta["版本"],
               "编号": identifier[:8], "结果": "拒", "阶段": "组稿", "拒因": "",
-              "日期依据": meta.get("日期依据", ""), "晋升依据": ""}
+              "日期依据": meta.get("日期依据", ""), "晋升依据": "", "题注依据原文": ""}
     try:
         new_text, taken = draft(path.read_text(), meta, identifier, today, merge_lines, get_text)
     except Exception as error:  # noqa: BLE001 - 拒因全量记账，不中断整批
@@ -273,6 +277,7 @@ def assess(path, meta, identifier, today, merge_lines, get_text, check):
             record.update(caption_flags(new_text, meta["版本"]))
             return record, None
         record["晋升依据"] = label
+        record["题注依据原文"] = detail
         new_text = apply_basis(new_text, label, meta["版本"])
     record["阶段"] = "复核"
     if check:
