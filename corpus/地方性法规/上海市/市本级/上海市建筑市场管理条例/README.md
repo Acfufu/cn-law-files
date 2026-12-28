@@ -4,7 +4,7 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2022-10-28](versions/2022-10-28.md) | 文件名日期 | 上海市建筑市场管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181868d696401869274dcfb081a>) |
-| [2020-12-30](versions/2020-12-30.md) | 文件名日期 | 上海市建筑市场管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a3863ccfe086f>) |
-| [2018-12-20](versions/2018-12-20.md) | 文件名日期 | 上海市建筑市场管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaf593db723a>) |
-| [2014-07-25](versions/2014-07-25.md) | 文件名日期 | 上海市建筑市场管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c25b21b6a>) |
+| [2022-10-28](versions/2022-10-28.md) | 修正日期 | 上海市建筑市场管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff808181868d696401869274dcfb081a>) |
+| [2020-12-30](versions/2020-12-30.md) | 修正日期 | 上海市建筑市场管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a3863ccfe086f>) |
+| [2018-12-20](versions/2018-12-20.md) | 修正日期 | 上海市建筑市场管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaf593db723a>) |
+| [2014-07-25](versions/2014-07-25.md) | 修订日期 | 上海市建筑市场管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c25b21b6a>) |
