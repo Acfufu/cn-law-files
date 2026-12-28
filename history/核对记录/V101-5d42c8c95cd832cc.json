@@ -1,0 +1,7 @@
+{
+ "任务号": "V101-5d42c8c95cd832cc",
+ "核对对象": "402881e45ffff9500160004dd2a803b7",
+ "依据": "lawtext 快照 commit 3a1e178ea06a202cb6f50acc904fba85228dd7a6：content/司法解释/402881e45ffff9500160004dd2a803b7.md（author=最高人民法院、最高人民检察院）；官网线索 https://flk.npc.gov.cn/detail?id=402881e45ffff9500160004dd2a803b7",
+ "定位": "corpus/司法解释/最高人民法院、最高人民检察院、公安部、国家计委关于统一赃物估价工作的通知/versions/1994-04-22.md（front-matter 名称/版本与正文）↔ 快照正文与 front-matter title/publication_date/author；重算口径为 scripts/crosscheck.py 的 compare()/normalized()",
+ "结论": "重跑 crosscheck.compare() 判定「文字一致」，同版文字比对通过；题名、版本与快照 title/publication_date 一致，末段与快照逐字对应（「本通知自下达之日起执行。…」）。结项：原阻塞为馆藏制定机关待填，按快照条目 author 字段回填制定机关「最高人民法院、最高人民检察院」，出处、路径、编号未动；校对状态保持既有值，不作效力判断。"
+}
