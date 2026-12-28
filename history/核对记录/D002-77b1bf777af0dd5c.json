@@ -1,0 +1,7 @@
+{
+ "任务号": "D002-77b1bf777af0dd5c",
+ "核对对象": "402881e45ffbbe41015ffc3544d906fb",
+ "依据": "lawtext/laws 固定快照 3a1e178ea06a202cb6f50acc904fba85228dd7a6 content/司法解释/402881e45ffbbe41015ffc3544d906fb.md；官网线索 https://flk.npc.gov.cn/detail?id=402881e45ffbbe41015ffc3544d906fb；任务线索 history/交叉核对.md",
+ "定位": "corpus/司法解释/最高人民检察院关于废止部分司法解释和规范性文件的决定/versions/2002-02-25.md ↔ 快照 content/司法解释/402881e45ffbbe41015ffc3544d906fb.md（附件/表格 token 与归一化正文比对）",
+ "结论": "废止/失效目录大表（归一化14332↔14306）逐字符馆藏全部包含快照内容，差异仅表格行结构与馆藏重复题名一行，无缺件。"
+}
