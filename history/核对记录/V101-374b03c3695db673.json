@@ -1,0 +1,7 @@
+{
+ "任务号": "V101-374b03c3695db673",
+ "核对对象": "402881e45ffbbe41015ffbe08b7c0185",
+ "依据": "lawtext 快照 commit 3a1e178ea06a202cb6f50acc904fba85228dd7a6：content/司法解释/402881e45ffbbe41015ffbe08b7c0185.md（author=最高人民法院）；官网线索 https://flk.npc.gov.cn/detail?id=402881e45ffbbe41015ffbe08b7c0185",
+ "定位": "corpus/司法解释/关于审理非法行医刑事案件具体应用法律若干问题的解释/versions/2016-12-16.md（front-matter 名称/版本与正文）↔ 快照正文与 front-matter title/publication_date/author；重算口径为 scripts/crosscheck.py 的 compare()/normalized()",
+ "结论": "重跑 crosscheck.compare() 判定「文字一致」，同版文字比对通过；题名、版本与快照 title/publication_date 一致，末段与快照逐字对应（「本解释所称“轻度残疾、器官组织损伤导致一般功能障碍”“中度以上残疾、器官组织损伤…」）。结项：原阻塞为馆藏制定机关待填，按快照条目 author 字段回填制定机关「最高人民法院」，出处、路径、编号未动；校对状态保持既有值，不作效力判断。"
+}
