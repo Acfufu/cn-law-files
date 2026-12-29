@@ -5,5 +5,5 @@
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
 | [2021-09-29](versions/2021-09-29.md) | 文件名日期 | 江苏省发展新型墙体材料条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017ccaeee90e4d6f>) |
-| [2018-11-23](versions/2018-11-23.md) | 文件名日期 | 江苏省发展新型墙体材料条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbfb8f183121>) |
-| [2014-03-28](versions/2014-03-28.md) | 文件名日期 | 江苏省发展新型墙体材料条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5b9692e82530169b8cdf0546acb>) |
+| [2018-11-23](versions/2018-11-23.md) | 修正日期 | 江苏省发展新型墙体材料条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbfb8f183121>) |
+| [2014-03-28](versions/2014-03-28.md) | 修正日期 | 江苏省发展新型墙体材料条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=2c90e5b9692e82530169b8cdf0546acb>) |

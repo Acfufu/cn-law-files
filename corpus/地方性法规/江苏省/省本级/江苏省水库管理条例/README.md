@@ -7,4 +7,4 @@
 | [2023-03-30](versions/2023-03-30.md) | 文件名日期 | 江苏省水库管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818793d8520187bb08f01441a3>) |
 | [2018-11-23](versions/2018-11-23.md) | 文件名日期 | 江苏省水库管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbc49331254a>) |
 | [2017-06-03](versions/2017-06-03.md) | 文件名日期 | 江苏省水库管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161289299df4939>) |
-| [2011-07-16](versions/2011-07-16.md) | 文件名日期 | 江苏省水库管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cbe9f30c33>) |
+| [2011-07-16](versions/2011-07-16.md) | 通过日期 | 江苏省水库管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cbe9f30c33>) |
