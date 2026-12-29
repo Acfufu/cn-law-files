@@ -6,6 +6,6 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-07-31](versions/2026-07-31.md) | 文件名日期 | 江苏省野生动物保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a06bc55f8a164b>) |
 | [2020-07-31](versions/2020-07-31.md) | 文件名日期 | 江苏省野生动物保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808174915f360174a065de1508bd>) |
-| [2018-11-23](versions/2018-11-23.md) | 文件名日期 | 江苏省野生动物保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbd6cd142a10>) |
+| [2018-11-23](versions/2018-11-23.md) | 修正日期 | 江苏省野生动物保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbd6cd142a10>) |
 | [2017-06-03](versions/2017-06-03.md) | 文件名日期 | 江苏省野生动物保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161288e89f844de>) |
 | [2012-09-26](versions/2012-09-26.md) | 文件名日期 | 江苏省野生动物保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127c64bcf071c>) |
