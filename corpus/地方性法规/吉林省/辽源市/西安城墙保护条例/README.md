@@ -7,4 +7,4 @@
 | [2024-10-30](versions/2024-10-30.md) | 文件名日期 | 西安城墙保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f127601956014ec65531b>) |
 | [2021-01-18](versions/2021-01-18.md) | 文件名日期 | 西安城墙保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808177e75f8801785910bd217b35>) |
 | [2017-05-09](versions/2017-05-09.md) | 文件名日期 | 西安城墙保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817fd98625017fda6e4f8d230d>) |
-| [2009-09-24](versions/2009-09-24.md) | 文件名日期 | 西安城墙保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e0fb6b1fda>) |
+| [2009-09-24](versions/2009-09-24.md) | 批准日期 | 西安城墙保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e0fb6b1fda>) |
