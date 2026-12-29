@@ -4,7 +4,7 @@
 
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
-| [2026-03-19](versions/2026-03-19.md) | 文件名日期 | 黑龙江省食品安全条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019d85adac981ca0>) |
+| [2026-03-19](versions/2026-03-19.md) | 修订日期 | 黑龙江省食品安全条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081819cf9f588019d85adac981ca0>) |
 | [2021-11-01](versions/2021-11-01.md) | 文件名日期 | 黑龙江省食品安全条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817d0ea7a5017d1300ba580aba>) |
 | [2019-06-28](versions/2019-06-28.md) | 文件名日期 | 黑龙江省食品安全条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5b96a292396016bdfd7f410306f>) |
 | [2018-06-28](versions/2018-06-28.md) | 文件名日期 | 黑龙江省食品安全条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ed52cec0f54c6>) |
