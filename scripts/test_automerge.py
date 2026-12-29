@@ -293,9 +293,19 @@ class Official(unittest.TestCase):
                     self.assertEqual(official.preview(meta), "示例\n\n全文")
 
     def test_docx_non_zip(self):
+        # 带 OLE2 魔数但只有 8 字节：走旧版 Word 回退后仍须拒（头部不完整），不得吐半截文本
         with patch.object(auto, "download", side_effect=[
                 b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}',
                 b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"]):
+            with self.assertRaises(ValueError) as caught:
+                auto.npc_text("ab12")
+        self.assertIn("旧版 Word 头部不完整", str(caught.exception))
+
+    def test_non_zip_non_ole2_still_rejected(self):
+        # 既不是 zip 也不是 D0CF11E0：照旧报 zip 形态错误，不进旧版回退
+        with patch.object(auto, "download", side_effect=[
+                b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a"}}',
+                b"plain garbage, neither zip nor OLE2"]):
             with self.assertRaises(ValueError) as caught:
                 auto.npc_text("ab12")
         self.assertIn("不是可解压的完整 zip", str(caught.exception))
@@ -411,6 +421,211 @@ class Official(unittest.TestCase):
 
     def test_docx_unknown_version(self):
         self.assertUnsupported(self.tampered(extract=99), NotImplementedError)
+
+
+def _u32(value):
+    return value.to_bytes(4, "little")
+
+
+def ole2_doc_streams(paragraphs, compressed=False, table_name="1Table", pad_table=True):
+    """合成 Word97 的 WordDocument / Table 两条流：单片表、正文放在 0x800 起。
+
+    pad_table=False 时 Table 流不足 4096 字节，会被容器按 mini 流存放，顺带覆盖 miniFAT 路径。
+    """
+    text = "".join(p + "\r" for p in paragraphs)
+    if compressed:
+        blob = text.encode("cp1252")
+        fc = 0x40000000
+    else:
+        blob = text.encode("utf-16-le")
+        fc = 0
+    doc = bytearray(0x800)
+    doc[0x0A:0x0C] = (0x0200 if table_name == "1Table" else 0x0000).to_bytes(2, "little")
+    doc += blob
+    doc += b"\x00" * 4096  # 撑过 mini 阈值，让 WordDocument 走普通扇区
+    # Clx：0x02 + lcb + PlcPcd（n=1：CP 两个 u32，PCD 一个 8 字节，fc 在 pcd 偏移 2）
+    plc = _u32(0) + _u32(len(text)) + b"\x02\x00" + (fc + 0x800).to_bytes(4, "little") + b"\x00" * 2
+    clx = b"\x02" + _u32(len(plc)) + plc
+    doc[0x1A2:0x1A6] = _u32(0)
+    doc[0x1A6:0x1AA] = _u32(len(clx))
+    table = bytearray(clx)
+    if pad_table:
+        table += b"\x00" * (4096 - len(table))
+    return bytes(doc), bytes(table)
+
+
+def ole2_container(streams, sector=4096, mini=64, cutoff=4096):
+    """组装最小合法 OLE2：头 + 单扇区 FAT + 单扇区目录 + 普通流 + mini 容器 + miniFAT。
+
+    扇区 n 的内容位于文件 512 + n*sector 处；目录平铺 128 字节项，不走红黑树指针。
+    """
+    normal = {k: v for k, v in streams.items() if len(v) >= cutoff}
+    small = {k: v for k, v in streams.items() if 0 < len(v) < cutoff}
+    packed = bytearray()
+    units, starts = {}, {}
+    for name, v in small.items():
+        starts[name] = len(packed) // mini
+        packed += v + b"\x00" * (-len(v) % mini)
+    sector_bytes = {}  # sid -> 内容
+    fat = {}  # sid -> 下一 sid
+    sector_bytes[0] = None  # FAT 自身，稍后回填
+    sector_bytes[1] = None  # 目录
+    sid = 2
+    entries = {}
+    for name, v in normal.items():
+        starts[name] = sid
+        blocks = [v[i:i + sector] for i in range(0, max(len(v), 1), sector)]
+        for i, block in enumerate(blocks):
+            sector_bytes[sid + i] = block.ljust(sector, b"\x00")
+            fat[sid + i] = sid + i + 1 if i + 1 < len(blocks) else auto.END_OF_CHAIN
+        sid += len(blocks)
+    container_start = auto.END_OF_CHAIN
+    if packed:
+        container_start = sid
+        blocks = [packed[i:i + sector] for i in range(0, len(packed), sector)]
+        for i, block in enumerate(blocks):
+            sector_bytes[sid + i] = block.ljust(sector, b"\x00")
+            fat[sid + i] = sid + i + 1 if i + 1 < len(blocks) else auto.END_OF_CHAIN
+        sid += len(blocks)
+    minifat_start = auto.END_OF_CHAIN
+    if small:
+        minifat_start = sid
+        mf = bytearray()
+        for name, v in small.items():
+            count = -(-len(v) // mini)
+            for i in range(count):
+                mf += _u32(starts[name] + i + 1 if i + 1 < count else auto.END_OF_CHAIN)
+        sector_bytes[sid] = bytes(mf).ljust(sector, b"\xff")[:sector]
+        fat[sid] = auto.END_OF_CHAIN
+        sid += 1
+
+    def dir_entry(name, typ, start, size):
+        encoded = name.encode("utf-16-le")
+        e = bytearray(128)
+        e[:len(encoded)] = encoded
+        e[0x40:0x42] = (len(encoded) + 2).to_bytes(2, "little")
+        e[0x42] = typ
+        e[0x43] = 1
+        e[0x44:0x50] = b"\xff" * 12  # 左右子与孩子指针全部置空
+        e[0x74:0x78] = _u32(start)
+        e[0x78:0x7C] = _u32(size & 0xFFFFFFFF)
+        e[0x7C:0x80] = _u32(size >> 32)
+        return bytes(e)
+
+    d = bytearray()
+    d += dir_entry("Root Entry", 5, container_start, len(packed))
+    for name, v in streams.items():
+        d += dir_entry(name, 2, starts[name], len(v))
+    d += b"\x00" * (sector - len(d))
+    sector_bytes[1] = bytes(d)
+    fat[1] = auto.END_OF_CHAIN
+    f = bytearray(sector)
+    f[0:4] = _u32(0xFFFFFFFD)  # FATSECT
+    for k in range(sector // 4):
+        v = fat.get(k, auto.END_OF_CHAIN if k in sector_bytes else 0xFFFFFFFF)
+        f[4 * k:4 * k + 4] = _u32(v)
+    sector_bytes[0] = bytes(f)
+
+    header = bytearray(512)
+    header[0:8] = auto.OLE2_MAGIC
+    header[0x18:0x1A] = b">\x00"
+    header[0x1A:0x1C] = b"\x03\x00"
+    header[0x1E:0x20] = {512: 9, 4096: 12}[sector].to_bytes(2, "little")
+    header[0x20:0x22] = {64: 6, 128: 7}[mini].to_bytes(2, "little")
+    header[0x2C:0x30] = _u32(1)  # numFatSects
+    header[0x30:0x34] = _u32(1)  # firstDirSector
+    header[0x38:0x3C] = _u32(cutoff)
+    header[0x3C:0x40] = _u32(minifat_start)
+    header[0x40:0x44] = _u32(1 if small else 0)
+    header[0x44:0x48] = _u32(auto.END_OF_CHAIN)  # 无 DIFAT 链
+    header[0x48:0x4C] = _u32(0)
+    header[0x4C:0x50] = _u32(0)
+    for k in range(1, 109):
+        header[0x4C + 4 * k:0x50 + 4 * k] = b"\xff\xff\xff\xff"  # FREESECT
+    body = b"".join(sector_bytes[k] for k in sorted(sector_bytes))
+    return bytes(header) + body
+
+
+class Ole2Doc(unittest.TestCase):
+    """flk 忽略 format=docx 直接回 .doc 时的 Word97 回退：合成容器，不入库二进制。"""
+
+    paras = ["示例条例", "（2020年1月1日会议通过 根据2021年6月1日决定修正）",
+             "第一条　为了示例。", "第二条　正文​示例。"]
+    cleaned = ["示例条例", "（2020年1月1日会议通过 根据2021年6月1日决定修正）",
+               "第一条　为了示例。", "第二条　正文示例。"]
+
+    def npc(self, blob):
+        with patch.object(auto, "download", side_effect=[
+                b'{"data":{"url":"https://flkoss.obs-bj2.cucloud.cn/a.doc"}}', blob]):
+            return auto.npc_text("ab12")
+
+    def test_ole2_uncompressed_piece(self):
+        doc, table = ole2_doc_streams(self.paras)
+        blob = ole2_container({"WordDocument": doc, "1Table": table})
+        self.assertEqual(auto.ole2_text(blob), self.cleaned)
+        # 零宽在 ole2_text 已剔除；npc_text 出口保持与 docx 路径同形：段落以空行分隔
+        self.assertEqual(self.npc(blob), "\n\n".join(self.cleaned))
+
+    def test_ole2_compressed_piece(self):
+        doc, table = ole2_doc_streams(["Article One sample text.", "End."], compressed=True)
+        blob = ole2_container({"WordDocument": doc, "1Table": table})
+        self.assertEqual(auto.ole2_text(blob), ["Article One sample text.", "End."])
+
+    def test_ole2_soft_break_splits_line(self):
+        # \x0b 是 Word 软换行：塌行会复刻 docx 路径修过的行首条号塌陷，必须独立成行
+        doc, table = ole2_doc_streams(["第二条　上句\x0b下句行首"])
+        blob = ole2_container({"WordDocument": doc, "1Table": table})
+        self.assertEqual(auto.ole2_text(blob), ["第二条　上句", "下句行首"])
+
+    def test_ole2_mini_stream_table(self):
+        doc, table = ole2_doc_streams(self.paras, pad_table=False)
+        blob = ole2_container({"WordDocument": doc, "1Table": table})
+        self.assertLess(len(table), 4096)  # 确认走的是 miniFAT 路径
+        self.assertEqual(auto.ole2_text(blob), self.cleaned)
+
+    def test_ole2_mini_container_root_size_zero(self):
+        # WPS 真实回源文件形态：根条目大小写成 0，mini 容器链照旧承载数据，须按链读
+        doc, table = ole2_doc_streams(self.paras, pad_table=False)
+        blob = bytearray(ole2_container({"WordDocument": doc, "1Table": table}))
+        blob[512 + 4096 + 0x78:512 + 4096 + 0x80] = b"\x00" * 8  # 根条目声明大小清零，起始扇区不动
+        self.assertEqual(auto.ole2_text(bytes(blob)), self.cleaned)
+
+    def test_ole2_table_gate(self):
+        doc, table = ole2_doc_streams(["表格​\x07\x07\x07\x07行"])
+        blob = ole2_container({"WordDocument": doc, "1Table": table})
+        with self.assertRaises(ValueError) as caught:
+            auto.ole2_text(blob)
+        self.assertIn("含表格或嵌入对象", str(caught.exception))
+        doc, table = ole2_doc_streams(["域尾\x05标记"])
+        blob = ole2_container({"WordDocument": doc, "1Table": table})
+        with self.assertRaises(ValueError):
+            auto.ole2_text(blob)
+
+    def test_ole2_truncated_or_bad_fat_raises(self):
+        doc, table = ole2_doc_streams(self.paras)
+        blob = ole2_container({"WordDocument": doc, "1Table": table})
+        # 截掉后半：WordDocument 链走到文件外，必须抛，不得部分返回
+        for cut in (len(blob) - 4096, len(blob) // 2, 512 + 4096):
+            with self.assertRaises(ValueError):
+                auto.ole2_text(blob[:cut])
+        # 乱 FAT：把流起始扇区的后继改成越界编号
+        raw = bytearray(blob)
+        raw[512 + 4 * 3:512 + 4 * 3 + 4] = _u32(0x00FFFFFF)
+        with self.assertRaises(ValueError):
+            auto.ole2_text(bytes(raw))
+
+    def test_docx_zero_width_stripped(self):
+        body = ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                '<w:p><w:t>示例​条‌例﻿</w:t></w:p>'
+                '<w:p><w:t>第一条­　正文</w:t></w:p></w:document>')
+        self.assertEqual(self.npc(self.docx_bytes(body)), "示例条例\n\n第一条　正文")
+
+    @staticmethod
+    def docx_bytes(body):
+        data = auto.BytesIO()
+        with auto.ZipFile(data, "w") as z:
+            z.writestr("word/document.xml", body)
+        return data.getvalue()
 
 
 class MergeGate(unittest.TestCase):

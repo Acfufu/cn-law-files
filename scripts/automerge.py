@@ -64,39 +64,223 @@ def compact(text):
     return re.sub(r"\s+", "", text)
 
 
+# flk 的 download 接口对约 35% 的候选会忽略 format=docx，直接回源文件 .doc（OLE2 复合文档，
+# 魔数 D0CF11E0）。下面用纯标准库做保守的 Word97 正文提取：只认 piece table 的纯文本，
+# 见表格标记或嵌入对象一律拒，宁缺勿错。
+OLE2_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+# 零宽与软连字符：官方原文页常见隐形字符，会把题名劈成两段、卡住 flk_batch 的精确匹配，一并剔除。
+ZERO_WIDTH = re.compile("[\\u200b\\u200c\\u200d\\ufeff\\u00ad]")
+# 目录项固定 128 字节：名字（UTF-16LE，长度含终止符）在 0x40，类型 0x42，起始扇区 0x74，大小 0x78（低）/0x7C（高）。
+DIR_ENTRY = 128
+END_OF_CHAIN = 0xFFFFFFFE
+
+
+def _chain(fat, start, name):
+    """沿 FAT（或 miniFAT）串扇区链。越界、成环、遇保留扇区一律抛错，绝不吐半截内容。"""
+    out, seen = [], set()
+    sect = start
+    while sect != END_OF_CHAIN:
+        require(sect < len(fat), f"旧版 Word {name} 扇区越界（文件截断）")
+        require(sect not in seen, f"旧版 Word {name} 扇区成环")
+        require(sect < 0xFFFFFA00, f"旧版 Word {name} 链上有保留扇区")
+        seen.add(sect)
+        out.append(sect)
+        sect = fat[sect]
+    return out
+
+
+def ole2_streams(data):
+    """解析 OLE2 复合文档，返回 {流名: 字节}。截断、乱链、数量不符必抛，绝不返回部分结果。"""
+    require(data[:8] == OLE2_MAGIC, "旧版 Word 魔数不符")
+    require(len(data) >= 512, "旧版 Word 头部不完整")
+
+    def u16(offset):
+        return int.from_bytes(data[offset:offset + 2], "little")
+
+    def u32(offset):
+        return int.from_bytes(data[offset:offset + 4], "little")
+
+    sector_shift = u16(0x1E)
+    require(7 <= sector_shift <= 16, "旧版 Word 扇区尺寸非法")
+    sector = 1 << sector_shift
+    mini = 1 << u16(0x20) if u16(0x20) else 64
+    mini_cutoff = u32(0x38)
+    require(mini_cutoff > 0, "旧版 Word mini 阈值非法")
+
+    def sect(n):  # 第 n 个扇区内容：扇区 0 从头 512 字节之后算起；文件末尾允许不足整扇区
+        lo = 512 + n * sector
+        require(lo < len(data), "旧版 Word 扇区越界（文件截断）")
+        return data[lo:lo + sector]
+
+    # FAT 位置：头部 DIFAT 表 109 项，超出部分按 numDifat 沿 DIFAT 扇区链补齐。
+    fat_sects = []
+    for i in range(109):
+        v = u32(0x4C + 4 * i)
+        if v >= 0xFFFFFA00:  # FREESECT/ENDOFCHAIN 等保留值即表尾
+            break
+        fat_sects.append(v)
+    difat = u32(0x44)
+    for _ in range(u32(0x48)):
+        block = sect(difat)
+        for k in range((sector - 8) // 4):  # 末尾 8 字节是 [DIFSECT 计数][下一扇区]
+            v = int.from_bytes(block[4 * k:4 * k + 4], "little")
+            if v < 0xFFFFFA00:
+                fat_sects.append(v)
+        difat = int.from_bytes(block[sector - 4:sector], "little")
+    require(u32(0x2C) == len(fat_sects), "旧版 Word FAT 扇区数不符")
+    fat = []
+    for s in fat_sects:
+        block = sect(s)
+        fat.extend(int.from_bytes(block[4 * k:4 * k + 4], "little") for k in range(sector // 4))
+
+    # 目录：按链顺序平铺读所有 128 字节项，不依赖红黑树指针。
+    dir_bytes = b"".join(sect(s) for s in _chain(fat, u32(0x30), "目录"))
+    entries, root = {}, None
+    for i in range(len(dir_bytes) // DIR_ENTRY):
+        e = dir_bytes[i * DIR_ENTRY:(i + 1) * DIR_ENTRY]
+        nlen = int.from_bytes(e[0x40:0x42], "little")
+        if not 4 <= nlen <= 64 or nlen % 2:  # 名字为 UTF-16LE，长度含终止符，至少两字符宽
+            continue
+        try:
+            name = e[:nlen - 2].decode("utf-16-le")
+        except UnicodeDecodeError:
+            continue
+        size = int.from_bytes(e[0x78:0x7C], "little") | int.from_bytes(e[0x7C:0x80], "little") << 32
+        start = int.from_bytes(e[0x74:0x78], "little")
+        if e[0x42] in (1, 5):  # 根存储规范值是 5，1 为旧值保留位，两种都认
+            root = (start, size)
+        elif e[0x42] == 2:
+            entries[name] = (start, size)
+    require(root or any(n in entries for n in ("WordDocument", "0Table", "1Table")),
+            "旧版 Word 目录无有效条目")
+
+    out = {}
+    for name, (start, size) in entries.items():
+        if not size:  # 空流（占位条目常见 NOSTREAM 起点）直接给空字节
+            out[name] = b""
+        elif size >= mini_cutoff:
+            out[name] = b"".join(sect(s) for s in _chain(fat, start, name))[:size]
+    if not any(0 < size < mini_cutoff for _, size in entries.values()):
+        return out
+    # 小于阈值的流走 mini 容器 + miniFAT；容器本身按 FAT 链从根条目起始扇区读出。
+    require(root, "旧版 Word 缺根目录项")
+    # WPS 等生成器可能把根条目大小写成 0 而 mini 容器链照旧承载数据，按整链读，不按声明大小裁剪。
+    mini_container = b"".join(sect(s) for s in _chain(fat, root[0], "mini 容器"))
+    first_mini = u32(0x3C)
+    require(first_mini < 0xFFFFFA00, "旧版 Word 缺 miniFAT")
+    minifat = []
+    for s in _chain(fat, first_mini, "miniFAT"):
+        block = sect(s)
+        minifat.extend(int.from_bytes(block[4 * k:4 * k + 4], "little") for k in range(sector // 4))
+    for name, (start, size) in entries.items():
+        if size >= mini_cutoff or not size:
+            continue
+        buf = bytearray()
+        for unit in _chain(minifat, start, f"mini 流 {name}"):
+            require(unit * mini < len(mini_container), "旧版 Word mini 流越界（文件截断）")
+            buf += mini_container[unit * mini:(unit + 1) * mini]
+        require(len(buf) >= size, "旧版 Word mini 流不完整")
+        out[name] = bytes(buf[:size])
+    return out
+
+
+def ole2_text(data):
+    """保守的 Word97 .doc 正文提取，按 \r 与软换行 \x0b 切分，返回行级段落列表；复杂排版一律拒。
+
+    闸门与 docx 路径对应：docx 用 complex_tags 标签集判表格、图、嵌入对象等，
+    Word97 没有等价标签，改用 piece table 文本里的 0x07 单元格/行标记（≥4 个即表格）
+    与 0x05 域结束符；docx 的正文过大闸在纯文本上没有等价物，由 download 的 LIMIT 兜底。
+    """
+    streams = ole2_streams(data)
+    doc = streams.get("WordDocument")
+    require(doc, "旧版 Word 缺 WordDocument 流")
+    require(len(doc) >= 0x1AA, "旧版 Word FIB 不完整")
+    table = streams.get("1Table" if int.from_bytes(doc[0x0A:0x0C], "little") & 0x0200 else "0Table")
+    require(table, "旧版 Word 缺 Table 流")
+
+    fc_clx = int.from_bytes(doc[0x1A2:0x1A6], "little")
+    lcb_clx = int.from_bytes(doc[0x1A6:0x1AA], "little")
+    require(0 < lcb_clx <= len(table) - fc_clx, "旧版 Word Clx 越界")
+    clx = table[fc_clx:fc_clx + lcb_clx]
+    i = 0
+    while i < len(clx) and clx[i] == 1:  # Prc 预置块：0x01 + u16 cb + cb 字节，逐个跳过
+        require(i + 3 <= len(clx), "旧版 Word Prc 头越界")
+        i += 3 + int.from_bytes(clx[i + 1:i + 3], "little")
+    require(i + 5 <= len(clx) and clx[i] == 2, "旧版 Word 无 PlcPcd 片表")
+    lcb = int.from_bytes(clx[i + 1:i + 5], "little")
+    require(i + 5 + lcb <= len(clx) and lcb >= 16 and (lcb - 4) % 12 == 0, "旧版 Word PlcPcd 长度非法")
+    plc = clx[i + 5:i + 5 + lcb]
+    n = (lcb - 4) // 12
+    cps = [int.from_bytes(plc[4 * k:4 * k + 4], "little") for k in range(n + 1)]
+    require(cps[0] == 0 and all(b > a for a, b in zip(cps, cps[1:])), "旧版 Word 片表 CP 非递增")
+
+    pieces = []
+    for k in range(n):
+        pcd = plc[4 * (n + 1) + 8 * k:4 * (n + 1) + 8 * k + 8]
+        fc = int.from_bytes(pcd[2:6], "little")
+        count = cps[k + 1] - cps[k]
+        offset = fc & 0x3FFFFFFF
+        if fc & 0x40000000:  # fCompressed：cp1252 单字节，偏移即 fc 低 30 位
+            require(offset + count <= len(doc), "旧版 Word 压缩片越界（文件截断）")
+            pieces.append(doc[offset:offset + count].decode("cp1252"))
+        else:  # UTF-16LE，偏移即 fc 低 30 位（已在真实回源文件上核验）
+            require(offset + count * 2 <= len(doc), "旧版 Word 非压缩片越界（文件截断）")
+            pieces.append(doc[offset:offset + count * 2].decode("utf-16-le"))
+    raw = "".join(pieces)
+    require(raw, "旧版 Word 片表没有文本")
+    require(raw.count("\x07") < 4 and "\x05" not in raw, "旧版 Word 含表格或嵌入对象，复杂排版需另行处理")
+    out = []
+    for para in raw.split("\r"):
+        # \x0b 是 Word 软换行：与 docx 路径的 w:br 同理，必须换行，否则行首条号会塌段。
+        for chunk in para.replace("\x0b", "\n").split("\n"):
+            chunk = ZERO_WIDTH.sub("", "".join(c for c in chunk if c == "\t" or ord(c) >= 0x20)).strip()
+            if chunk:
+                out.append(chunk)
+    require(out, "旧版 Word 没有可读段落")
+    return out
+
+
 def npc_text(identifier):
-    """Extract plain paragraphs only. Leave complex documents to a separate PR."""
+    """Extract plain paragraphs only. Leave complex documents to a separate PR.
+    flk 回 .doc（OLE2）而非 docx 时走 ole2_text 的 Word97 保守提取，其余 zip 异常照旧拒绝。"""
     require(re.fullmatch(r"[a-fA-F0-9]+", identifier), "详情编号无效")
     api = "https://flk.npc.gov.cn/law-search/download/pc?format=docx&bbbs="
     file = json.loads(download(api + identifier + "&fileId="))["data"]["url"]
     require(file.startswith("https://flkoss.obs-bj2.cucloud.cn/"), "下载地址异常")
+    blob = download(file)
+    from_ole2 = False
     try:
-        with ZipFile(BytesIO(download(file))) as z:
+        with ZipFile(BytesIO(blob)) as z:
             require(z.getinfo("word/document.xml").file_size <= LIMIT, "正文过大")
             xml = ET.fromstring(z.read("word/document.xml"))
     except (BadZipFile, zlib.error) as exc:
-        raise ValueError(f"来源文件不是可解压的完整 zip（疑似旧版 .doc 伪装 .docx 或条目损坏），"
-                         f"需另行处理：{exc}") from exc
+        if not blob.startswith(OLE2_MAGIC):
+            raise ValueError(f"来源文件不是可解压的完整 zip（疑似旧版 .doc 伪装 .docx 或条目损坏），"
+                             f"需另行处理：{exc}") from exc
+        paragraphs = ole2_text(blob)  # 服务器忽略了 format=docx，原样回了 Word97
+        from_ole2 = True
     except ET.ParseError as exc:
         raise ValueError(f"word/document.xml 不是合法 XML，需另行处理：{exc}") from exc
     except RuntimeError as exc:
         raise ValueError(f"来源文件的 zip 形态无法读取（加密条目、AES／强加密或不支持的版本号），"
                          f"需另行处理：{exc}") from exc
-    ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-    complex_tags = {"tbl", "drawing", "object", "pict", "footnoteReference", "endnoteReference",
-                    "altChunk", "numPr", "del", "ins", "sym", "fldSimple", "instrText", "oMath"}
-    require(not any(el.tag.split("}")[-1] in complex_tags for el in xml.iter()), "复杂排版需另行处理")
-    paragraphs = []
-    for p in xml.iter(ns + "p"):
-        buf = []
-        for el in p.iter():
-            tag = el.tag.split("}")[-1]
-            if tag == "t":
-                buf.append(el.text or "")
-            elif tag in ("br", "cr"):
-                buf.append("\n")
-        paragraphs.append("".join(buf))
-    lines = [chunk.strip() for para in paragraphs for chunk in para.split("\n") if chunk.strip()]
+    if not from_ole2:
+        ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+        complex_tags = {"tbl", "drawing", "object", "pict", "footnoteReference", "endnoteReference",
+                        "altChunk", "numPr", "del", "ins", "sym", "fldSimple", "instrText", "oMath"}
+        require(not any(el.tag.split("}")[-1] in complex_tags for el in xml.iter()), "复杂排版需另行处理")
+        paragraphs = []
+        for p in xml.iter(ns + "p"):
+            buf = []
+            for el in p.iter():
+                tag = el.tag.split("}")[-1]
+                if tag == "t":
+                    buf.append(el.text or "")
+                elif tag in ("br", "cr"):
+                    buf.append("\n")
+            paragraphs.append("".join(buf))
+    lines = [s for s in (ZERO_WIDTH.sub("", chunk).strip()
+                         for para in paragraphs for chunk in para.split("\n")) if s]
     text = "\n\n".join(lines)
     require(text and "附件" not in text, "空文档或含附件线索")
     return text
