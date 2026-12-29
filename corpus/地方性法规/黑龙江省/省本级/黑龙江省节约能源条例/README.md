@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2018-06-28](versions/2018-06-28.md) | 文件名日期 | 黑龙江省节约能源条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016ed4c114bd41e0>) |
 | [2018-04-26](versions/2018-04-26.md) | 文件名日期 | 黑龙江省节约能源条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebfd32b785cf1>) |
-| [2008-12-19](versions/2008-12-19.md) | 文件名日期 | 黑龙江省节约能源条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e2f18121ed>) |
+| [2008-12-19](versions/2008-12-19.md) | 通过日期 | 黑龙江省节约能源条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e2f18121ed>) |
