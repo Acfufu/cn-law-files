@@ -12,15 +12,15 @@
   },
   "artifacts": {
     "dist/article_index.jsonl": {
-      "sha256": "35e0a363700c6e1eaeb4cb81f6d5d718f7c6b4b15201b2442849bbcea1d6775a",
-      "bytes": 48193460
+      "sha256": "050bbc206f0746891ed39c0cbaceec5b62b3e1035fe58c1dbd257a054a0319cd",
+      "bytes": 50368199
     },
     "dist/version_lock.jsonl": {
-      "sha256": "2e1d302025d9b9034d325f41b27b17a5ceaf8847714105a891783d251c6433f4",
-      "bytes": 12745644
+      "sha256": "eaa4c772c081239d4a0860c95d2bd7a9188693e3987dc974080d0c2d1c222241",
+      "bytes": 12951012
     },
     "dist/summary.json": {
-      "sha256": "f068110409424eeea902c0697dc042a97dbedcd42444f349e405dbc99635c974",
+      "sha256": "1c52d8b6e43cfa409fed7c9041ac3431d4147dc492e5ca2ead6e4fff0165571e",
       "bytes": 2659
     },
     "dist/manifest.fragment.json": {
@@ -32,7 +32,7 @@
       "bytes": 908
     },
     "dist/README.md": {
-      "sha256": "e30a45285a7ba65940a18d6cba68d7720a4dba7cb87338d70d31ef4218c28dee",
+      "sha256": "3c3e5acdbf73f7e8c78c795251e9588dd6a7b2e8ec415b9edf9fa2e2dd27b62b",
       "bytes": 2071
     },
     "dist/corpus/admin_litigation_filing_period_interp/第001条.md": {

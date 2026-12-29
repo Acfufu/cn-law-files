@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-07-31](versions/2026-07-31.md) | 文件名日期 | 江苏省水污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a06bb032da389a>) |
 | [2021-09-29](versions/2021-09-29.md) | 文件名日期 | 江苏省水污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017ccb08f6384f06>) |
-| [2020-11-27](versions/2020-11-27.md) | 文件名日期 | 江苏省水污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808176f4df370176f5b6604901ca>) |
+| [2020-11-27](versions/2020-11-27.md) | 通过日期 | 江苏省水污染防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff80808176f4df370176f5b6604901ca>) |
