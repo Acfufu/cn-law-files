@@ -8,4 +8,4 @@
 | [2022-03-31](versions/2022-03-31.md) | 文件名日期 | 湖北省林地管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817fd9834101806008371e4177>) |
 | [2021-07-30](versions/2021-07-30.md) | 文件名日期 | 湖北省林地管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817b826c87017b86e625fb0909>) |
 | [2017-11-29](versions/2017-11-29.md) | 文件名日期 | 湖北省林地管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eb14ce97961c7>) |
-| [2016-12-01](versions/2016-12-01.md) | 文件名日期 | 湖北省林地管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161286cd1da2b32>) |
+| [2016-12-01](versions/2016-12-01.md) | 修正日期 | 湖北省林地管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161286cd1da2b32>) |
