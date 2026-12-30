@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-08-01](versions/2026-08-01.md) | 文件名日期 | 河南省森林防火条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a040ddb21b7edc>) |
 | [2018-09-30](versions/2018-09-30.md) | 文件名日期 | 河南省森林防火条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebff5620c64f8>) |
-| [2011-11-25](versions/2011-11-25.md) | 文件名日期 | 河南省森林防火条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e9bde12924>) |
+| [2011-11-25](versions/2011-11-25.md) | 通过日期 | 河南省森林防火条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e9bde12924>) |
