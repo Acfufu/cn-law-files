@@ -6,5 +6,5 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-07-30](versions/2026-07-30.md) | 修正日期 | 湖北省湖泊保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a040d218a045a2>) |
 | [2022-11-25](versions/2022-11-25.md) | 修正日期 | 湖北省湖泊保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff808181842c261c018552898c41641a>) |
-| [2021-09-29](versions/2021-09-29.md) | 文件名日期 | 湖北省湖泊保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc5e236863cd9>) |
+| [2021-09-29](versions/2021-09-29.md) | 修正日期 | 湖北省湖泊保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc5e236863cd9>) |
 | [2012-05-30](versions/2012-05-30.md) | 通过日期 | 湖北省湖泊保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161282c4f176f68>) |

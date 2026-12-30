@@ -7,4 +7,4 @@
 | [2020-09-25](versions/2020-09-25.md) | 文件名日期 | 贵州省风景名胜区条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f1276019300dd4a3d474b>) |
 | [2018-12-18](versions/2018-12-18.md) | 文件名日期 | 贵州省风景名胜区条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb8fe9f4196e>) |
 | [2017-11-30](versions/2017-11-30.md) | 文件名日期 | 贵州省风景名胜区条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf0d308a3c2a>) |
-| [2007-09-24](versions/2007-09-24.md) | 文件名日期 | 贵州省风景名胜区条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d97fad1866>) |
+| [2007-09-24](versions/2007-09-24.md) | 通过日期 | 贵州省风景名胜区条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d97fad1866>) |
