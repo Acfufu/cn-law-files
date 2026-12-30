@@ -7,4 +7,4 @@
 | [2021-09-29](versions/2021-09-29.md) | 文件名日期 | 江苏省特种行业治安管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017ccb2f72e75bfe>) |
 | [2019-03-29](versions/2019-03-29.md) | 文件名日期 | 江苏省特种行业治安管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb112b957739>) |
 | [2017-06-03](versions/2017-06-03.md) | 文件名日期 | 江苏省特种行业治安管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016128925bbc48fa>) |
-| [2009-11-23](versions/2009-11-23.md) | 文件名日期 | 江苏省特种行业治安管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cb896a0bd9>) |
+| [2009-11-23](versions/2009-11-23.md) | 通过日期 | 江苏省特种行业治安管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cb896a0bd9>) |

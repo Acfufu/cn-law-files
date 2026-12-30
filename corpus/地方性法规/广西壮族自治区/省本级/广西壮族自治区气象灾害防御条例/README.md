@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-03-25](versions/2026-03-25.md) | 文件名日期 | 广西壮族自治区气象灾害防御条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819cf9f6cf019d3dd4133b00c2>) |
 | [2018-09-30](versions/2018-09-30.md) | 修正日期 | 广西壮族自治区气象灾害防御条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eb14cb27c61b9>) |
-| [2016-11-30](versions/2016-11-30.md) | 文件名日期 | 广西壮族自治区气象灾害防御条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb5cad9653032>) |
+| [2016-11-30](versions/2016-11-30.md) | 修正日期 | 广西壮族自治区气象灾害防御条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eb5cad9653032>) |
