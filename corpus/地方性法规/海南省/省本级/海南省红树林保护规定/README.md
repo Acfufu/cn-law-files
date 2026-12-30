@@ -7,4 +7,4 @@
 | [2023-11-24](versions/2023-11-24.md) | 修正日期 | 海南省红树林保护规定 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081818c24df58018c90aa306b7e74>) |
 | [2020-06-16](versions/2020-06-16.md) | 文件名日期 | 海南省红树林保护规定 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808172b5fee801730d17896d2513>) |
 | [2017-11-30](versions/2017-11-30.md) | 文件名日期 | 海南省红树林保护规定 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba379c90631d>) |
-| [2011-07-22](versions/2011-07-22.md) | 文件名日期 | 海南省红树林保护规定 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f27cd1e5b>) |
+| [2011-07-22](versions/2011-07-22.md) | 修订日期 | 海南省红树林保护规定 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285f27cd1e5b>) |

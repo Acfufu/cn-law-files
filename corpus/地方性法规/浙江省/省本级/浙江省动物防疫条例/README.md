@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2021-07-30](versions/2021-07-30.md) | 修订日期 | 浙江省动物防疫条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081817b14a0ad017b1a599bec0fd0>) |
 | [2017-11-30](versions/2017-11-30.md) | 修正日期 | 浙江省动物防疫条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb9b55f71c74>) |
-| [2011-11-25](versions/2011-11-25.md) | 文件名日期 | 浙江省动物防疫条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285955ce18b8>) |
+| [2011-11-25](versions/2011-11-25.md) | 修正日期 | 浙江省动物防疫条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285955ce18b8>) |

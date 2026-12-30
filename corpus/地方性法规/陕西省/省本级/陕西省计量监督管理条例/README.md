@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2021-09-29](versions/2021-09-29.md) | 文件名日期 | 陕西省计量监督管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54ab8019ffa8d093e1acc>) |
 | [2017-11-30](versions/2017-11-30.md) | 文件名日期 | 陕西省计量监督管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808081736ba7420174341b4c6979a9>) |
-| [2015-05-28](versions/2015-05-28.md) | 文件名日期 | 陕西省计量监督管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba48687a645a>) |
+| [2015-05-28](versions/2015-05-28.md) | 修正日期 | 陕西省计量监督管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016eba48687a645a>) |
