@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2025-05-30](versions/2025-05-30.md) | 文件名日期 | 江苏省公路条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197c3c8baca3b7c>) |
 | [2021-05-27](versions/2021-05-27.md) | 文件名日期 | 江苏省公路条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a3688323f01df>) |
-| [2012-01-12](versions/2012-01-12.md) | 文件名日期 | 江苏省公路条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f820169c31a2e936be0>) |
+| [2012-01-12](versions/2012-01-12.md) | 修正日期 | 江苏省公路条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=2c90e5ba692e7f820169c31a2e936be0>) |

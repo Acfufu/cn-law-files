@@ -7,6 +7,6 @@
 | [2026-07-31](versions/2026-07-31.md) | 修正日期 | 江苏省固体废物污染环境防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a06bb553dc47f7>) |
 | [2024-11-28](versions/2024-11-28.md) | 修订日期 | 江苏省固体废物污染环境防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff808181927f12760194167453206544>) |
 | [2018-03-28](versions/2018-03-28.md) | 修正日期 | 江苏省固体废物污染环境防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec06f30b97ce3>) |
-| [2017-06-03](versions/2017-06-03.md) | 文件名日期 | 江苏省固体废物污染环境防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808171ba0ccc0171be94d0e702a9>) |
+| [2017-06-03](versions/2017-06-03.md) | 修正日期 | 江苏省固体废物污染环境防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff80808171ba0ccc0171be94d0e702a9>) |
 | [2012-01-12](versions/2012-01-12.md) | 文件名日期 | 江苏省固体废物污染环境防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819014e99a01903983d50d4f9f>) |
 | [2009-09-23](versions/2009-09-23.md) | 文件名日期 | 江苏省固体废物污染环境防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819014ec3f019038bf32432750>) |
