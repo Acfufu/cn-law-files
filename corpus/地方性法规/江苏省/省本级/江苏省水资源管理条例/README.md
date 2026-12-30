@@ -8,4 +8,4 @@
 | [2021-09-29](versions/2021-09-29.md) | 文件名日期 | 江苏省水资源管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817cbadfae017ccab6fcfb4a5c>) |
 | [2018-11-23](versions/2018-11-23.md) | 文件名日期 | 江苏省水资源管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb9f51c01d19>) |
 | [2017-06-03](versions/2017-06-03.md) | 修正日期 | 江苏省水资源管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612891371147e0>) |
-| [2003-08-15](versions/2003-08-15.md) | 文件名日期 | 江苏省水资源管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612889a2724076>) |
+| [2003-08-15](versions/2003-08-15.md) | 修订日期 | 江苏省水资源管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612889a2724076>) |
