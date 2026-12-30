@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2018-06-28](versions/2018-06-28.md) | 文件名日期 | 黑龙江省农村公路条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb2b00a47bd7>) |
 | [2018-04-26](versions/2018-04-26.md) | 文件名日期 | 黑龙江省农村公路条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0a92b6f07a2>) |
-| [2010-12-17](versions/2010-12-17.md) | 文件名日期 | 黑龙江省农村公路条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eaec142a74>) |
+| [2010-12-17](versions/2010-12-17.md) | 通过日期 | 黑龙江省农村公路条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127eaec142a74>) |
