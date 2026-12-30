@@ -7,4 +7,4 @@
 | [2025-12-03](versions/2025-12-03.md) | 文件名日期 | 海南省村民委员会选举办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819b697220019b73a9d5560fdb>) |
 | [2021-12-30](versions/2021-12-30.md) | 文件名日期 | 海南省村民委员会选举办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817e8f9b80017e965b05647bed>) |
 | [2020-09-03](versions/2020-09-03.md) | 修正日期 | 海南省村民委员会选举办法 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff80808174681d4a01746cfefa970d0a>) |
-| [2015-05-27](versions/2015-05-27.md) | 文件名日期 | 海南省村民委员会选举办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285aa82d1a05>) |
+| [2015-05-27](versions/2015-05-27.md) | 修正日期 | 海南省村民委员会选举办法 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285aa82d1a05>) |

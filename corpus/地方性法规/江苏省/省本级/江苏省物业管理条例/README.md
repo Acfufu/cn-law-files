@@ -7,4 +7,4 @@
 | [2021-09-29](versions/2021-09-29.md) | 文件名日期 | 江苏省物业管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817cbae136017ccb1bc36f505e>) |
 | [2020-11-27](versions/2020-11-27.md) | 文件名日期 | 江苏省物业管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808175265dd40176d125f1cb4855>) |
 | [2018-03-28](versions/2018-03-28.md) | 修正日期 | 江苏省物业管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0a72b980726>) |
-| [2012-11-29](versions/2012-11-29.md) | 文件名日期 | 江苏省物业管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016eea2193d60039>) |
+| [2012-11-29](versions/2012-11-29.md) | 修订日期 | 江苏省物业管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816ecb2302016eea2193d60039>) |
