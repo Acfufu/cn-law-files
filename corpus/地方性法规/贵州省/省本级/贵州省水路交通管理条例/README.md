@@ -7,4 +7,4 @@
 | [2026-07-29](versions/2026-07-29.md) | 文件名日期 | 贵州省水路交通管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a05ae027b65ee1>) |
 | [2025-05-29](versions/2025-05-29.md) | 修订日期 | 贵州省水路交通管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff808181971b86bf0197778449e83434>) |
 | [2017-11-30](versions/2017-11-30.md) | 文件名日期 | 贵州省水路交通管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf2b040240bd>) |
-| [2007-09-24](versions/2007-09-24.md) | 文件名日期 | 贵州省水路交通管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d59aaa1497>) |
+| [2007-09-24](versions/2007-09-24.md) | 通过日期 | 贵州省水路交通管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127d59aaa1497>) |

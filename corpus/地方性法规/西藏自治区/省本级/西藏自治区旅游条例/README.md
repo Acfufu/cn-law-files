@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2021-09-29](versions/2021-09-29.md) | 文件名日期 | 西藏自治区旅游条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817cdd480b017cdddc106e061a>) |
 | [2019-08-06](versions/2019-08-06.md) | 文件名日期 | 西藏自治区旅游条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eab6ec13e176d>) |
-| [2016-11-30](versions/2016-11-30.md) | 文件名日期 | 西藏自治区旅游条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612862cd6b21da>) |
+| [2016-11-30](versions/2016-11-30.md) | 修订日期 | 西藏自治区旅游条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612862cd6b21da>) |

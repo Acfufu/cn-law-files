@@ -7,5 +7,5 @@
 | [2026-01-12](versions/2026-01-12.md) | 修正日期 | 青海省物业管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081819b697249019bd91ed316572e>) |
 | [2023-11-29](versions/2023-11-29.md) | 文件名日期 | 青海省物业管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818d170bdb018d1b49f41f1039>) |
 | [2022-01-13](versions/2022-01-13.md) | 修正日期 | 青海省物业管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081817e8f99c0017e9a6aacfa5e0c>) |
-| [2020-07-22](versions/2020-07-22.md) | 文件名日期 | 青海省物业管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808081736ba742017410b9f1ea5ff8>) |
+| [2020-07-22](versions/2020-07-22.md) | 修正日期 | 青海省物业管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff808081736ba742017410b9f1ea5ff8>) |
 | [2015-03-27](versions/2015-03-27.md) | 文件名日期 | 青海省物业管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f962d63a17>) |
