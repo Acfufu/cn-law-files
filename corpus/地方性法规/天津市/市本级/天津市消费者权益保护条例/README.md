@@ -5,4 +5,4 @@
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
 | [2018-11-21](versions/2018-11-21.md) | 文件名日期 | 天津市消费者权益保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbcc0bf826c2>) |
-| [2012-05-09](versions/2012-05-09.md) | 文件名日期 | 天津市消费者权益保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef93eb0ec37ae>) |
+| [2012-05-09](versions/2012-05-09.md) | 修正日期 | 天津市消费者权益保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef93eb0ec37ae>) |

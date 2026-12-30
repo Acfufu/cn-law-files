@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2019-06-21](versions/2019-06-21.md) | 文件名日期 | 贵阳市南明河保护管理办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec0caeb92112c>) |
 | [2017-06-29](versions/2017-06-29.md) | 文件名日期 | 贵阳市南明河保护管理办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016efd4cc9e93e55>) |
-| [2003-11-22](versions/2003-11-22.md) | 文件名日期 | 贵阳市南明河保护管理办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612819bd7b5aa0>) |
+| [2003-11-22](versions/2003-11-22.md) | 批准日期 | 贵阳市南明河保护管理办法 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612819bd7b5aa0>) |
