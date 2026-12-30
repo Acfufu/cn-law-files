@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-07-30](versions/2026-07-30.md) | 修正日期 | 湖北省旅游条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a040d40b077de5>) |
 | [2017-11-29](versions/2017-11-29.md) | 文件名日期 | 湖北省旅游条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eb138504d5df7>) |
-| [2015-04-01](versions/2015-04-01.md) | 文件名日期 | 湖北省旅游条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b5dce29de>) |
+| [2015-04-01](versions/2015-04-01.md) | 修订日期 | 湖北省旅游条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161286b5dce29de>) |

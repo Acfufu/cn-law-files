@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2025-01-14](versions/2025-01-14.md) | 文件名日期 | 江苏省粮食流通条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f127601953c26e57f2101>) |
 | [2021-09-29](versions/2021-09-29.md) | 文件名日期 | 江苏省粮食流通条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817cbae2b2017cc9c51d2f4b2d>) |
-| [2020-01-09](versions/2020-01-09.md) | 文件名日期 | 江苏省粮食流通条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703c6e11c853ba>) |
+| [2020-01-09](versions/2020-01-09.md) | 通过日期 | 江苏省粮食流通条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816fbc57c101703c6e11c853ba>) |
