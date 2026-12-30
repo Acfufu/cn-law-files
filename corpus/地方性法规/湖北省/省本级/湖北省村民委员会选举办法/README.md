@@ -7,4 +7,4 @@
 | [2026-07-30](versions/2026-07-30.md) | 文件名日期 | 湖北省村民委员会选举办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a03292cb22257d>) |
 | [2021-11-26](versions/2021-11-26.md) | 文件名日期 | 湖北省村民委员会选举办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817ddb1774017ddc2eabf90322>) |
 | [2019-11-29](versions/2019-11-29.md) | 文件名日期 | 湖北省村民委员会选举办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816facb59c016fb2685b4f09fb>) |
-| [2011-05-26](versions/2011-05-26.md) | 文件名日期 | 湖北省村民委员会选举办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285d26181c62>) |
+| [2011-05-26](versions/2011-05-26.md) | 修订日期 | 湖北省村民委员会选举办法 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285d26181c62>) |

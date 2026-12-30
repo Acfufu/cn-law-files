@@ -7,4 +7,4 @@
 | [2022-11-30](versions/2022-11-30.md) | 文件名日期 | 广东省湿地保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181842c261c0185055d2b7b78f8>) |
 | [2020-11-27](versions/2020-11-27.md) | 文件名日期 | 广东省湿地保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808081752b7d430176608b6b357688>) |
 | [2018-11-29](versions/2018-11-29.md) | 文件名日期 | 广东省湿地保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf7fbc335341>) |
-| [2014-09-25](versions/2014-09-25.md) | 文件名日期 | 广东省湿地保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612846ece4060a>) |
+| [2014-09-25](versions/2014-09-25.md) | 修正日期 | 广东省湿地保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612846ece4060a>) |
