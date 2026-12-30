@@ -7,5 +7,5 @@
 | [2026-07-31](versions/2026-07-31.md) | 文件名日期 | 浙江省城市市容和环境卫生管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a064ef3a70097b>) |
 | [2021-09-30](versions/2021-09-30.md) | 文件名日期 | 浙江省城市市容和环境卫生管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817c92e0b4017ca1b0a8b303a6>) |
 | [2018-11-30](versions/2018-11-30.md) | 文件名日期 | 浙江省城市市容和环境卫生管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb42d7e10168>) |
-| [2017-09-30](versions/2017-09-30.md) | 文件名日期 | 浙江省城市市容和环境卫生管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf3844734430>) |
+| [2017-09-30](versions/2017-09-30.md) | 修正日期 | 浙江省城市市容和环境卫生管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf3844734430>) |
 | [2011-12-13](versions/2011-12-13.md) | 文件名日期 | 浙江省城市市容和环境卫生管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285c4e481b91>) |

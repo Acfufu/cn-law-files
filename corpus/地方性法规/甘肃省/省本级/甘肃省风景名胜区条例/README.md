@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-07-30](versions/2026-07-30.md) | 修正日期 | 甘肃省风景名胜区条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081819ff54a6401a04210aeba0a51>) |
 | [2018-07-28](versions/2018-07-28.md) | 文件名日期 | 甘肃省风景名胜区条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5ba64fa820601657a5f75fa0a8d>) |
-| [2014-09-26](versions/2014-09-26.md) | 文件名日期 | 甘肃省风景名胜区条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fcab033da6>) |
+| [2014-09-26](versions/2014-09-26.md) | 通过日期 | 甘肃省风景名胜区条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127fcab033da6>) |
