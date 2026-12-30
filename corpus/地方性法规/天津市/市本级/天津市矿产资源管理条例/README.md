@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2018-12-14](versions/2018-12-14.md) | 文件名日期 | 天津市矿产资源管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec005a147689b>) |
 | [2018-09-29](versions/2018-09-29.md) | 文件名日期 | 天津市矿产资源管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebb933ec91a35>) |
-| [2012-05-09](versions/2012-05-09.md) | 文件名日期 | 天津市矿产资源管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef90ff1ac3609>) |
+| [2012-05-09](versions/2012-05-09.md) | 修正日期 | 天津市矿产资源管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef90ff1ac3609>) |

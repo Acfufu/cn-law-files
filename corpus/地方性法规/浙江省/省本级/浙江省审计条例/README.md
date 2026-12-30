@@ -5,5 +5,5 @@
 | 版本 | 日期依据 | 当时名称 | 文号 | 校对状态 | 官方原文 |
 | --- | --- | --- | --- | --- | --- |
 | [2023-07-28](versions/2023-07-28.md) | 文件名日期 | 浙江省审计条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80818189e35e49018a0257f9b940ee>) |
-| [2017-11-30](versions/2017-11-30.md) | 文件名日期 | 浙江省审计条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbcbd95226b5>) |
+| [2017-11-30](versions/2017-11-30.md) | 修正日期 | 浙江省审计条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbcbd95226b5>) |
 | [2015-03-27](versions/2015-03-27.md) | 文件名日期 | 浙江省审计条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f64d0d36a1>) |

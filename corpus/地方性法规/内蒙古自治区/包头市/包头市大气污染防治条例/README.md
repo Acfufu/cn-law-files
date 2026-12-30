@@ -7,4 +7,4 @@
 | [2026-08-04](versions/2026-08-04.md) | 文件名日期 | 包头市大气污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a056d9f6d034df>) |
 | [2024-12-09](versions/2024-12-09.md) | 文件名日期 | 包头市大气污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f0e7b0193fd6fa3037bd2>) |
 | [2018-06-26](versions/2018-06-26.md) | 文件名日期 | 包头市大气污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808081736bb19d0173f15fdddc4591>) |
-| [2012-03-31](versions/2012-03-31.md) | 批准日期 | 包头市大气污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612871a2f42fb3>) |
+| [2012-03-31](versions/2012-03-31.md) | 批准日期 | 包头市大气污染防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612871a2f42fb3>) |

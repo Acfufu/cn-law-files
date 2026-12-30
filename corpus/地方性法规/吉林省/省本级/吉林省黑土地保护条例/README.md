@@ -6,5 +6,5 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-09-29](versions/2026-09-29.md) | 文件名日期 | 吉林省黑土地保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181a1440cda01a15d7e2994743d>) |
 | [2022-11-30](versions/2022-11-30.md) | 文件名日期 | 吉林省黑土地保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80818185e7f9390186009eb2362ee0>) |
-| [2021-05-27](versions/2021-05-27.md) | 文件名日期 | 吉林省黑土地保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817ac3a53a017ac6aa46af0d7e>) |
+| [2021-05-27](versions/2021-05-27.md) | 修正日期 | 吉林省黑土地保护条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081817ac3a53a017ac6aa46af0d7e>) |
 | [2018-03-30](versions/2018-03-30.md) | 文件名日期 | 吉林省黑土地保护条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5bb6200722a01636d0ed56e452c>) |
