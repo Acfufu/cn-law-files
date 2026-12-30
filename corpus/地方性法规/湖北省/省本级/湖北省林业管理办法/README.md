@@ -7,4 +7,4 @@
 | [2026-07-30](versions/2026-07-30.md) | 文件名日期 | 湖北省林业管理办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff54ab801a040d37cb345b9>) |
 | [2020-06-03](versions/2020-06-03.md) | 文件名日期 | 湖北省林业管理办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808172b5f24f01730f2093de2921>) |
 | [2017-11-29](versions/2017-11-29.md) | 文件名日期 | 湖北省林业管理办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816ea719d7016eb13fbaf55f59>) |
-| [2014-09-25](versions/2014-09-25.md) | 文件名日期 | 湖北省林业管理办法 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161286543762425>) |
+| [2014-09-25](versions/2014-09-25.md) | 修正日期 | 湖北省林业管理办法 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161286543762425>) |
