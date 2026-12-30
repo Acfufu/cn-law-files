@@ -7,4 +7,4 @@
 | [2024-10-30](versions/2024-10-30.md) | 文件名日期 | 西安市建筑垃圾管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f0e7b01944f1f98ab1caa>) |
 | [2021-01-18](versions/2021-01-18.md) | 文件名日期 | 西安市建筑垃圾管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808177e75f880178687eb9341a3a>) |
 | [2017-05-09](versions/2017-05-09.md) | 文件名日期 | 西安市建筑垃圾管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817f420ac8017f793bcfd273ad>) |
-| [2012-07-12](versions/2012-07-12.md) | 文件名日期 | 西安市建筑垃圾管理条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e165e42051>) |
+| [2012-07-12](versions/2012-07-12.md) | 批准日期 | 西安市建筑垃圾管理条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127e165e42051>) |
