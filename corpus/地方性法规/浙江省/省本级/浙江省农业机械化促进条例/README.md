@@ -6,5 +6,5 @@
 | --- | --- | --- | --- | --- | --- |
 | [2025-05-30](versions/2025-05-30.md) | 文件名日期 | 浙江省农业机械化促进条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181971b83ab0197ce30e5fa70c6>) |
 | [2020-09-24](versions/2020-09-24.md) | 文件名日期 | 浙江省农业机械化促进条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808175265dd401752a2ea50f0308>) |
-| [2017-11-30](versions/2017-11-30.md) | 文件名日期 | 浙江省农业机械化促进条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebba69ea21e5a>) |
+| [2017-11-30](versions/2017-11-30.md) | 修正日期 | 浙江省农业机械化促进条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebba69ea21e5a>) |
 | [2012-07-27](versions/2012-07-27.md) | 文件名日期 | 浙江省农业机械化促进条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127f597f835cf>) |

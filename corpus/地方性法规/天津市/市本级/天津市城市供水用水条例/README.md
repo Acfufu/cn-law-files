@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2021-07-30](versions/2021-07-30.md) | 文件名日期 | 天津市城市供水用水条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817b149f83017b2a4633a0256a>) |
 | [2018-12-14](versions/2018-12-14.md) | 文件名日期 | 天津市城市供水用水条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebf35bebd436b>) |
-| [2016-03-30](versions/2016-03-30.md) | 文件名日期 | 天津市城市供水用水条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef9715e8d39c7>) |
+| [2016-03-30](versions/2016-03-30.md) | 修正日期 | 天津市城市供水用水条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eea6bee016ef9715e8d39c7>) |
