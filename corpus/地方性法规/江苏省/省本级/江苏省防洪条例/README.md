@@ -8,4 +8,4 @@
 | [2021-09-29](versions/2021-09-29.md) | 修正日期 | 江苏省防洪条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081817cbae136017ccacde92f4b0d>) |
 | [2018-11-23](versions/2018-11-23.md) | 文件名日期 | 江苏省防洪条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbadc8932065>) |
 | [2017-06-03](versions/2017-06-03.md) | 文件名日期 | 江苏省防洪条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016128924c7248ec>) |
-| [2010-09-29](versions/2010-09-29.md) | 文件名日期 | 江苏省防洪条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161283870b877e9>) |
+| [2010-09-29](versions/2010-09-29.md) | 修正日期 | 江苏省防洪条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161283870b877e9>) |

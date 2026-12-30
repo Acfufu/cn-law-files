@@ -7,4 +7,4 @@
 | [2025-01-14](versions/2025-01-14.md) | 文件名日期 | 江苏省绿色建筑发展条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f127601953c288b012159>) |
 | [2021-05-27](versions/2021-05-27.md) | 文件名日期 | 江苏省绿色建筑发展条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081817a332fe2017a36aefbfa02ce>) |
 | [2018-11-23](versions/2018-11-23.md) | 文件名日期 | 江苏省绿色建筑发展条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc13a5e43512>) |
-| [2015-03-27](versions/2015-03-27.md) | 文件名日期 | 江苏省绿色建筑发展条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cab3620b27>) |
+| [2015-03-27](versions/2015-03-27.md) | 通过日期 | 江苏省绿色建筑发展条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cab3620b27>) |

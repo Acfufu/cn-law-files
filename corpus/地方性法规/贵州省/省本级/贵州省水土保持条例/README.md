@@ -8,4 +8,4 @@
 | [2021-11-26](versions/2021-11-26.md) | 文件名日期 | 贵州省水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818364da140183c64175b7670b>) |
 | [2020-09-25](versions/2020-09-25.md) | 文件名日期 | 贵州省水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808181927f1276019300e60a834779>) |
 | [2018-11-29](versions/2018-11-29.md) | 文件名日期 | 贵州省水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbab99e41fb5>) |
-| [2012-11-29](versions/2012-11-29.md) | 文件名日期 | 贵州省水土保持条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cfc7100f9f>) |
+| [2012-11-29](versions/2012-11-29.md) | 通过日期 | 贵州省水土保持条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127cfc7100f9f>) |

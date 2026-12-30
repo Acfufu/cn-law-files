@@ -7,5 +7,5 @@
 | [2026-07-29](versions/2026-07-29.md) | 修正日期 | 陕西省大气污染防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081819fad4019019fc6ed701871ed>) |
 | [2023-11-30](versions/2023-11-30.md) | 文件名日期 | 陕西省大气污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818d170a71018d1b7ccab61031>) |
 | [2019-07-31](versions/2019-07-31.md) | 修正日期 | 陕西省大气污染防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8081817fc0f3b7017fd4f83c790719>) |
-| [2017-07-27](versions/2017-07-27.md) | 文件名日期 | 陕西省大气污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612857ae7e1703>) |
+| [2017-07-27](versions/2017-07-27.md) | 修正日期 | 陕西省大气污染防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc6127779301612857ae7e1703>) |
 | [2013-11-29](versions/2013-11-29.md) | 文件名日期 | 陕西省大气污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016127de502a1d13>) |

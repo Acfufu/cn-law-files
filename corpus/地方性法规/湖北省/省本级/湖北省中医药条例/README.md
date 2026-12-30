@@ -6,4 +6,4 @@
 | --- | --- | --- | --- | --- | --- |
 | [2022-05-26](versions/2022-05-26.md) | 文件名日期 | 湖北省中医药条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081818160c35a01816128d4630387>) |
 | [2020-06-03](versions/2020-06-03.md) | 文件名日期 | 湖北省中医药条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff80808172b5fee801730edb25bf27a7>) |
-| [2019-07-26](versions/2019-07-26.md) | 文件名日期 | 湖北省中医药条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016c99f781060dcd>) |
+| [2019-07-26](versions/2019-07-26.md) | 通过日期 | 湖北省中医药条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=2c90e5b96c128b4c016c99f781060dcd>) |
