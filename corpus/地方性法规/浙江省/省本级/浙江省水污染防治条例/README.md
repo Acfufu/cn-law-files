@@ -6,5 +6,5 @@
 | --- | --- | --- | --- | --- | --- |
 | [2026-07-31](versions/2026-07-31.md) | 文件名日期 | 浙江省水污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8081819ff541ea01a0652bd0c01bf6>) |
 | [2020-11-27](versions/2020-11-27.md) | 文件名日期 | 浙江省水污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff808081752b7d430176895846f318cf>) |
-| [2017-11-30](versions/2017-11-30.md) | 文件名日期 | 浙江省水污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbe7ecdb2ea3>) |
+| [2017-11-30](versions/2017-11-30.md) | 修正日期 | 浙江省水污染防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebbe7ecdb2ea3>) |
 | [2013-12-19](versions/2013-12-19.md) | 修正日期 | 浙江省水污染防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=4028abcc612777930161285a25c11984>) |
