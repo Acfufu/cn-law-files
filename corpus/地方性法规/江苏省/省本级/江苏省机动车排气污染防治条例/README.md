@@ -6,5 +6,5 @@
 | --- | --- | --- | --- | --- | --- |
 | [2019-03-29](versions/2019-03-29.md) | 修正日期 | 江苏省机动车排气污染防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebaf970a672ce>) |
 | [2018-11-23](versions/2018-11-23.md) | 修正日期 | 江苏省机动车排气污染防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ebc24942e3599>) |
-| [2018-03-28](versions/2018-03-28.md) | 文件名日期 | 江苏省机动车排气污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec074fc7c7dc8>) |
+| [2018-03-28](versions/2018-03-28.md) | 修正日期 | 江苏省机动车排气污染防治条例 | — | 机器校验 | [官方原文](<https://flk.npc.gov.cn/detail?id=ff8080816eb1afb8016ec074fc7c7dc8>) |
 | [2013-11-29](versions/2013-11-29.md) | 文件名日期 | 江苏省机动车排气污染防治条例 | — | 待核验 | [官网线索](<https://flk.npc.gov.cn/detail?id=4028abcc61277793016128388c9a7804>) |
