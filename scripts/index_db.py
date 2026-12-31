@@ -1,4 +1,4 @@
-"""Build `.cache/law.sqlite` (schema v2) and the #1923 Release artifacts.
+"""Build `.cache/law.sqlite` (schema v3) and the #1923 Release artifacts.
 
 Determinism contract:
 - fixed insertion order, one transaction, `journal_mode=OFF` on a scratch file
@@ -29,10 +29,11 @@ from article_index import require
 from versions import CODES, fields, read_version, title_key
 
 DB_PATH = Path(".cache/law.sqlite")
-SCHEMA_VERSION = "2"
-SLICER_VERSION = "2"
+SCHEMA_VERSION = "3"
+SLICER_VERSION = "3"
 GZIP_LEVEL = 6
 CATEGORY_RANK = {name: rank for rank, name in enumerate(CODES)}
+TIER_DETAIL = ("宪法", "法律", "行政法规", "监察法规", "司法解释", "规范性文件", "地方性法规")
 
 SCHEMA = """
 CREATE TABLE docs (
@@ -66,7 +67,8 @@ CREATE TABLE versions (
   in_pool             INTEGER NOT NULL,
   has_body            INTEGER NOT NULL,
   structure           TEXT NOT NULL,
-  unit_count          INTEGER NOT NULL DEFAULT 0
+  unit_count          INTEGER NOT NULL DEFAULT 0,
+  event_count         INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX idx_versions_doc ON versions(doc_id);
 
@@ -77,7 +79,7 @@ CREATE TABLE units (
   doc_id         TEXT NOT NULL,
   title          TEXT NOT NULL,
   kind           TEXT NOT NULL,
-  label          TEXT NOT NULL,
+  label          TEXT,
   article_number INTEGER,
   sub_article    INTEGER,
   occurrence     INTEGER NOT NULL DEFAULT 1,
@@ -149,7 +151,8 @@ LOGICAL_ORDER = (
     ("versions",
      "SELECT version_id, doc_id, title, version_date, date_basis, effective_date, document_number, "
      "source_url, method, verification, retrieved_at, source_file_sha256, source_file, blob_sha256, "
-     "bytes, lines, in_pool, has_body, structure, unit_count FROM versions ORDER BY version_id"),
+     "bytes, lines, in_pool, has_body, structure, unit_count, event_count FROM versions "
+     "ORDER BY version_id"),
     ("units",
      "SELECT unit_id, version_id, doc_id, title, kind, label, article_number, sub_article, "
      "occurrence, line_start, line_end, chars, text_sha256, body_sha256, body FROM units "
@@ -299,19 +302,21 @@ def open_cache(db_path):
 
 def slice_rows(version_id, doc_id, title, text, lines):
     layer, units = ai.slice_units(text)
-    structure = ai.structure_of(layer, units, title)
-    rows = []
+    seen, rows = {}, []
     for unit in units:
         body = "\n".join(lines[unit["line_start"] - 1:unit["line_end"]])
         require(sha256(body.encode("utf-8")) == unit["text_sha256"],
-                f"切条摘要不一致 {version_id} {unit['label']}")
+                f"切条摘要不一致 {version_id} {unit.get('label') or ''}")
         is_article = unit["kind"] == "article"
-        rows.append((ai.unit_id(version_id, unit), doc_id, title, unit["kind"], unit["label"],
+        key = (unit.get("number"), unit.get("sub")) if is_article else (unit["kind"], unit.get("number"))
+        seen[key] = seen.get(key, 0) + 1
+        rows.append((ai.unit_id(version_id, unit, seen[key]), doc_id, title, unit["kind"],
+                     unit.get("label"),
                      unit.get("number") if is_article else None,
                      unit.get("sub") if is_article else None,
-                     unit["occurrence"], unit["line_start"], unit["line_end"], unit["chars"],
-                     unit["text_sha256"], unit["body_sha256"], body))
-    return structure, rows
+                     seen[key], unit["line_start"], unit["line_end"], unit["chars"],
+                     unit["text_sha256"], ai.body_sha256(unit, lines), body))
+    return layer, rows
 
 
 def cached_rows(old, version_id, doc_id, title, source_file, blob_sha256, in_pool):
@@ -415,16 +420,18 @@ def build(root=Path("."), db_path=None, all_versions=False, release_dir=None,
                     batch = []
             else:
                 structure, has_body, unit_count = "unindexed", 0, 0
+            event_count = len(meta.get("立法事件") or [])
             conn.execute(
                 "INSERT INTO versions(version_id, doc_id, title, version_date, date_basis, "
                 "effective_date, document_number, source_url, method, verification, retrieved_at, "
                 "source_file_sha256, source_file, blob_sha256, bytes, lines, in_pool, has_body, "
-                "structure, unit_count) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                "structure, unit_count, event_count) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 (version_id, doc_id, title, meta["版本"], meta["日期依据"],
                  meta.get("施行日期") or None, meta.get("文号") or None, meta["来源"],
                  meta["获取方式"], meta["校对状态"], meta.get("获取日期") or None,
                  meta.get("来源文件摘要") or None, source_file, blob, len(raw),
-                 len(text.splitlines()), int(pool), has_body, structure, unit_count))
+                 len(text.splitlines()), int(pool), has_body, structure, unit_count, event_count))
         if batch:
             conn.executemany(UNITS_INSERT, batch)
         corpus_digest = digest.hexdigest()
@@ -475,7 +482,7 @@ def write_version_lock(db, path):
     query = (
         "SELECT v.version_id, v.doc_id, v.title, d.category, d.authority, v.version_date, "
         "v.document_number, v.source_url, v.method, v.verification, v.source_file, "
-        "v.blob_sha256, v.structure, v.bytes, v.lines, v.unit_count "
+        "v.blob_sha256, v.structure, v.bytes, v.lines, v.unit_count, v.event_count "
         "FROM versions v JOIN docs d ON d.doc_id = v.doc_id "
         "WHERE v.in_pool = 1 ORDER BY v.version_id")
     count = 0
@@ -488,9 +495,12 @@ def write_version_lock(db, path):
                     "category": row[3], "authority": row[4], "version": row[5],
                     "document_number": row[6], "source": row[7], "method": row[8],
                     "verification": row[9], "source_file": row[10], "source_sha256": row[11],
-                    "structure": row[12], "bytes": row[13], "lines": row[14],
+                    "layer": row[12], "bytes": row[13], "lines": row[14],
                     "unit_count": row[15],
+                    "tier": "detail" if row[3] in TIER_DETAIL else "lock",
                 }
+                if row[16]:
+                    record["event_count"] = row[16]
                 gz.write((json.dumps(record, ensure_ascii=False, sort_keys=True,
                                      separators=(",", ":")) + "\n").encode("utf-8"))
                 count += 1
@@ -615,7 +625,7 @@ def write_release(db_path, out_dir, root=Path("."), commit="", built_at=""):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="构建 .cache/law.sqlite（schema v2）并按需产出 #1923 Release 资产")
+    parser = argparse.ArgumentParser(description="构建 .cache/law.sqlite（schema v3）并按需产出 #1923 Release 资产")
     parser.add_argument("--db", default=DB_PATH.as_posix(), help="SQLite 路径（默认 .cache/law.sqlite）")
     parser.add_argument("--all", action="store_true", help="本机选项：全部版本切片入库（不产出发布资产）")
     parser.add_argument("--release-dir", help="同时写出 law.sqlite.gz / version_lock.jsonl.gz / pilot_drop.tar.gz / integrity.json")

@@ -175,7 +175,7 @@ class Build(Fixture):
                                     (f"{self.law}@2019-01-01",)).fetchone(), (1, "article"))
         self.assertEqual(dict(db.execute("SELECT key, value FROM build_meta"))["mode"], "all")
 
-    def test_structures_in_db(self):
+    def test_layers_in_db(self):
         write_doc(self.root, "司法解释", "关于修改《示例规定》的决定", "最高人民法院", [
             {"date": "2026-02-01", "body": "第一条 将第一条修改为：甲。\n\n第二条 将第二条修改为：乙。\n"},
         ])
@@ -189,11 +189,11 @@ class Build(Fixture):
         db = self.connect()
         structures = dict(db.execute(
             "SELECT version_id, structure FROM versions WHERE version_date='2026-02-01'").fetchall())
-        self.assertEqual(sorted(structures.values()), ["amendment_list", "enumerated", "unnumbered"])
+        self.assertEqual(sorted(structures.values()), ["article", "enumerated", "unnumbered"])
         self.assertEqual(db.execute(
-            "SELECT COUNT(*) FROM units WHERE unit_id LIKE '%#enum:2-1'").fetchone()[0], 1)
+            "SELECT COUNT(*) FROM units WHERE unit_id LIKE '%#enum:1#2'").fetchone()[0], 1)
         self.assertEqual(db.execute(
-            "SELECT COUNT(*) FROM units WHERE occurrence > 1").fetchone()[0], 0)
+            "SELECT COUNT(*) FROM units WHERE occurrence > 1").fetchone()[0], 1)
 
     def test_rebuild_is_byte_identical(self):
         db2 = self.root / "other.sqlite"
@@ -262,6 +262,8 @@ class Release(Fixture):
                          sorted([f"{self.law}@2020-01-01", self.pilot_version]))
         self.assertEqual(len(rows), 2)
         self.assertEqual([r["unit_count"] for r in rows], [2, 2])
+        self.assertEqual((rows[0]["layer"], rows[0]["tier"]), ("article", "detail"))
+        self.assertNotIn("event_count", rows[0])
         self.assertEqual(rows[0]["source_sha256"],
                          hashlib.sha256((self.root / rows[0]["source_file"]).read_bytes()).hexdigest())
         tar_bytes = (out / "pilot_drop.tar.gz").read_bytes()

@@ -2,7 +2,7 @@
 
 `law` 由 cn-law-files 维护。先查版本和原文位置，再用 `version_id`、Git 提交号和正文范围固定引用。依赖方提交 `law.toml` 和 `law.lock`，从同一份锁文件读取整部、某条或一句话。文献仓提供原文、出处和勘误。依赖方决定何时升级、如何使用原文及如何判断变更影响。
 
-[两仓讨论](https://github.com/lean-cn-law/lean-cn-law/discussions/1923)中的早期草案使用字节偏移。本文采用正文相对行列，格式号为 2。原先的试点文件和条级索引仍可查阅。使用 `law` 无需另编语料号或条款号。
+[两仓讨论](https://github.com/lean-cn-law/lean-cn-law/discussions/1923)中的早期草案使用字节偏移。本文采用正文相对行列，格式号为 2。试点文件与条级索引改由本地库和 Release 资产提供，见 [corpus-index.md](corpus-index.md)。使用 `law` 无需另编语料号或条款号。
 
 ## 从一条原文开始
 
@@ -18,7 +18,7 @@ law --help
 
 ### 查到对应版本和条文
 
-在文献仓根目录运行下列命令。若在别处调用，给 `versions`、`article` 和 `query` 加上 `--source /本地/cn-law-files`。这些命令读取检出的文件及本地索引。
+在文献仓根目录运行下列命令。若在别处调用，给 `versions`、`article` 和 `query` 加上 `--source /本地/cn-law-files`。这些命令读取检出的文件和本地条级索引 `.cache/law.sqlite`：新检出的仓库先运行 `python3 scripts/index_db.py` 构建（见 [corpus-index.md](corpus-index.md)）；旧提交仍保留的 `dist/version_lock.jsonl` 仅作回退。
 
 ```sh
 law versions 中华人民共和国刑法
@@ -36,7 +36,7 @@ law article 中华人民共和国刑法修正案（二）
 | 同名或同号 | 返回 `ambiguous` 和全部候选。可用 `--doc` 消除同名歧义。正文与附件同号时核对 `preceding`、`excerpt` 和 `range`，再指定相应位置 |
 | 唯一条文 | `body` 为未改写的原文，`range` 是可放入声明的位置，`text_sha256` 为该片段摘要。`line_start` 和 `line_end` 是包含文件头的 Markdown 行号 |
 
-`article` 和 `versions` 返回 JSON，退出码 0 表示成功，1 表示未命中或读取失败，2 表示存在多个候选。`article` 根据 `dist/version_lock.jsonl` 按需切分，所以仅建了版本索引的规章也能按条号查找。原来的 `python3 scripts/locate.py article` 和 `versions` 共用定位逻辑，`search` 的关键词检索限于 `dist/article_index.jsonl` 详表。条号切分用于帮助定位，锁定前请核对上下文和引用边界。
+`article` 和 `versions` 返回 JSON，退出码 0 表示成功，1 表示未命中或读取失败，2 表示存在多个候选。`article` 根据本地条级索引 `.cache/law.sqlite`（旧提交回退读取 `dist/version_lock.jsonl`）按需切分，所以仅建了版本索引的规章也能按条号查找。原来的 `python3 scripts/locate.py article` 和 `versions` 共用定位逻辑，`search` 的关键词检索读取同一本地索引。条号切分用于帮助定位，锁定前请核对上下文和引用边界。
 
 ### 按位置锁定和读取
 
@@ -114,7 +114,7 @@ law check --project "$work/candidate" --source "$repo"
 
 ## 查询时间与沿革
 
-时间线由版本头部、原文中的日期证据和立法事件生成。`dist/version_lock.jsonl` 中的 `event_count` 只标出携带事件的版本及数量。来源与目标的关联在查询时建立，避免重复维护时间线文件。以下命令在本仓根目录运行。
+时间线由版本头部、原文中的日期证据和立法事件生成。本地索引 `versions.event_count`（发布资产 `version_lock.jsonl.gz` 中的同名字段）只标出携带事件的版本及数量。来源与目标的关联在查询时建立，避免重复维护时间线文件。以下命令在本仓根目录运行。
 
 ```sh
 law query 中华人民共和国立法法 --at 2023-03-14

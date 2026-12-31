@@ -18,7 +18,6 @@ class Decide(unittest.TestCase):
             "REGISTRY.md",
             "history/README.md",
             "history/馆藏版本.tsv",
-            "dist/article_index.jsonl",
         ]
         self.assertEqual(decide("补全 3 份官方原文（20261215 批）", files), ["官方原文"])
 

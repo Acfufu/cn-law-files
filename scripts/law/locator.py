@@ -1,6 +1,7 @@
 """Resolve a title or version in a local checkout and return verifiable body positions."""
 import csv
 import json
+import sqlite3
 from collections import defaultdict
 from pathlib import Path
 
@@ -77,6 +78,33 @@ def matches(row, units, value):
     return matching(units, number, sub)
 
 
+def load_rows(root=Path(".")):
+    """Read the official pool index: local SQLite cache first, legacy tracked JSONL as fallback."""
+    path = Path(root) / INDEX
+    if path.is_file():
+        with path.open(encoding="utf-8") as stream:
+            return [json.loads(line) for line in stream]
+    cache = Path(root) / ".cache" / "law.sqlite"
+    require(cache.is_file(), f"未找到条级索引 {INDEX} 或 {cache}，请先运行 python3 scripts/index_db.py")
+    db = sqlite3.connect(f"file:{cache}?mode=ro", uri=True)
+    try:
+        return [{
+            "doc_id": row[0], "version_id": row[1], "title": row[2], "category": row[3],
+            "authority": row[4], "version": row[5], "document_number": row[6],
+            "source": row[7], "method": row[8], "verification": row[9],
+            "source_file": row[10], "source_sha256": row[11], "layer": row[12],
+            "unit_count": row[13], "event_count": row[14],
+        } for row in db.execute(
+            "SELECT v.doc_id, v.version_id, v.title, d.category, d.authority, v.version_date, "
+            "v.document_number, v.source_url, v.method, v.verification, v.source_file, "
+            "v.blob_sha256, v.structure, v.unit_count, v.event_count "
+            "FROM versions v JOIN docs d ON d.doc_id = v.doc_id "
+            "WHERE v.in_pool = 1 AND v.method = '官方原文' AND v.verification = '机器校验' "
+            "ORDER BY v.version_id")]
+    finally:
+        db.close()
+
+
 class Locator:
     """Index metadata once. Slice the selected versions on demand, including lock-only categories."""
     def __init__(self, rows, history=(), root=Path(".")):
@@ -112,8 +140,7 @@ class Locator:
 
     @classmethod
     def open(cls, root):
-        with (root / INDEX).open(encoding="utf-8") as stream:
-            rows = [json.loads(line) for line in stream]
+        rows = load_rows(root)
         for row in rows:
             valid_path(row["source_file"])
             require(SHA.fullmatch(row["source_sha256"]) and row["method"] == "官方原文"

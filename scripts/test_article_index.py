@@ -5,8 +5,8 @@ import unittest
 from unittest.mock import patch
 
 import article_index
-from article_index import (cn_number, drop_files, manifest_entry, slice_units,
-                           structure_of, unit_id)
+from article_index import (body_sha256, cn_number, drop_files, manifest_entry,
+                           slice_units, unit_id)
 
 
 def doc(body):
@@ -52,8 +52,8 @@ class Slicing(unittest.TestCase):
         self.assertEqual(units[1]["chars"], len(chunk))
         self.assertEqual(units[1]["text_sha256"], hashlib.sha256(chunk.encode()).hexdigest())
         self.assertEqual(units[0]["text_sha256"], hashlib.sha256("第一条 甲。".encode()).hexdigest())
-        self.assertEqual(units[0]["body_sha256"], hashlib.sha256("甲。".encode()).hexdigest())
-        self.assertEqual(units[2]["body_sha256"], hashlib.sha256("丙。".encode()).hexdigest())
+        self.assertEqual(body_sha256(units[0], lines), hashlib.sha256("甲。".encode()).hexdigest())
+        self.assertEqual(body_sha256(units[2], lines), hashlib.sha256("丙。".encode()).hexdigest())
 
     def test_markdown_and_subarticle_headings(self):
         text = doc("### 第一条 甲。\n\n### 第十七条之一 乙。\n")
@@ -70,8 +70,7 @@ class Slicing(unittest.TestCase):
         text = doc("第一条 甲。\n\n第二条 乙。\n\n第一条 丙。\n")
         _, units = slice_units(text)
         self.assertEqual([u["label"] for u in units], ["第一条", "第二条", "第一条"])
-        self.assertEqual([u["occurrence"] for u in units], [1, 1, 2])
-        self.assertEqual(unit_id("v", units[2]), "v#art:1#2")
+        self.assertEqual(unit_id("v", units[2], 2), "v#art:1#2")
 
     def test_continuation_lines_are_not_headings(self):
         text = doc("第四十五条第二款规定的培养预备役军官的，依照前款规定办理。\n\n"
@@ -87,29 +86,16 @@ class Slicing(unittest.TestCase):
         text = doc("第一条本法旨在规范示例。\n\n第二条 甲。\n")
         _, units = slice_units(text)
         self.assertEqual([u["label"] for u in units], ["第一条", "第二条"])
-        self.assertEqual(units[0]["body_sha256"], hashlib.sha256("本法旨在规范示例。".encode()).hexdigest())
+        self.assertEqual(body_sha256(units[0], text.split("\n")),
+                         hashlib.sha256("本法旨在规范示例。".encode()).hexdigest())
 
-    def test_markdown_dominant_gap_fill(self):
-        text = doc("### 第一条 甲。\n\n第一条轨道是示例续写。\n\n### 第二条 乙。\n\n"
-                   "第三条违反本规则的处罚。\n\n第九条 附录摘录。\n")
-        _, units = slice_units(text)
-        self.assertEqual([u["label"] for u in units], ["第一条", "第二条", "第三条"])
-
-    def test_enumerated_sections_restart(self):
-        text = doc("一、甲。\n\n二、乙。\n\n第三章 其他\n\n一、丙。\n\n二、丁。\n")
+    def test_enumerated_is_flat(self):
+        text = doc("一、甲。\n\n二、乙。\n\n第三章 其他\n\n一、丙。\n")
         layer, units = slice_units(text)
         self.assertEqual(layer, "enumerated")
-        self.assertEqual([(u["section"], u["number"], u["label"]) for u in units],
-                         [(1, 1, "一、"), (1, 2, "二、"), (2, 1, "一、"), (2, 2, "二、")])
-        self.assertEqual([u["occurrence"] for u in units], [1, 1, 1, 1])
-        self.assertEqual([unit_id("v", u) for u in units],
-                         ["v#enum:1-1", "v#enum:1-2", "v#enum:2-1", "v#enum:2-2"])
-
-    def test_enumerated_skips_out_of_sequence_lines(self):
-        text = doc("一、甲。\n\n三、三副；二、三管轮；一、二等无线电报务员——28元\n\n二、乙。\n")
-        _, units = slice_units(text)
-        self.assertEqual([(u["section"], u["number"]) for u in units], [(1, 1), (1, 2)])
-        self.assertEqual(units[1]["line_start"], line_of(text, "二、乙。"))
+        self.assertEqual([(u["number"], u["label"]) for u in units],
+                         [(1, "一、"), (2, "二、"), (1, "一、")])
+        self.assertEqual(unit_id("v", units[2], 2), "v#enum:1#2")
 
     def test_unnumbered(self):
         text = doc("前文甲。\n\n后文乙。\n")
@@ -119,36 +105,31 @@ class Slicing(unittest.TestCase):
         self.assertEqual((units[0]["line_start"], units[0]["line_end"]),
                          (line_of(text, "前文甲。"), line_of(text, "后文乙。")))
         self.assertEqual(units[0]["kind"], "unnumbered")
+        self.assertNotIn("label", units[0])
         self.assertEqual(units[0]["chars"], len("前文甲。\n\n后文乙。"))
         self.assertEqual(unit_id("v", units[0]), "v#doc")
 
+    def test_body_sha256_variants(self):
+        text = doc("一、甲。\n续行。\n")
+        lines = text.split("\n")
+        _, units = slice_units(text)
+        self.assertEqual(body_sha256(units[0], lines),
+                         hashlib.sha256("甲。\n续行。".encode()).hexdigest())
+        text = doc("前文甲。\n\n后文乙。\n")
+        lines = text.split("\n")
+        _, units = slice_units(text)
+        self.assertEqual(body_sha256(units[0], lines),
+                         hashlib.sha256("前文甲。\n\n后文乙。".encode()).hexdigest())
 
-class Structure(unittest.TestCase):
-    def test_amendment_decisions(self):
-        text = doc("一、将第一条修改为：甲。\n\n二、将第二条修改为：乙。\n")
-        layer, units = slice_units(text)
-        self.assertEqual(structure_of(layer, units, "关于修改《示例法》的决定"), "amendment_list")
-        self.assertEqual(structure_of(layer, units, "示例通知"), "enumerated")
 
-        text = doc("第一条 甲。\n\n第二条 乙。\n\n第一条 将第一条修改为：丙。\n\n"
-                   "第二条 将第二条修改为：丁。\n")
-        layer, units = slice_units(text)
-        restarts = [u for u in units if u["kind"] == "article" and u["number"] == 1]
-        self.assertEqual(len(restarts), 2)
-        self.assertEqual(structure_of(layer, units, "关于修改《示例法》等两件法律的决定"), "amendment_list")
-        self.assertEqual(structure_of(layer, units, "某司法解释"), "amendment_list")
-
-        text = doc("### 第一条 甲。\n\n### 第二条 乙。\n")
-        layer, units = slice_units(text)
-        self.assertEqual(structure_of(layer, units, "示例规定"), "article")
-        self.assertEqual(structure_of(layer, [], "示例"), "unindexed")
-
+class Identifiers(unittest.TestCase):
     def test_unit_id_formats(self):
-        self.assertEqual(unit_id("v", {"kind": "article", "number": 133, "occurrence": 1}), "v#art:133")
-        self.assertEqual(unit_id("v", {"kind": "article", "number": 17, "sub": 1, "occurrence": 1}), "v#art:17-1")
-        self.assertEqual(unit_id("v", {"kind": "enumerated", "section": 2, "number": 3, "occurrence": 1}),
-                         "v#enum:2-3")
-        self.assertEqual(unit_id("v", {"kind": "unnumbered", "occurrence": 1}), "v#doc")
+        self.assertEqual(unit_id("v", {"kind": "article", "number": 133}), "v#art:133")
+        self.assertEqual(unit_id("v", {"kind": "article", "number": 17, "sub": 1}), "v#art:17-1")
+        self.assertEqual(unit_id("v", {"kind": "enumerated", "number": 3}), "v#enum:3")
+        self.assertEqual(unit_id("v", {"kind": "unnumbered"}), "v#doc")
+        self.assertEqual(unit_id("v", {"kind": "article", "number": 1}, 2), "v#art:1#2")
+        self.assertEqual(unit_id("v", {"kind": "enumerated", "number": 1}, 2), "v#enum:1#2")
 
 
 def pilot_row(path, units, content):

@@ -7,8 +7,8 @@ from collections import Counter
 from .body import Document, digest, require, title_key
 from .dates import DATES, commencement
 from .events import as_list, build, iso, targets
-from .locator import Locator
-from .source import CATALOG, INDEX, valid_path
+from .locator import Locator, load_rows
+from .source import CATALOG, valid_path
 
 
 def catalog(root, name, category):
@@ -31,14 +31,8 @@ def catalog(root, name, category):
     keys = [key for key in paths if key.rsplit("@", 1)[0] in found]
     if name in paths:
         keys = [name]
-    # The existing generated lock lists event carriers only. Read the original records at query time.
-    authorities = []
-    with (root / INDEX).open("rb") as stream:
-        for line in stream:
-            if b'"event_count"' in line:
-                row = json.loads(line)
-                if row.get("event_count"):
-                    authorities.append(row["version_id"])
+    # The pool index lists event carriers only. Read the original records at query time.
+    authorities = [row["version_id"] for row in load_rows(root) if row.get("event_count")]
     return paths, keys, build(paths, authorities)
 
 

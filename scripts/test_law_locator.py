@@ -1,5 +1,5 @@
 """Regression checks for title resolution, numbering and reproducible source ranges."""
-import json
+import sqlite3
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -142,4 +142,12 @@ class CorpusLocator(unittest.TestCase):
             for unit in hit["units"]:
                 self.assertEqual(digest(doc.body.select(unit["range"])), unit["text_sha256"], key)
                 total += 1
-        self.assertEqual(total, json.loads(Path("dist/summary.json").read_bytes())["pool"]["units"])
+        db = sqlite3.connect("file:.cache/law.sqlite?mode=ro", uri=True)
+        try:
+            expected = db.execute(
+                "SELECT COUNT(*) FROM units u JOIN versions v ON v.version_id = u.version_id "
+                "WHERE v.in_pool = 1 AND v.method = '官方原文' AND v.verification = '机器校验'"
+            ).fetchone()[0]
+        finally:
+            db.close()
+        self.assertEqual(total, expected)

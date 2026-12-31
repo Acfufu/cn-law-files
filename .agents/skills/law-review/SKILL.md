@@ -27,7 +27,7 @@ description: 独立只读审查或复审 cn-law-files 的 PR：按 diff 路由�
 ## 第 2 步：核查核心三底线（每个受审 PR 必查）
 
 1. **溯源与意图对齐**：从关联 Issue、看板任务或 PR 正文提炼至少 1 条可验证的验收条件，对照独立来源（同版官网、原件/快照或代码实测）逐项核对；PR 摘要须让未看过前序对话的冷读者独立理解，不遗留无上下文的临时代号。
-2. **索引与全仓一致**：确认 `python3 scripts/check.py` 与受影响的自动生成索引（`CATALOG.md`、`DASHBOARD.md`、`REGISTRY.md`、`corpus/INDEX.md`、`history/馆藏版本.tsv`、`dist/`）一致；代码或规范改动已同步相关文档、单测与 Skill。
+2. **索引与全仓一致**：确认 `python3 scripts/check.py` 与受影响的自动生成索引（`CATALOG.md`、`DASHBOARD.md`、`REGISTRY.md`、`corpus/INDEX.md`、`history/馆藏版本.tsv`）一致；代码或规范改动已同步相关文档、单测与 Skill。
 3. **安全与边界底线**：守住公有领域语料与授权边界、不推断修法、不判定效力、无隐私/凭证泄露、遵守 Fork 只读信任边界与堆叠 PR 安全。
 
 **完成判据**：三项底线均有具体证据支撑，不存在未核查即判通过的项。

@@ -40,7 +40,7 @@ jobs:
           from pathlib import Path
           integrity = json.loads(Path("out/integrity.json").read_text())
           sqlite = integrity["sqlite"]
-          print("语料索引制品（schema v2）")
+          print("语料索引制品（schema v3）")
           print()
           print(f"- 源提交：`{integrity['source_commit']}`")
           print(f"- 构建时间（提交时间基准）：`{integrity['built_at']}`")

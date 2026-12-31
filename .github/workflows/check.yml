@@ -14,5 +14,7 @@ jobs:
           lfs: false
           persist-credentials: false
       - run: python3 scripts/check.py
+      - name: 构建本地条级索引
+        run: python3 scripts/index_db.py
       - name: 回归测试与原文定位核对
         run: python3 -m unittest discover -s scripts
